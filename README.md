@@ -14,3 +14,9 @@ Bu sayfanın veri kaynağı `assets/upsd-statistics.json` dosyasıdır. `metrics
 ### Faaliyet raporları
 
 Raporları `assets/upsd-annual-reports.json` dosyasından yönetin. Her kayıt `year`, `title`, `paragraphs` ve `photos` alanlarını içerir. Fotoğrafları sıralamak için dizideki yerlerini değiştirin. `src` büyük görseli, isteğe bağlı `thumbnail` önizlemeyi, `title` 3–4 kelimelik köşe başlığını belirtir. Yeni bir yıl otomatik olarak menüye eklenir ve en güncel yıl varsayılan olur. Onaylı metin ve fotoğraflar hazır olduğunda `status` alanını `published` yapın. Görsel kontrolü için `AGENTS.md` dosyasını izleyin.
+
+### Organizasyon ekipleri
+
+`content/organization.json` dosyası ekipleri (`teams`), kişileri (`people`) ve görev atamalarını (`memberships`) ayrı tutar. Aynı kişi farklı ekiplerde farklı görev ve sırayla yer alabilir. Kişi ve atama etkin olmalıdır. `draft` ekipler taslak bildirimiyle görüntülenir; `published` ekiplerde örnek profiller gösterilmez. Bir ekip menüdeyken yayından kaldırılacaksa menü bağlantısı da düzenlenir.
+
+Gelecekteki panel bu üç koleksiyonu düzenleyip aynı veri modelini bir derlemeye aktarabilir. Veri tabanına geçilirse derlemedeki JSON okuma adımı yeni veri kaynağına bağlanır; sayfa şablonu ve kartlar aynı veri modelini kullanmaya devam eder. Panel yeni bir ekip için benzersiz URL, durum ve menü bağlantısını da yönetebilir.

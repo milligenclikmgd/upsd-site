@@ -7,3 +7,8 @@
 - Kadın ve erkek katılımcılarda sade, ölçülü ve kapalı kıyafetler tercih edilir. Boş tiyatro ve kültür salonları, perdeler, ışıklar, enstrümanlar, uygun kıyafetli topluluklar, atölyeler ve kurumsal toplantılar önceliklidir. Görselin uygunluğu belirsizse boş sahne, mekân veya sanat objesi kullanılır.
 - Yayımdan önce yeni ve değiştirilen görselleri gerçek görüntü üzerinden denetle. Masaüstü ve mobil kırpmaları, `srcset` varyantlarını, galeri büyütmelerini, CSS arka planlarını ve video karelerini kontrol et. Kaynak ve kullanım hakkını `content/photos.tsv` dosyasında belgele. Temsili kareleri kurumun gerçekleşmiş etkinliği olarak sunma.
 - Bu kontrol, yeni içerik eklerken ve mevcut sayfaları güncellerken uygulanır. Bir görsel uygun değilse onu kullanan tüm sayfa, şablon ve stillerdeki başvurularını uygun kaynakla değiştirip derleme çıktısını yeniden kontrol et.
+
+## Organizasyon sayfaları
+
+- Ekip sayfalarını `content/organization.json` veri modeli ve `scripts/organization.mjs` ortak şablonuyla oluştur. Kart yerleşimini `assets/upsd-organization.css` içinde yönet. Yönetim Kurulu bu şablonun kapsamı dışındadır.
+- Kişiyi tekrar kaydetmek yerine ekip üyeliği kaydı ekle. Görev, ekip içindeki unvan, sıra ve görünürlük üyelik kaydına aittir. Temsili profilleri taslakta göster ve yayımlanmış ekiplerden çıkar.

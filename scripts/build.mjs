@@ -1,3 +1,4 @@
+import { organizationPages, renderOrganization } from './organization.mjs';
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,10 +53,12 @@ const entries = (await read('content/pages.txt')).trim().split(/\n\s*\n/).map(bl
   }
   return {...page, layout, photo, eyebrow, intro, sections: sections.map(line => line.split('|'))};
 });
+const organizations = organizationPages(JSON.parse(await read('content/organization.json')));
+const organizationUrls = new Set(organizations.map(team => team.url));
 const existing = (await readdir(root)).filter(name => name.endsWith('.html'));
 const entryByURL = new Map(entries.map(entry => [entry.url, entry]));
-if (entryByURL.size !== entries.length || existing.some(url => entryByURL.has(url))) throw new Error('Tekrarlanan sayfa adresi');
-for (const url of route.keys()) if (!entryByURL.has(url) && !existing.includes(url)) throw new Error('Eksik menü adresi: ' + url);
+if (entryByURL.size !== entries.length || existing.some(url => entryByURL.has(url) || organizationUrls.has(url)) || entries.some(page => organizationUrls.has(page.url))) throw new Error('Tekrarlanan sayfa adresi');
+for (const url of route.keys()) if (!entryByURL.has(url) && !existing.includes(url) && !organizationUrls.has(url)) throw new Error('Eksik menü adresi: ' + url);
 
 const to = (url, text = route.get(url)?.title) => `<a href="${esc(route.get(url)?.href ?? url)}">${esc(text)}</a>`;
 const links = paths => paths.map(url => to(url)).join('');
@@ -154,7 +157,14 @@ for (const page of entries) {
   await stat(resolve(root,`assets/editorial/${page.photo}-700.webp`));
   await writeFile(resolve(dist,page.url), applyLayout(render(page)));
 }
-const allUrls = [...new Set([...existing,...route.keys()])];
+for (const team of organizations) {
+  for (const {person} of team.members) {
+    if (person.photo && !/^https?:\/\//.test(person.photo)) await stat(resolve(root, person.photo));
+  }
+  await writeFile(resolve(dist,team.url), applyLayout(renderOrganization(team)));
+}
+const organizationDrafts = new Set(organizations.filter(team => team.status === 'draft').map(team => team.url));
+const allUrls = [...new Set([...existing,...route.keys(),...organizationUrls])].filter(url => !organizationDrafts.has(url));
 await writeFile(resolve(dist,'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allUrls.map(url=>`<url><loc>${base+(url==='index.html'?'':url)}</loc></url>`).join('')}</urlset>\n`);
 await writeFile(resolve(dist,'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 await writeFile(resolve(dist,'menu-inventory.json'), JSON.stringify(categories,null,2)+'\n');

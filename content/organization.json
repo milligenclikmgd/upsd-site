@@ -1,0 +1,267 @@
+{
+  "teams": [
+    {
+      "id": "honorary",
+      "title": "Onursal Başkanlarımız",
+      "pageTitle": "Onursal Başkanlarımız",
+      "url": "onursal-baskanlar.html",
+      "order": 10,
+      "status": "published",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "trustees",
+      "title": "Mütevelli Heyeti",
+      "pageTitle": "Mütevelli Heyeti",
+      "url": "mutevelli-heyet.html",
+      "order": 20,
+      "status": "draft",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "science",
+      "title": "Bilim Kurulu",
+      "pageTitle": "Bilim Kurulu",
+      "url": "bilim-kurulu.html",
+      "order": 30,
+      "status": "draft",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "head-office",
+      "title": "Genel Merkez Ekibi",
+      "pageTitle": "Genel Merkez Ekibi",
+      "url": "genel-merkez-ekibi.html",
+      "order": 40,
+      "status": "draft",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    }
+  ],
+  "people": [
+    {
+      "id": "sample-1",
+      "name": "Örnek Profil 1",
+      "title": "",
+      "photo": "assets/organization/portrait-1.webp",
+      "alt": "Temsili kurumsal portre",
+      "focus": {
+        "x": 50,
+        "y": 40
+      },
+      "active": true,
+      "sample": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "sample-2",
+      "name": "Örnek Profil 2",
+      "title": "",
+      "photo": "assets/organization/portrait-2.webp",
+      "alt": "Temsili kurumsal portre",
+      "focus": {
+        "x": 50,
+        "y": 40
+      },
+      "active": true,
+      "sample": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "sample-3",
+      "name": "Örnek Profil 3",
+      "title": "",
+      "photo": "assets/organization/portrait-3.webp",
+      "alt": "Temsili kurumsal portre",
+      "focus": {
+        "x": 50,
+        "y": 40
+      },
+      "active": true,
+      "sample": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "sample-4",
+      "name": "Örnek Profil 4",
+      "title": "",
+      "photo": "assets/organization/portrait-4.webp",
+      "alt": "Temsili kurumsal portre",
+      "focus": {
+        "x": 50,
+        "y": 40
+      },
+      "active": true,
+      "sample": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "volkan-fatih-yilmaz",
+      "name": "Volkan Fatih Yılmaz",
+      "title": "",
+      "photo": "assets/yonetim-volkan-fatih-yilmaz.png",
+      "alt": "Volkan Fatih Yılmaz",
+      "focus": {
+        "x": 50,
+        "y": 0
+      },
+      "active": true,
+      "sample": false,
+      "source": "kurumsal.html#yonetim",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    }
+  ],
+  "memberships": [
+    {
+      "id": "trustees-1",
+      "teamId": "trustees",
+      "personId": "sample-1",
+      "role": "Mütevelli Heyeti Üyesi",
+      "title": "",
+      "order": 10,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "trustees-2",
+      "teamId": "trustees",
+      "personId": "sample-2",
+      "role": "Mütevelli Heyeti Üyesi",
+      "title": "",
+      "order": 20,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "trustees-3",
+      "teamId": "trustees",
+      "personId": "sample-3",
+      "role": "Mütevelli Heyeti Üyesi",
+      "title": "",
+      "order": 30,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "trustees-4",
+      "teamId": "trustees",
+      "personId": "sample-4",
+      "role": "Mütevelli Heyeti Üyesi",
+      "title": "",
+      "order": 40,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "science-1",
+      "teamId": "science",
+      "personId": "sample-1",
+      "role": "Bilim Kurulu Üyesi",
+      "title": "",
+      "order": 10,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "science-2",
+      "teamId": "science",
+      "personId": "sample-2",
+      "role": "Bilim Kurulu Üyesi",
+      "title": "",
+      "order": 20,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "science-3",
+      "teamId": "science",
+      "personId": "sample-3",
+      "role": "Bilim Kurulu Üyesi",
+      "title": "",
+      "order": 30,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "science-4",
+      "teamId": "science",
+      "personId": "sample-4",
+      "role": "Bilim Kurulu Üyesi",
+      "title": "",
+      "order": 40,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "head-office-1",
+      "teamId": "head-office",
+      "personId": "sample-1",
+      "role": "Genel Merkez Ekibi Üyesi",
+      "title": "",
+      "order": 10,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "head-office-2",
+      "teamId": "head-office",
+      "personId": "sample-2",
+      "role": "Genel Merkez Ekibi Üyesi",
+      "title": "",
+      "order": 20,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "head-office-3",
+      "teamId": "head-office",
+      "personId": "sample-3",
+      "role": "Genel Merkez Ekibi Üyesi",
+      "title": "",
+      "order": 30,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "head-office-4",
+      "teamId": "head-office",
+      "personId": "sample-4",
+      "role": "Genel Merkez Ekibi Üyesi",
+      "title": "",
+      "order": 40,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "honorary-volkan",
+      "teamId": "honorary",
+      "personId": "volkan-fatih-yilmaz",
+      "role": "Onursal Başkan ve Uluslararası Projeler Koordinatörü",
+      "title": "",
+      "order": 10,
+      "active": true,
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29"
+    }
+  ]
+}

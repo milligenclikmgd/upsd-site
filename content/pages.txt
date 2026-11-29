@@ -23,35 +23,11 @@ Gönüllü olarak nasıl katkı sunabilirim?|Katkı alanınızı ve ayırabilece
 Kurumsal iş birliği için ne hazırlamalıyım?|Proje amacı, hedef kitle, uygulama yeri ve kurumunuzun üstlenebileceği rolü özetleyen kısa bir teklif hazırlayın. İlk görüşme için iletişim formunu kullanın.
 Kurumun görsellerini kullanabilir miyim?|Kullanım amacınızı ve mecrayı belirterek onay isteyin. Tasarımda logo ve renklerin tutarlı uygulanması için Kurumsal Kimlik Kılavuzu’na bakın.
 
-onursal-baskanlar|profile|empty-theatre|Kurumsal temsil
-Onursal başkanlık, bir kurumun değerlerine mesleki deneyim ve toplumsal katkı üzerinden destek sunan bir temsil biçimidir. Bu sayfa rolün derneğin amaçlarıyla ilişkisini açıklar.
-Deneyim ve rehberlik|Sanat, spor ve eğitim alanlarında farklı deneyimler, gençlere yönelik çalışmaların daha geniş bir bakışla ele alınmasını sağlar. Deneyim paylaşımı bir etkinlik, konuşma veya danışma oturumu biçiminde olabilir.
-Kurumsal temsil|Onursal bir unvan ile idari karar yetkisi aynı işlevi taşımaz. Resmî davet ve temsil taleplerinde ilgili görev ve iletişim kişisi kurum üzerinden teyit edilmelidir.
-Kurumsal protokol|Davet, program veya konuşmacı önerisi iletirken etkinliğin amacını, hedef kitlesini, yerini ve öngörülen katkıyı belirtin.
-
-mutevelli-heyet|principles|meeting|Kurumsal danışma
-Mütevelli heyeti başlığı, UPSD’nin uzun vadeli amaçlarına katkı ve danışma konularının nasıl ele alınabileceğini anlamak için bir başvuru noktasıdır.
-Uzun vadeli değerlendirme|Programların kurumun amaçlarına uyumu, kaynakların sürekliliği ve katılımcılara sağlanan fayda birlikte değerlendirilir. Uzun vadeli öneriler ölçülebilir hedeflerle daha anlaşılır hale gelir.
-Uzmanlık ve görüş|Eğitim, kültür, spor ve yerel iş birliği deneyimleri farklı risk ve fırsatları görünür kılar. Değerlendirme için önerinin kapsamı, muhatabı ve dayanağı açıkça kayda geçirilmelidir.
-Görev ve temsil bilgisi|Heyetin güncel yapısı, üyelik veya yetki bilgisi için kurumun onaylı kayıtları esas alınır. Resmî bilgi veya görüşme talebinizi genel merkeze iletebilirsiniz.
-
 yonetim-kurulu|profile|team|Yönetişim
 Yönetim kurulu, kurumsal hedeflerin belirlenmesi ile faaliyetlerin koordinasyonu arasında bağ kuran yönetim başlığıdır. Mevcut sitedeki yönetim profillerine ve ilgili iletişim kanallarına buradan ulaşabilirsiniz.
 Görev alanları|Yönetim çalışmalarında stratejik öncelikler, program takibi, kurumlar arası ilişkiler ve idari koordinasyon birbiriyle bağlantılıdır. Bir konu için başvuruyu ilgili çalışma alanına göre tanımlamak süreci hızlandırır.
 Yönetim profilleri|Kurumsal sayfadaki yönetim bölümünde yayımlanan kartlar üzerinden isim ve görev bilgilerini inceleyebilirsiniz. Resmî unvan ve temsil talepleri için güncel teyidi kurumdan alın.
 Görüşme ve gündem|Kurula iletilecek proje, iş birliği veya bilgi taleplerinde konu başlığını, görüşme amacını ve beklentinizi kısa bir not halinde paylaşın.
-
-bilim-kurulu|report|research|Bilimsel yaklaşım
-Bilim kurulu başlığı, gençlik, sanat ve spor çalışmalarında araştırma, değerlendirme ve uzman görüşünün nasıl kullanılabileceğini açıklar.
-Araştırma sorusu|Bir çalışma önce hangi ihtiyacı anlamaya çalıştığını belirler. Yaş grubu, faaliyet ortamı ve ölçülmek istenen sonuç tanımlandığında veri toplama ve yorumlama daha anlamlı olur.
-Değerlendirme ilkeleri|Katılımcı güvenliği, gönüllü katılım ve verilerin uygun kullanımı araştırma sürecinin parçasıdır. Sonuçların sınırları ve yöntemi açıkça belirtilmelidir.
-Uzman katkısı|Araştırma önerisi sunan akademisyen ve uzmanlar, çalışmanın amacını, yöntemini ve öngörülen çıktısını kısa bir çerçeveyle paylaşabilir.
-
-genel-merkez-ekibi|journey|team|İletişim ve koordinasyon
-Genel merkez, program, iş birliği ve kurumsal iletişim taleplerinin ilgili çalışma alanına ulaşmasını sağlayan temas noktasıdır.
-Faaliyet koordinasyonu|Etkinlik ve program taleplerinde önerilen tarih aralığını, yeri, katılımcı grubunu ve gerekli ekipmanı belirtin. Böylece teklif operasyon koşullarıyla birlikte değerlendirilebilir.
-İş birliği ve iletişim|Kurumlar, eğitimciler ve gönüllüler iletişim formunda ilgili başlığı seçerek önerilerini iletebilir. Görsel kullanım, basın veya belge taleplerini konusu ile belirtin.
-Yerel talepler|Şehir düzeyindeki öneriler için faaliyet yerini ve yerel muhatabı belirtin. Birden fazla il içeren fikirlerde beklenen görev paylaşımını özetleyin.
 
 temsilcilikler|directory|meeting|Yerelde katılım
 Temsilcilikler, sanat, spor ve eğitim alanlarındaki fikirlerin yerel ihtiyaçlar ve ortaklarla buluşması için bir iletişim zemini oluşturur.
