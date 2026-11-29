@@ -4,12 +4,6 @@ Yetenekten öğrenmeye|Bir ilgi alanını keşfetmek ilk adımdır. Atölye, ant
 Öğrenmeden ortak üretime|Bir projenin parçası olmak, alan bilgisiyle birlikte sorumluluk alma ve ekip içinde çalışma becerilerini geliştirir. Sanatçılar, eğitmenler ve spor insanları bu sürece farklı uzmanlıklarla katkı sunabilir.
 Ortak üretimden toplumsal faydaya|Kazanılan deneyimin daha geniş bir çevreye ulaşması için yerel iş birlikleri ve erişilebilir programlar önem taşır. Kuruluş fikri ve sitedeki kurumsal anlatının devamı için kuruluş öyküsünü inceleyebilirsiniz.
 
-rakamlarla-upsd|metrics|research|Etkiyi anlamak
-Bir faaliyetin değeri katılım sayısıyla birlikte öğrenme, erişim ve süreklilik göstergeleriyle anlaşılır. Bu sayfa, UPSD çalışmalarını değerlendirirken kullanılan göstergelerin nasıl okunabileceğini açıklar.
-Katılım ve erişim|Bir etkinliğe ilk kez katılanlarla bir programa düzenli devam edenlerin deneyimleri farklıdır. Katılım verileri dönem, faaliyet türü ve sayım yöntemiyle birlikte değerlendirilmelidir.
-Program kapsamı|Eğitim, sanat ve spor çalışmaları farklı becerileri hedefler. Atölye, sahne ve antrenman gibi faaliyet türlerini ayrı izlemek, programların hangi alanlara ulaştığını anlamayı kolaylaştırır.
-İş birliği ve gönüllülük|Gönüllü emeği, uzman katkısı ve kurum iş birliği ayrı göstergelerdir. Karşılaştırılabilir sonuçlar için her göstergenin kapsamı ve raporlama dönemi birlikte belirtilmelidir.
-
 etik-degerler|principles|team|İlkeler
 UPSD’nin kurumsal yaklaşımında güven, adalet ve saygı; katılımcılarla kurulan ilişkinin temelini oluşturur. Bu ilkeler program tasarımından iletişime kadar somut kararlar için yol gösterir.
 İnsan onuru ve fırsat eşitliği|Katılım süreçleri açık ve anlaşılır olmalı, farklı yaş ve deneyim düzeylerine uygun seçenekler sunmalıdır. Çocuk ve gençlerle çalışırken güvenli ortam ve kişisel sınırlar öncelik taşır.

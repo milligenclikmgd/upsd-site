@@ -1,0 +1,422 @@
+{
+  "metrics": {
+    "members": {
+      "title": "Toplam Üye Sayısı",
+      "value": 1200,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "people",
+      "description": "Kayıtlı üye sayısı.",
+      "year": null,
+      "order": 10,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "events": {
+      "title": "Gerçekleştirilen Etkinlik",
+      "value": null,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "calendar",
+      "description": "Etkinlik kategorilerinin toplamı.",
+      "year": null,
+      "order": 20,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "collaborations": {
+      "title": "Uluslararası İş Birliği",
+      "value": 18,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "globe",
+      "description": "Uluslararası ölçekte yürütülen iş birlikleri.",
+      "year": null,
+      "order": 30,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "training": {
+      "title": "Eğitim ve Atölye",
+      "value": 40,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "education",
+      "description": "Eğitim ve atölye oturumları.",
+      "year": null,
+      "order": 40,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "audience": {
+      "title": "Ulaşılan İzleyici Sayısı",
+      "value": 500000,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "audience",
+      "description": "Performans ve programların toplam izleyici erişimi.",
+      "year": null,
+      "order": 50,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "productions": {
+      "title": "Sanatsal Üretim",
+      "value": 25,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "stage",
+      "description": "Sahne sanatları üretimleri ve çalışmaları.",
+      "year": null,
+      "order": 60,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "support": {
+      "title": "Sanatçı Destek Programı",
+      "value": 20,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "people",
+      "description": "Sanatçıların gelişimine yönelik destek programları.",
+      "year": null,
+      "order": 70,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "projects": {
+      "title": "Uluslararası Proje",
+      "value": 18,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "globe",
+      "description": "Uluslararası nitelikteki projeler.",
+      "year": null,
+      "order": 80,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "festivals": {
+      "title": "Festival ve Sanat Buluşması",
+      "value": 15,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "calendar",
+      "description": "Festival ve sanat buluşmaları.",
+      "year": null,
+      "order": 90,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "publications": {
+      "title": "Yayın ve Araştırma",
+      "value": 12,
+      "percentage": null,
+      "suffix": "+",
+      "icon": "book",
+      "description": "Yayın ve araştırma çalışmaları.",
+      "year": null,
+      "order": 100,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    "countries": {
+      "title": "İş Birliği Yapılan Ülke",
+      "value": null,
+      "percentage": null,
+      "suffix": "",
+      "icon": "globe",
+      "description": "Kaynağı belirtilmiş ülke kayıtlarının toplamı.",
+      "year": null,
+      "order": 110,
+      "visible": true,
+      "status": "pending",
+      "source": null,
+      "updatedAt": null
+    },
+    "partners": {
+      "title": "İş Birliği Yapılan Kurum",
+      "value": null,
+      "percentage": null,
+      "suffix": "",
+      "icon": "people",
+      "description": "Uluslararası ortak kurum sayısı.",
+      "year": null,
+      "order": 120,
+      "visible": true,
+      "status": "pending",
+      "source": null,
+      "updatedAt": null
+    },
+    "artists": {
+      "title": "Uluslararası Sanatçı",
+      "value": null,
+      "percentage": null,
+      "suffix": "",
+      "icon": "stage",
+      "description": "Uluslararası iş birliklerine katılan sanatçı sayısı.",
+      "year": null,
+      "order": 130,
+      "visible": true,
+      "status": "pending",
+      "source": null,
+      "updatedAt": null
+    },
+    "satisfaction": {
+      "title": "Üye Memnuniyeti",
+      "value": null,
+      "percentage": null,
+      "suffix": "",
+      "icon": "people",
+      "description": "Doğrulanmış üye anketinden yayımlanabilecek oran.",
+      "year": null,
+      "order": 140,
+      "visible": true,
+      "status": "pending",
+      "source": null,
+      "updatedAt": null
+    }
+  },
+  "groups": {
+    "main": [
+      "members",
+      "events",
+      "collaborations",
+      "training",
+      "audience"
+    ],
+    "impact": [
+      "productions",
+      "support",
+      "projects",
+      "festivals"
+    ],
+    "network": [
+      "countries",
+      "projects",
+      "partners",
+      "artists"
+    ],
+    "fields": [
+      "productions",
+      "training",
+      "festivals",
+      "support",
+      "projects",
+      "publications"
+    ]
+  },
+  "distribution": [
+    {
+      "title": "Performans ve Gösteri",
+      "value": 32,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    {
+      "title": "Atölye ve Eğitim",
+      "value": 18,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    {
+      "title": "Söyleşi ve Panel",
+      "value": 12,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    {
+      "title": "Sanatçı Buluşması",
+      "value": 10,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    },
+    {
+      "title": "Diğer Etkinlikler",
+      "value": 13,
+      "visible": true,
+      "status": "sample",
+      "source": null,
+      "updatedAt": null
+    }
+  ],
+  "history": {
+    "members": {
+      "type": "line",
+      "points": [
+        {
+          "year": 2022,
+          "value": 420,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2023,
+          "value": 670,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2024,
+          "value": 920,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2025,
+          "value": 1200,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        }
+      ]
+    },
+    "events": {
+      "type": "bar",
+      "points": [
+        {
+          "year": 2022,
+          "value": 24,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2023,
+          "value": 41,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2024,
+          "value": 62,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2025,
+          "value": 85,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        }
+      ]
+    },
+    "projects": {
+      "type": "bar",
+      "points": [
+        {
+          "year": 2022,
+          "value": 4,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2023,
+          "value": 8,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2024,
+          "value": 12,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2025,
+          "value": 18,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        }
+      ]
+    },
+    "audience": {
+      "type": "line",
+      "points": [
+        {
+          "year": 2022,
+          "value": 95000,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2023,
+          "value": 210000,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2024,
+          "value": 345000,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        },
+        {
+          "year": 2025,
+          "value": 500000,
+          "visible": true,
+          "status": "sample",
+          "source": null,
+          "updatedAt": null
+        }
+      ]
+    }
+  },
+  "partnerships": []
+}

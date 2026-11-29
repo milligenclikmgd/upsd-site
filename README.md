@@ -6,3 +6,7 @@
 - Ortak footer ve Global Layout `scripts/build.mjs` içinde tanımlıdır. Kök dizine eklenen HTML sayfaları build sırasında aynı header ve footer'ı alır. Yerleşimin özel bir noktasına eklemek için `<!-- global-header -->` ve `<!-- global-footer -->` işaretleri kullanılabilir.
 - Yeni editoryal sayfa eklemek için ortak menüye bağlantıyı ekleyin, ardından `content/pages.txt` dosyasına aynı adresle bir giriş yazın. Her girişte adres, yerleşim, görsel ve üst başlık, giriş paragrafı ve en az üç içerik bölümü yer alır. Build, karşılığı bulunmayan menü bağlantısını hata olarak bildirir.
 - Görsel kaynak listesi `content/photos.tsv` dosyasındadır. Yerel WebP sürümleri temsili olarak kullanılır.
+
+### Rakamlarla UPSD
+
+Bu sayfanın veri kaynağı `assets/upsd-statistics.json` dosyasıdır. `metrics` altındaki başlık, değer, yüzde, son ek, ikon, açıklama, yıl, sıra, görünürlük, kaynak ve güncelleme tarihi düzenlenebilir. `groups` göstergelerin yer aldığı bölümleri, `distribution` halka grafik kategorilerini, `history` yıllık serileri belirler. Veriyi yayımlamak için `status: "verified"` ile birlikte `source` ve `updatedAt` girin. `sample` kayıtları önizleme olarak etiketlenir. Etkinlik toplamı, görünür kategori kayıtlarından otomatik hesaplanır. Uluslararası ağ için `partnerships` dizisine ülke adı (`name`), `latitude`, `longitude`, kaynak ve güncelleme tarihi içeren doğrulanmış kayıtlar ekleyin. Harita zemini Natural Earth 1:110m ülke geometrilerinden türetilmiştir (naturalearthdata.com).

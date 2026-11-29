@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rakamlarla UPSD | Performans Sanatları ve Kurumsal Etki</title>
+  <meta name="description" content="UPSD’nin performans sanatları, eğitim, izleyici erişimi ve uluslararası iş birliklerine ilişkin gösterge ve grafiklerini keşfedin. Örnek veriler önizleme olarak işaretlenmiştir.">
+  <link rel="stylesheet" href="assets/upsd-report.css">
+  <script src="assets/upsd-report.js" type="module"></script>
+</head>
+<body>
+<!-- global-header -->
+<main class="report entry" lang="tr" dir="ltr">
+  <svg class="report-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="report-people" viewBox="0 0 32 32"><circle cx="16" cy="9" r="4"/><path d="M9 26v-3a7 7 0 0 1 14 0v3zM8 13a3 3 0 1 1 0-6m16 6a3 3 0 1 0 0-6M8 17a5 5 0 0 0-5 5v2h3m18-7a5 5 0 0 1 5 5v2h-3"/></symbol>
+    <symbol id="report-calendar" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="21" rx="3"/><path d="M10 4v6m12-6v6M4 14h24M10 19h2m4 0h2m4 0h2m-14 4h2m4 0h2"/></symbol>
+    <symbol id="report-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24M7 9h18M7 23h18"/></symbol>
+    <symbol id="report-education" viewBox="0 0 32 32"><path d="m2 12 14-6 14 6-14 6zm6 3v8c4 4 12 4 16 0v-8m6-3v11"/></symbol>
+    <symbol id="report-audience" viewBox="0 0 32 32"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8-13-8-13-8z"/><circle cx="16" cy="16" r="4"/></symbol>
+    <symbol id="report-stage" viewBox="0 0 32 32"><path d="M3 5h26M5 5v22m22-22v22M3 27h26M6 6c3 6 3 10 0 15m20-15c-3 6-3 10 0 15M12 22h8"/></symbol>
+    <symbol id="report-book" viewBox="0 0 32 32"><path d="M16 9c-4-3-8-4-13-3v18c5-1 9 0 13 3 4-3 8-4 13-3V6c-5-1-9 0-13 3v18M7 12l5 1m-5 4 5 1m13-6-5 1m5 4-5 1"/></symbol>
+  </svg>
+
+  <section class="report-hero" aria-labelledby="report-title">
+    <img src="assets/editorial/ballet.webp" srcset="assets/editorial/ballet-700.webp 700w, assets/editorial/ballet.webp 1200w" sizes="(max-width: 700px) 100vw, 56vw" alt="Sahne ışıkları altında prova yapan bale sanatçıları" fetchpriority="high" decoding="async">
+    <div class="report-hero-copy">
+      <nav class="report-breadcrumb" aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a><span aria-hidden="true">›</span><a href="kurumsal.html">Kurumsal</a><span aria-hidden="true">›</span><span aria-current="page">Rakamlarla UPSD</span></nav>
+      <h1 id="report-title">Rakamlarla UPSD</h1>
+      <p>Performans sanatlarının gelişimi, sanatçıların desteklenmesi ve uluslararası kültürel etkileşimin güçlendirilmesi için yürüttüğümüz çalışmaları rakamlarla keşfedin.</p>
+    </div>
+  </section>
+
+  <section class="report-main report-inset" aria-label="Ana istatistik göstergeleri">
+    <p class="report-data-note" id="report-data-note" role="status">Göstergeler yükleniyor.</p>
+    <noscript><p class="report-data-note">Göstergeleri ve grafikleri görüntülemek için JavaScript gerekir.</p></noscript>
+    <ul class="report-metrics report-metrics--main" data-metrics="main"></ul>
+  </section>
+
+  <section class="report-impact" aria-labelledby="report-impact-title">
+    <figure><img src="assets/editorial/auditorium.webp" srcset="assets/editorial/auditorium-700.webp 700w, assets/editorial/auditorium.webp 1440w" sizes="(max-width: 700px) 100vw, 49vw" alt="Kırmızı perde önünde sahne alan sanatçılar" loading="lazy" decoding="async"></figure>
+    <div class="report-impact-copy">
+      <h2 id="report-impact-title">Çalışmalarımızın Etki Alanı</h2>
+      <ul class="report-metrics report-metrics--compact" data-metrics="impact"></ul>
+    </div>
+  </section>
+
+  <section class="report-overview report-inset" aria-labelledby="report-overview-title">
+    <div class="report-overview-copy">
+      <h2 id="report-overview-title">UPSD Bir Bakışta</h2>
+      <p>Performanstan eğitime, etkinliklerin alanlara göre dağılımı.</p>
+    </div>
+    <div id="report-distribution" class="report-distribution"></div>
+    <aside id="report-satisfaction" class="report-satisfaction" aria-label="Üye memnuniyeti"></aside>
+  </section>
+
+  <section class="report-timeline report-inset" aria-labelledby="report-timeline-title">
+    <div class="report-timeline-heading">
+      <h2 id="report-timeline-title">Yıllara Göre UPSD’nin Gelişimi</h2>
+      <div class="report-series-controls" id="report-series-controls" aria-label="Grafik göstergesi"></div>
+    </div>
+    <div id="report-history" class="report-history" aria-live="polite"></div>
+  </section>
+
+  <section class="report-network report-inset" aria-labelledby="report-network-title">
+    <div class="report-map">
+      <svg viewBox="0 0 720 330" role="img" aria-labelledby="report-map-title report-map-desc">
+        <title id="report-map-title">UPSD uluslararası ağ haritası</title>
+        <desc id="report-map-desc">Türkiye, UPSD ağının başlangıç noktası olarak işaretlenmiştir.</desc>
+        <image href="assets/upsd-world-dots.svg" width="720" height="330"/>
+        <g id="report-map-links"></g>
+        <rect class="report-map-origin" x="370" y="77" width="120" height="42" rx="21"/>
+        <image href="assets/upsd-yatay-header-trim.png?v=1" x="379" y="81" width="102" height="34"/>
+        <text class="report-map-label" x="430" y="137" text-anchor="middle">Türkiye</text>
+      </svg>
+      <p id="report-network-note" class="report-data-note"></p>
+    </div>
+    <div class="report-network-copy">
+      <h2 id="report-network-title">Uluslararası Ağımız</h2>
+      <ul class="report-metrics report-metrics--compact" data-metrics="network"></ul>
+    </div>
+  </section>
+
+  <section class="report-fields report-inset" aria-labelledby="report-fields-title">
+    <h2 id="report-fields-title">Rakamlarla Faaliyet Alanlarımız</h2>
+    <ul class="report-metrics report-metrics--fields" data-metrics="fields"></ul>
+  </section>
+
+  <section class="report-contact report-inset" aria-labelledby="report-contact-title">
+    <h2 id="report-contact-title">Daha Büyük Projeler İçin Birlikteyiz</h2>
+    <p>Performans sanatlarının geleceğini birlikte şekillendirmek, çalışmalarımıza katkı sunmak ve iş birliği fırsatlarını değerlendirmek için bizimle iletişime geçin.</p>
+    <a href="iletisim.html">İletişime Geçin <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+<!-- global-footer -->
+</body>
+</html>
