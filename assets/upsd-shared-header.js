@@ -1,4 +1,4 @@
-const headerStyles = new URL("upsd-shared-header.css?v=23", document.currentScript.src).href;
+const headerStyles = new URL("upsd-shared-header.css?v=24", document.currentScript.src).href;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const host = document.querySelector("upsd-site-header");

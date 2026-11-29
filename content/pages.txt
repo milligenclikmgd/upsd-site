@@ -10,12 +10,6 @@ UPSD’nin kurumsal yaklaşımında güven, adalet ve saygı; katılımcılarla 
 Şeffaflık ve hesap verebilirlik|Amaç, rol ve sorumlulukların baştan açıklanması güveni güçlendirir. Geri bildirimlerin uygun kanallardan iletilebilmesi, programların değerlendirilmesine katkı verir.
 Bilimsel yaklaşım ve dayanışma|Alan uzmanlığına başvurmak, gözlemleri kaydetmek ve sonuçlardan öğrenmek sürdürülebilir çalışmalar için önemlidir. Dayanışma bu bilgiyi farklı ekiplerle paylaşmaya alan açar.
 
-faaliyet-raporu|report|research|Kurumsal şeffaflık
-Faaliyet raporu, bir dönemde yürütülen çalışmalarla bu çalışmaların sonuçlarını birlikte okumaya yarar. Program akışını, kaynak kullanımını ve öğrenilenleri birbirinden ayıran bir değerlendirme çerçevesi sunar.
-Raporun kapsamı|Etkinlik türü, hedef kitle, uygulama yeri ve raporlama dönemi belirtilerek faaliyetler karşılaştırılabilir hale gelir. Bir faaliyetin planı ile gerçekleşen uygulaması ayrı ele alınır.
-Etki ve değerlendirme|Katılımcı geri bildirimleri, gözlem notları ve doğrulanabilir katılım kayıtları birlikte değerlendirilir. Sonuçların hangi yöntemle elde edildiği açıklanır.
-Belgeye erişim|Belirli bir dönemin onaylı raporunu veya faaliyet belgesini talep etmek için dönem ve belge adını iletişim formunda belirtin. Bu sayfa raporlama çerçevesini açıklar ve kurumsal rapor yerine geçmez.
-
 kurumsal-kimlik|identity|art|Marka uygulamaları
 UPSD’nin görsel kimliği, sanat, spor ve eğitim çalışmalarının farklı mecralarda aynı kurumla ilişkilendirilmesini sağlar. Logo kullanımı, renk ve tipografi kararları birlikte değerlendirilmelidir.
 Logo ve okunabilirlik|Logoya yeterli boşluk bırakın ve orantısını koruyun. Fotoğraf üzerinde kullanım gerekiyorsa logonun çevresindeki alanın okunabilirliğini kontrol edin.
@@ -29,7 +23,7 @@ Gönüllü olarak nasıl katkı sunabilirim?|Katkı alanınızı ve ayırabilece
 Kurumsal iş birliği için ne hazırlamalıyım?|Proje amacı, hedef kitle, uygulama yeri ve kurumunuzun üstlenebileceği rolü özetleyen kısa bir teklif hazırlayın. İlk görüşme için iletişim formunu kullanın.
 Kurumun görsellerini kullanabilir miyim?|Kullanım amacınızı ve mecrayı belirterek onay isteyin. Tasarımda logo ve renklerin tutarlı uygulanması için Kurumsal Kimlik Kılavuzu’na bakın.
 
-onursal-baskanlar|profile|auditorium|Kurumsal temsil
+onursal-baskanlar|profile|empty-theatre|Kurumsal temsil
 Onursal başkanlık, bir kurumun değerlerine mesleki deneyim ve toplumsal katkı üzerinden destek sunan bir temsil biçimidir. Bu sayfa rolün derneğin amaçlarıyla ilişkisini açıklar.
 Deneyim ve rehberlik|Sanat, spor ve eğitim alanlarında farklı deneyimler, gençlere yönelik çalışmaların daha geniş bir bakışla ele alınmasını sağlar. Deneyim paylaşımı bir etkinlik, konuşma veya danışma oturumu biçiminde olabilir.
 Kurumsal temsil|Onursal bir unvan ile idari karar yetkisi aynı işlevi taşımaz. Resmî davet ve temsil taleplerinde ilgili görev ve iletişim kişisi kurum üzerinden teyit edilmelidir.
@@ -59,7 +53,7 @@ Faaliyet koordinasyonu|Etkinlik ve program taleplerinde önerilen tarih aralığ
 İş birliği ve iletişim|Kurumlar, eğitimciler ve gönüllüler iletişim formunda ilgili başlığı seçerek önerilerini iletebilir. Görsel kullanım, basın veya belge taleplerini konusu ile belirtin.
 Yerel talepler|Şehir düzeyindeki öneriler için faaliyet yerini ve yerel muhatabı belirtin. Birden fazla il içeren fikirlerde beklenen görev paylaşımını özetleyin.
 
-temsilcilikler|directory|network|Yerelde katılım
+temsilcilikler|directory|meeting|Yerelde katılım
 Temsilcilikler, sanat, spor ve eğitim alanlarındaki fikirlerin yerel ihtiyaçlar ve ortaklarla buluşması için bir iletişim zemini oluşturur.
 Yerel etkinlik önerisi|Şehrinizdeki ihtiyaç, hedef kitle ve kullanılabilecek alanı tarif edin. Okul, spor tesisi, kültür merkezi veya atölye gibi uygun mekânların koşullarını belirtin.
 Şehir ağı|Ana sayfadaki şehir haritası yerel ağın görsel keşfi için kullanılabilir. Güncel temsilci ve görev bilgilerini doğrudan genel merkezden teyit edin.
@@ -77,19 +71,19 @@ Katkı biçimleri|Mekân, ulaşım, ekipman, yayın veya finansman desteği bir 
 Görünürlük ve sorumluluk|Marka görünürlüğü, katılımcı güvenliği ve programın amacıyla uyumlu biçimde planlanır. Kullanılacak kanallar ve onay akışı öneri aşamasında netleştirilir.
 İlk görüşme|Desteklemek istediğiniz çalışma alanını ve katkı biçimini paylaşın. Kurumsal hedefleriniz ve öngördüğünüz dönem varsa görüşmeye ekleyin.
 
-sanat-markalari|directory|stage|Proje portföyü
+sanat-markalari|directory|empty-theatre|Proje portföyü
 UPSD’nin sanat başlıklarını sahne üretimi, kültürel anlatı ve gençlerin sanatsal deneyimi üzerinden keşfedin. Her proje kendi konusu ve üretim yaklaşımıyla ele alınır.
 Sahne ve yorum|Bir sahne çalışmasında prova, yorum, ritim ve sahneye yerleşim birbirini tamamlar. Genç katılımcılar farklı roller üzerinden üretim sürecini tanıyabilir.
 Kültürel anlatı|Yerel hikâyeler ve kültürel ifade biçimleri farklı disiplinler aracılığıyla sahneye taşınabilir. Araştırma ve dramaturji, anlatının bağlamını görünür kılar.
 Projeleri keşfedin|Aşağıdaki proje sayfaları, her başlığın yaratıcı odağını ve olası katkı alanlarını ayrı ayrı ele alır.
 
-nova-sanat|feature|stage|Sahne sanatları
+nova-sanat|feature|empty-theatre|Sahne sanatları
 Nova Sanat başlığı, sahne sanatlarında fikir geliştirme, prova ve performans arasındaki yaratıcı sürece odaklanır. Oyuncu, müzisyen ve dansçıların farklı ifade yöntemlerini ortak bir üretim içinde keşfetmesine alan açan bir yaklaşım sunar.
 Atölyede deneme|Beden, ses ve ritim çalışmalarıyla bir fikrin sahnede nasıl ifade edilebileceği araştırılır. Kısa doğaçlamalar katılımcıların kendi malzemesini geliştirmesine yardımcı olur.
 Prova ve geri bildirim|Üretim, sahne üzerinde tekrar edilerek olgunlaşır. İzleyici bakışı, zamanlama ve ekip içi iletişim provalarda ayrı ayrı ele alınabilir.
 Üretime katkı|Koreografi, müzik, dramaturji veya teknik sahne alanında katkı önermek isteyenler çalışma örneği ve rollerini paylaşabilir.
 
-zumrudu-ankara-muzikali|poster|auditorium|Müzikal
+zumrudu-ankara-muzikali|poster|empty-theatre|Müzikal
 Zümrüdü Ankara Müzikali, adını taşıdığı kenti müzikli sahne anlatısıyla ele alan proje başlığıdır. Metin, müzik ve hareketin birlikte işlemesi bir müzikalin anlatı gücünü belirler.
 Kente dair anlatı|Ankara ile ilişkilendirilen mekânlar, sesler ve gündelik yaşam ayrıntıları bir sahne metni için yaratıcı çıkış noktalarıdır. Yerel anlatının bağlamını korumak için araştırma ve metin çalışması birlikte ilerler.
 Müzik ve sahne hareketi|Şarkı, konuşma ve koreografinin anlatının hangi bölümünü taşıdığı provalarda denenir. Kostüm, dekor ve ışık tasarımı bu bütünlüğü görsel olarak destekler.
@@ -107,7 +101,7 @@ Mektebim Yıldızları, öğrencilerin ilgi alanlarını keşfetmesi, denemesi v
 Güvenle dene|Küçük gruplarla yapılan çalışmalar, deneme ve geri bildirim için destekleyici bir ortam sağlar. Eğitimcinin görevi sürece rehberlik etmek ve katılımı teşvik etmektir.
 Üretimini paylaş|Öğrenme süreci bir sunum, kısa performans veya ortak çalışma ile görünür hale gelebilir. Okullar iş birliği için yaş grubu, süre ve etkinlik alanını paylaşabilir.
 
-spor-markalari|directory|sport|Branş odaklı gelişim
+spor-markalari|directory|sports-hall|Branş odaklı gelişim
 Spor markaları, gençlerin farklı takım sporlarında temel teknik, oyun bilgisi ve düzenli antrenman alışkanlığı geliştirmesine odaklanan proje başlıklarını bir araya getirir.
 Temel hareket ve branş tekniği|Her sporun temel hareketleri ayrı öğrenme basamakları gerektirir. Başlangıç düzeyinde hareket kalitesi, güvenli uygulama ve doğru ekipman önceliklidir.
 Oyun bilgisi ve takım|Takım içinde iletişim, alan kullanımı ve karar verme becerileri küçük oyunlarla desteklenebilir. Antrenman hedefi yaş ve deneyime göre uyarlanır.
@@ -119,13 +113,13 @@ Top hakimiyeti ve bitiriş|Dripling, pas, duruş ve şut mekaniği kontrollü te
 Oyun içinde karar verme|Küçük gruplu oyunlar, savunma yerleşimini okuma ve boş alanı kullanma fırsatı sunar. Takım iletişimi ve geçiş oyunu uygulamalarda birlikte ele alınır.
 Katılım bilgisi|Yaş grubu, deneyim düzeyi ve şehir bilgisi, mevcut çalışma seçenekleri hakkında doğru yönlendirme yapılmasını kolaylaştırır.
 
-voleybol-gelisim-merkezi|feature|volleyball|Voleybol eğitimi
+voleybol-gelisim-merkezi|feature|sports-hall|Voleybol eğitimi
 Voleybol Gelişim Merkezi başlığı, file önünde ve arka alanda temel teknikleri öğrenme, takım dizilişini anlama ve birlikte oyun kurma becerilerine odaklanır.
 Temas kalitesi|Manşet, parmak pası ve servis kontrollü tekrarlarla geliştirilir. Topun geliş yönünü okuma ve doğru pozisyon alma, temas kalitesiyle birlikte çalışılır.
 Saha paylaşımı|Servis karşılama, savunma ve hücum geçişlerinde oyuncuların rol paylaşımı belirleyicidir. İletişim ve rotasyon becerileri küçük oyunlarla çalışılabilir.
 Antrenman ortamı|File yüksekliği, top tipi ve egzersiz şiddeti yaş ve deneyime göre değerlendirilir. Çalışma seçeneklerini öğrenmek için yaş grubu ve şehir bilgisiyle iletişime geçin.
 
-futsal-gelisim-merkezi|feature|futsal|Salon futbolu
+futsal-gelisim-merkezi|feature|sports-hall|Salon futbolu
 Futsal Gelişim Merkezi başlığı, dar alanda top kontrolü ve hızlı karar vermeye dayanan salon futbolu becerilerini geliştirme yaklaşımını ele alır.
 Dar alanda teknik|Tabanla kontrol, kısa pas ve ilk dokunuş çalışmaları oyuncunun baskı altında topu yönetmesine yardım eder. Vücut pozisyonu ve oyun yönü teknikle birlikte ele alınır.
 Geçiş ve alan kullanımı|Top kazanıldığında veya kaybedildiğinde hızlı yerleşim, futsalın belirleyici unsurlarındandır. Küçük oyunlar, oyuncuların savunma ve hücum rollerini anlamasını destekler.
@@ -149,7 +143,7 @@ Tema ve oturum|Bir temanın kapsamı, oturumları birbirine bağlayan sorular ü
 Bildiri ve değerlendirme|Bir bildiri önerisi hazırlanırken araştırma sorusu, yöntem ve katkı özeti açık olmalıdır. Çağrı metninde belirtilen format ve teslim koşulları esas alınır.
 Katılım ve program|Yayımlanan oturum bilgileri, konuşmacılar ve katılım koşulları duyuru üzerinden takip edilir. Akademik iş birliği önerinizi etkinlik temasıyla birlikte iletebilirsiniz.
 
-konferanslar|programme|auditorium|Uzman konuşmaları
+konferanslar|programme|empty-theatre|Uzman konuşmaları
 Konferanslar, bir konunun uzman bakışıyla derinlemesine ele alınmasına ve dinleyicilerin ortak sorular etrafında buluşmasına imkân verir.
 Konu ve hedef kitle|Bir konuşmanın kapsamı dinleyicinin bilgi düzeyine göre belirlenir. Bir tema eğitimci, öğrenci ya da spor profesyonelleri için farklı örneklerle ele alınabilir.
 Etkileşim|Soru-cevap ve görüş paylaşımı, uzman konuşmasını dinleyicilerin deneyimiyle ilişkilendirir. Sorular, program akışına ve moderasyon biçimine uygun alınır.
@@ -179,7 +173,7 @@ Sahne metni ve dramaturji|Oyun metni, uyarlama ve sahne yorumunu birlikte okumak
 Sanat eğitimi|Atölye ve öğretim kaynaklarını yaş grubu, süre ve uygulama ortamı açısından değerlendirin. Örnek çalışmaları kendi grubunuzun ihtiyaçlarına uyarlarken kazanımı koruyun.
 Kültürel miras okumaları|Bir kültürel öğenin bölgesi, dönemi ve aktarım biçimi hakkında bilgi veren kaynakları önceliklendirin. Saha kaydı ve yorum metnini birbirinden ayırarak okuyun.
 
-ulusal-spor-yayinlari|library|training|Ulusal yayınlar
+ulusal-spor-yayinlari|library|sports-hall|Ulusal yayınlar
 Türkiye’de spor eğitimi, takım oyunları ve genç sporcu gelişimi üzerine kaynakları değerlendirmek için konu odaklı bir okuma rehberi.
 Antrenman planlama|Bir egzersiz dizisinin hedefi, tekrar sıklığı ve dinlenme koşulları birlikte okunur. Yaş grubu belirtilmeyen bir uygulama planını doğrudan sahaya aktarmayın.
 Takım sporları pedagojisi|Branşa özgü teknikler ve oyun içi kararlar farklı öğrenme basamaklarında ele alınır. Antrenörlük kaynakları oyuncunun deneyim düzeyine göre seçilmelidir.
@@ -191,13 +185,13 @@ Bağlamı karşılaştırma|Bir ülkenin eğitim sistemi, saha koşulları ve k�
 Kaynak niteliği|Yazarın alanı, yayıncının niteliği, tarihleme ve yöntem, yabancı dildeki bir yayının değerlendirilmesinde temel göstergelerdir.
 Uyarlama ve erişim|Bir çevirinin özgün kaynağına ulaşın. Yayın kullanım şartlarını kontrol edin ve bir uygulama önerisini yerel koşullara göre değerlendirin.
 
-uluslararasi-sanat-yayinlari|library|stage|Uluslararası yayınlar
+uluslararasi-sanat-yayinlari|library|empty-theatre|Uluslararası yayınlar
 Performans sanatı, yaratıcı eğitim ve kültürler arası sahne üretimine dair uluslararası yayınları değerlendirmek için bir okuma rotası.
 Performans çalışmaları|Canlı performans, beden ve mekân üzerine yayınlar farklı disiplinlerin kavramlarını bir araya getirir. Bir kavramın araştırma, eleştiri veya prova pratiğinde nasıl kullanıldığına bakın.
 Yaratıcı öğrenme|Yayınların katılımcı yaşı, kurum türü ve uygulama süresi bilgisi örneklerin karşılaştırılmasını sağlar. Ders ve atölye modellerini kültürel bağlamıyla birlikte değerlendirin.
 Kültürler arası üretim|Ortak yapım, turne ve çok dilli sahne deneyimine dair kaynaklar temsil ve bağlam sorularını görünür kılar. Çeviri ve dramaturji tekniklerini örnekler üzerinden inceleyin.
 
-uluslararasi-spor-yayinlari|library|sport|Uluslararası yayınlar
+uluslararasi-spor-yayinlari|library|sports-hall|Uluslararası yayınlar
 Spor bilimi, antrenörlük ve genç sporcu gelişimi alanlarında uluslararası yayınlara yaklaşmak için bir kaynak değerlendirme rehberi.
 Araştırma yöntemini okumak|Örneklemin yaşı, deneyimi ve çalışma süresi sonuçların hangi gruplara uygulanabileceğini etkiler. Tek bir performans ölçüsünü genel gelişimle eşitlemeyin.
 Antrenman önerileri|Yük ve toparlanma önerilerini ilgili branş, sezon dönemi ve katılımcı düzeyiyle birlikte okuyun. Farklı branşlara ait uygulamalar doğrudan karşılaştırılamayabilir.
@@ -209,7 +203,7 @@ Başvuru bilgisi|Bir program duyurusunda katılımcı grubu, başvuru yöntemi v
 Yer ve program akışı|Yüz yüze etkinliklerde mekân ve saat, çevrim içi etkinliklerde erişim yöntemi ve saat dilimi önemlidir. Etkinlikten önce kurumun son bilgilendirmesini esas alın.
 Katılım kanalları|Gönüllü katkı, akademik öneri ve kurumsal iş birliği talepleri farklı amaçlar taşır. Önerinizi ilgili konu başlığı altında kısa ve açık biçimde iletin.
 
-haberler|editorial|network|Editoryal dosyalar
+haberler|editorial|meeting|Editoryal dosyalar
 Sanat, spor ve eğitim arasında kurulan çalışmaların arkasındaki fikirleri üç editoryal dosyada inceleyin. Bu metinler, kurum adına gerçekleşmiş etkinlik haberi veya sonuç duyurusu niteliği taşımaz.
 Sahne üretiminin görünmeyen kısmı|Bir gösteri sahneye çıkmadan önce metin, prova, teknik hazırlık ve ekip içi iletişim aşamalarından geçer. Müzik ve hareketin birlikte ele alındığı işlerde bu hazırlık yaratıcı kararların temelini oluşturur.
 Takım sporunda karar verme|Antrenmanda hedeflenen bir hareket, oyun sırasında farklı baskılar altında yeniden yorumlanır. Küçük oyunlar sporcuya alanı okuma ve ekip arkadaşlarıyla iletişim kurma deneyimi kazandırır.

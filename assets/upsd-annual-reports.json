@@ -1,0 +1,36 @@
+[
+  {
+    "year": 2025,
+    "title": "2025 Yılı Faaliyet Raporu",
+    "status": "draft",
+    "paragraphs": [
+      "Bu örnek rapor, performans sanatları kapsamındaki çalışmaları sanat üretimi, eğitim ve kültürel iş birliği başlıkları altında anlatmak için hazırlanmıştır. Metin, UPSD’nin 2025 yılına ait onaylı faaliyet kaydı yayımlandığında güncellenebilir.",
+      "Sanatsal üretim bölümünde tiyatro, müzik ve disiplinlerarası sahne çalışmalarının amacı ve hazırlık süreci anlatılabilir. Faaliyetin adı, yürütüldüğü yer ve ortak kurumlar doğrulanmış bilgiler üzerinden eklenebilir.",
+      "Eğitim çalışmalarında atölyelerin hedef kitlesi ve üzerinde durulan beceriler, kültürel iş birliklerinde ise ortak çalışmanın kapsamı ve ortaya çıkan sonuçlar kayda geçirilebilir. Katılım bilgileri, ilgili yılın kayıtlarıyla birlikte değerlendirilir.",
+      "Aşağıdaki fotoğraflar rapor galerisinin yerleşimini gösteren temsili karelerdir."
+    ],
+    "photos": [
+      {"src": "assets/editorial/empty-theatre.webp", "thumbnail": "assets/editorial/empty-theatre-700.webp", "title": "Tiyatro Salonu"},
+      {"src": "assets/editorial/orchestra.webp", "thumbnail": "assets/editorial/orchestra-700.webp", "title": "Orkestra Dinletisi"},
+      {"src": "assets/editorial/conference.webp", "thumbnail": "assets/editorial/conference-700.webp", "title": "Kültür Sanat Buluşması"},
+      {"src": "assets/editorial/meeting.webp", "thumbnail": "assets/editorial/meeting-700.webp", "title": "İş Birliği Görüşmesi"},
+      {"src": "assets/editorial/books.webp", "thumbnail": "assets/editorial/books-700.webp", "title": "Eğitim Hazırlıkları"},
+      {"src": "assets/editorial/research.webp", "thumbnail": "assets/editorial/research-700.webp", "title": "Program Değerlendirmesi"}
+    ]
+  },
+  {
+    "year": 2024,
+    "title": "2024 Yılı Faaliyet Raporu",
+    "status": "draft",
+    "paragraphs": [
+      "Bu örnek metin, 2024 yılı raporunun web arşivinde nasıl sunulacağını gösterir. Resmî kayıtlar eklendiğinde yılın çalışma öncelikleri ve bu öncelikler kapsamında yürütülen faaliyetler konu sırasıyla açıklanabilir.",
+      "Sahne sanatları, sanatçıların mesleki gelişimi ve deneyim paylaşımı, faaliyet anlatısında ayrı paragraflar halinde ele alınabilir. Yıl sonunda alınan geri bildirimler ve devam eden iş birlikleri de ilgili faaliyetlerle birlikte aktarılabilir.",
+      "Galerideki kareler temsili seçilmiştir. Arşiv doğrulandığında galeriye, yılına ve metindeki faaliyetlere ait fotoğraflar eklenebilir."
+    ],
+    "photos": [
+      {"src": "assets/editorial/conference.webp", "thumbnail": "assets/editorial/conference-700.webp", "title": "Söyleşi ve Panel"},
+      {"src": "assets/editorial/empty-theatre.webp", "thumbnail": "assets/editorial/empty-theatre-700.webp", "title": "Sahne Hazırlıkları"},
+      {"src": "assets/editorial/orchestra.webp", "thumbnail": "assets/editorial/orchestra-700.webp", "title": "Müzik Dinletisi"}
+    ]
+  }
+]

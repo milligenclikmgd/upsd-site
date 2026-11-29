@@ -10,3 +10,7 @@
 ### Rakamlarla UPSD
 
 Bu sayfanın veri kaynağı `assets/upsd-statistics.json` dosyasıdır. `metrics` altındaki başlık, değer, yüzde, son ek, ikon, açıklama, yıl, sıra, görünürlük, kaynak ve güncelleme tarihi düzenlenebilir. `groups` göstergelerin yer aldığı bölümleri, `distribution` halka grafik kategorilerini, `history` yıllık serileri belirler. Veriyi yayımlamak için `status: "verified"` ile birlikte `source` ve `updatedAt` girin. `sample` kayıtları önizleme olarak etiketlenir. Etkinlik toplamı, görünür kategori kayıtlarından otomatik hesaplanır. Uluslararası ağ için `partnerships` dizisine ülke adı (`name`), `latitude`, `longitude`, kaynak ve güncelleme tarihi içeren doğrulanmış kayıtlar ekleyin. Harita zemini Natural Earth 1:110m ülke geometrilerinden türetilmiştir (naturalearthdata.com).
+
+### Faaliyet raporları
+
+Raporları `assets/upsd-annual-reports.json` dosyasından yönetin. Her kayıt `year`, `title`, `paragraphs` ve `photos` alanlarını içerir. Fotoğrafları sıralamak için dizideki yerlerini değiştirin. `src` büyük görseli, isteğe bağlı `thumbnail` önizlemeyi, `title` 3–4 kelimelik köşe başlığını belirtir. Yeni bir yıl otomatik olarak menüye eklenir ve en güncel yıl varsayılan olur. Onaylı metin ve fotoğraflar hazır olduğunda `status` alanını `published` yapın. Görsel kontrolü için `AGENTS.md` dosyasını izleyin.

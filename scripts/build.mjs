@@ -33,15 +33,13 @@ if (!categories.length || !inventory.length) {
 }
 
 const photoDescriptions = {
-  stage: 'Dans ve beden hareketi üzerine sahne provası', auditorium: 'Kırmızı perde önünde sahne performansı',
   festival: 'Sahne ışıkları altında izleyici topluluğu', classroom: 'Sınıfta grup çalışması yapan öğrenciler',
-  basketball: 'Çembere doğru ilerleyen basketbol topu', training: 'Salonda antrenman yapan sporcular',
-  team: 'Bir masa etrafında birlikte çalışan ekip', meeting: 'Toplantı masasında görüşen iş birliği ekibi',
+  basketball: 'Çembere doğru ilerleyen basketbol topu', team: 'Bir masa etrafında birlikte çalışan ekip', meeting: 'Toplantı masasında görüşen iş birliği ekibi',
   conference: 'Konferans salonunda konuşmayı dinleyen katılımcılar', research: 'Araştırma notlarını değerlendiren çalışma ekibi',
-  books: 'Bir çalışma defterine not alan kişi', network: 'Yan yana oturan arkadaş grubu',
-  sport: 'Atletizm pistinde başlangıç pozisyonu', workshop: 'Bilgisayar başında birlikte öğrenen atölye katılımcıları',
-  art: 'Sahne ışıkları altında canlı gösteri', volleyball: 'Salonda file üzerinden smaç vuran voleybolcu',
-  futsal: 'Kapalı sahada top ile oynayan futsal katılımcıları',
+  books: 'Bir çalışma defterine not alan kişi', workshop: 'Bilgisayar başında birlikte öğrenen atölye katılımcıları',
+  art: 'Sahne ışıkları altında canlı gösteri',
+  'empty-theatre': 'Kırmızı perdeli tiyatro sahnesi ve boş salon',
+  'sports-hall': 'Boş kapalı spor salonu',
 };
 
 const entries = (await read('content/pages.txt')).trim().split(/\n\s*\n/).map(block => {
@@ -110,7 +108,7 @@ function render(page) {
     body = `<section class="entry-faq"><h2>Katılım hakkında</h2>${page.sections.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
   }
   if (page.layout === 'gallery') {
-    body = `<section class="entry-gallery">${page.sections.map(([heading,text],i)=>`<article>${figure(['auditorium','basketball','classroom'][i])}<h2>${esc(heading)}</h2><p>${esc(text)}</p></article>`).join('')}</section>`;
+    body = `<section class="entry-gallery">${page.sections.map(([heading,text],i)=>`<article>${figure(['empty-theatre','basketball','classroom'][i])}<h2>${esc(heading)}</h2><p>${esc(text)}</p></article>`).join('')}</section>`;
   }
   if (page.layout === 'identity') {
     body = `<div class="brand-kit"><img src="assets/upsd-yatay-header-trim.png" alt="UPSD yatay logosu" width="360" height="80"><div><span style="--swatch:#0057b8">#0057B8</span><span style="--swatch:#071e3b">#071E3B</span></div></div>`+body;

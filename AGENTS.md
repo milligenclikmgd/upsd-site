@@ -1,0 +1,9 @@
+# UPSD proje talimatları
+
+## Kurumsal görsel standardı
+
+- Bu standart tüm sayfalarda, haberlerde, sliderlarda, bannerlarda, galeri fotoğraflarında, arka planlarda, posterlerde ve videolarda geçerlidir. Stok, kurum arşivi ve yapay zekâ üretimleri aynı şekilde değerlendirilir.
+- Çıplaklık veya kısmi çıplaklık, açıkta kalan kalça, göğüs, bel, karın veya kalçayı ön plana çıkaran kadrajlar, aşırı açık, kısa, transparan ya da vücut hatlarını belirginleştiren kıyafetler, mayo, bikini, iç çamaşırı ve cinsel çağrışımlı poz veya kompozisyonlar kullanılmaz. Dans, bale, tiyatro ve performans sanatı istisna değildir.
+- Kadın ve erkek katılımcılarda sade, ölçülü ve kapalı kıyafetler tercih edilir. Boş tiyatro ve kültür salonları, perdeler, ışıklar, enstrümanlar, uygun kıyafetli topluluklar, atölyeler ve kurumsal toplantılar önceliklidir. Görselin uygunluğu belirsizse boş sahne, mekân veya sanat objesi kullanılır.
+- Yayımdan önce yeni ve değiştirilen görselleri gerçek görüntü üzerinden denetle. Masaüstü ve mobil kırpmaları, `srcset` varyantlarını, galeri büyütmelerini, CSS arka planlarını ve video karelerini kontrol et. Kaynak ve kullanım hakkını `content/photos.tsv` dosyasında belgele. Temsili kareleri kurumun gerçekleşmiş etkinliği olarak sunma.
+- Bu kontrol, yeni içerik eklerken ve mevcut sayfaları güncellerken uygulanır. Bir görsel uygun değilse onu kullanan tüm sayfa, şablon ve stillerdeki başvurularını uygun kaynakla değiştirip derleme çıktısını yeniden kontrol et.

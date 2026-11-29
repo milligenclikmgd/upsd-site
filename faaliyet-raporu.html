@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Faaliyet Raporu | UPSD</title>
+  <meta name="description" content="UPSD faaliyet raporlarını yıla göre okuyun ve ilgili fotoğraf galerilerini inceleyin.">
+  <link rel="stylesheet" href="assets/upsd-annual-reports.css">
+  <script src="assets/upsd-annual-reports.js" type="module"></script>
+</head>
+<body>
+<!-- global-header -->
+<main class="entry annual-report" lang="tr" dir="ltr">
+  <section class="annual-hero" aria-labelledby="annual-title">
+    <img src="assets/editorial/empty-theatre.webp" srcset="assets/editorial/empty-theatre-700.webp 700w, assets/editorial/empty-theatre.webp 1440w" sizes="(max-width: 680px) 100vw, 58vw" alt="Kırmızı koltuklu tiyatro salonu ve sahne" decoding="async" fetchpriority="high">
+    <div class="annual-hero-copy">
+      <nav class="annual-breadcrumb" aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a><span aria-hidden="true">›</span><a href="kurumsal.html">Kurumsal</a><span aria-hidden="true">›</span><span aria-current="page">Faaliyet Raporu</span></nav>
+      <h1 id="annual-title">Faaliyet Raporu</h1>
+      <p>UPSD’nin performans sanatları, eğitim ve kültürel iş birliği alanlarındaki çalışmalarını yıllara göre inceleyin.</p>
+    </div>
+  </section>
+
+  <div class="annual-select">
+    <label for="annual-year">Rapor Yılı</label>
+    <select id="annual-year" disabled><option>Yıllar yükleniyor</option></select>
+  </div>
+
+  <div class="annual-content">
+    <p id="annual-status" class="annual-status" role="status">Faaliyet raporları yükleniyor.</p>
+    <noscript><p>Yıl seçmek ve raporları okumak için JavaScript’i etkinleştirin.</p></noscript>
+    <article id="annual-article" aria-labelledby="annual-report-title" hidden>
+      <h2 id="annual-report-title"></h2>
+      <div id="annual-paragraphs"></div>
+    </article>
+
+    <section id="annual-gallery" class="annual-gallery" aria-labelledby="annual-gallery-title" hidden>
+      <h2 id="annual-gallery-title">Yılın Öne Çıkan Faaliyetlerinden Kareler</h2>
+      <ul id="annual-photos"></ul>
+    </section>
+  </div>
+
+  <dialog id="annual-lightbox" class="annual-lightbox" aria-labelledby="annual-photo-title">
+    <div class="annual-lightbox-top"><span id="annual-position"></span><button type="button" id="annual-close" aria-label="Galeriyi kapat" autofocus>×</button></div>
+    <figure><img id="annual-large-photo" alt=""><figcaption id="annual-photo-title"></figcaption></figure>
+    <div class="annual-lightbox-nav">
+      <button type="button" data-step="-1" aria-label="Önceki fotoğraf">‹</button>
+      <button type="button" data-step="1" aria-label="Sonraki fotoğraf">›</button>
+    </div>
+  </dialog>
+</main>
+<!-- global-footer -->
+</body>
+</html>
