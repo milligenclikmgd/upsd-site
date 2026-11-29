@@ -1,4 +1,4 @@
-const headerStyles = new URL("upsd-shared-header.css?v=20", document.currentScript.src).href;
+const headerStyles = new URL("upsd-shared-header.css?v=21", document.currentScript.src).href;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const host = document.querySelector("upsd-site-header");
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         <a class="btn volunteer" href="#gonullu">Gönüllü Ol</a>
       </nav>
       <button class="hamb" aria-label="Menüyü aç">☰</button>
-      <nav class="nav" id="upsd-mobile-nav" aria-label="Mobil menü"></nav>
+      <nav class="nav" id="upsd-mobile-nav" inert aria-label="Mobil menü"></nav>
     </div>
   </header>
 </div>`;
@@ -266,6 +266,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   hamb.setAttribute("aria-controls", "upsd-mobile-nav");
   const setMobileMenuOpen = open => {
     nav.classList.toggle("open", open);
+    nav.inert = !open;
     hamb.setAttribute("aria-expanded", String(open));
   };
   hamb.addEventListener("click", () => setMobileMenuOpen(!nav.classList.contains("open")));
