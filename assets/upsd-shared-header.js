@@ -1,4 +1,4 @@
-const headerStyles = new URL("upsd-shared-header.css?v=19", document.currentScript.src).href;
+const headerStyles = new URL("upsd-shared-header.css?v=20", document.currentScript.src).href;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const host = document.querySelector("upsd-site-header");
@@ -40,9 +40,9 @@ document.addEventListener("DOMContentLoaded",()=>{
           <button class="menu-trigger" data-page="kurumsal.html">Kurumsal <span class="caret">⌄</span></button>
           <div class="mega cols-3">
             <div class="mega-column">
-              <a href="#kurumsal">Kuruluş Öykümüz</a>
-              <a href="#kurumsal">Hikâyemiz</a>
-              <a href="#kurumsal">Rakamlarla Upsd</a>
+              <a href="kurumsal.html">Kuruluş Öykümüz</a>
+              <a href="kurumsal.html#hikayemiz">Hikâyemiz</a>
+              <a href="#sayilar">Rakamlarla Upsd</a>
             </div>
             <div class="mega-column">
               <a href="#kurumsal">Neler Yapıyoruz?</a>
@@ -139,22 +139,39 @@ document.addEventListener("DOMContentLoaded",()=>{
         <a class="btn volunteer" href="#gonullu">Gönüllü Ol</a>
       </nav>
       <button class="hamb" aria-label="Menüyü aç">☰</button>
-      <nav class="nav">
-        <a href="#kurumsal">Kurumsal</a>
-        <a href="#kurumsal">Organizasyon</a>
-        <a href="#faaliyetler">Projeler</a>
-        <a href="#faaliyetler">Faaliyetlerimiz</a>
-        <a href="#haberler">Kütüphane</a>
-        <a href="#haberler">Duyurular</a>
-        <a href="iletisim.html">İletişim</a>
-        <a class="btn volunteer" href="#gonullu">Gönüllü Ol</a>
-      </nav>
+      <nav class="nav" id="upsd-mobile-nav" aria-label="Mobil menü"></nav>
     </div>
   </header>
 </div>`;
 
   const header = root.querySelector(".header");
   const rail = root.querySelector(".side-rail");
+  const nav = header.querySelector(".nav");
+
+  // Use the shared desktop navigation as the source for the mobile sections.
+  for (const item of header.querySelectorAll(".header-left > *, .header-right > *")) {
+    if (item.matches("a")) {
+      nav.append(item.cloneNode(true));
+      continue;
+    }
+
+    const section = document.createElement("details");
+    section.className = "mobile-menu-section";
+    const summary = document.createElement("summary");
+    const label = item.querySelector(".menu-trigger").cloneNode(true);
+    label.querySelector(".caret")?.remove();
+    summary.textContent = label.textContent.trim();
+    const links = document.createElement("div");
+    links.className = "mobile-menu-links";
+    for (const entry of item.querySelectorAll(".mega-column > h3, .mega-column > a")) {
+      const linkOrTitle = entry.cloneNode(true);
+      linkOrTitle.classList.remove("mega-title");
+      links.append(linkOrTitle);
+    }
+    section.append(summary, links);
+    nav.append(section);
+  }
+
   const page = location.pathname.split("/").pop() || "index.html";
   if (page !== "index.html") {
     header.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -244,12 +261,22 @@ document.addEventListener("DOMContentLoaded",()=>{
     const titleKey=normalized(document.title);if(locale!=="tr"&&dictionary[titleKey])document.title=dictionary[titleKey];
   };
   window.upsdLocalize=localize;
-  const hamb=header.querySelector(".hamb"),nav=header.querySelector(".nav");
+  const hamb = header.querySelector(".hamb");
   hamb.setAttribute("aria-expanded", "false");
   hamb.setAttribute("aria-controls", "upsd-mobile-nav");
-  nav.id = "upsd-mobile-nav";
-  hamb.addEventListener("click", () => {
-    hamb.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+  const setMobileMenuOpen = open => {
+    nav.classList.toggle("open", open);
+    hamb.setAttribute("aria-expanded", String(open));
+  };
+  hamb.addEventListener("click", () => setMobileMenuOpen(!nav.classList.contains("open")));
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) setMobileMenuOpen(false);
+  });
+  header.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMobileMenuOpen(false);
+      hamb.focus();
+    }
   });
   header.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{location.href=b.dataset.page}));
   header.querySelectorAll(".mega").forEach(mega=>{

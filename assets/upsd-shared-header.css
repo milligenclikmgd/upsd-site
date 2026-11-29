@@ -276,6 +276,34 @@ button, input { font: inherit; }
       box-shadow: 0 10px 25px #001a3622;
     }
     .nav.open .volunteer { margin: 0; text-align: center; }
+    .mobile-menu-section > summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 44px;
+      cursor: pointer;
+      list-style: none;
+      color: #31455d;
+      font: 400 13px/1.4 Poppins, Arial, sans-serif;
+    }
+    .mobile-menu-section > summary::-webkit-details-marker { display: none; }
+    .mobile-menu-section > summary::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-inline-end: 4px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+    .mobile-menu-section[open] > summary::after { transform: rotate(225deg); }
+    .mobile-menu-links { padding-inline-start: 16px; border-inline-start: 1px solid #e9eef4; }
+    .mobile-menu-links h3 { margin: 12px 0 4px; color: #0057b8; font-size: 13px; }
+    .mobile-menu-links a { display: flex; align-items: center; min-height: 44px; }
+    .mobile-menu-section > summary:focus-visible,
+    .mobile-menu-links a:focus-visible { outline: 2px solid #0057b8; outline-offset: 2px; }
+
   }
 
   /* Keep both navigation groups visible beside the desktop rail. */
