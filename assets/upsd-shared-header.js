@@ -1,4 +1,171 @@
+const headerStyles = new URL("upsd-shared-header.css?v=19", document.currentScript.src).href;
+
 document.addEventListener("DOMContentLoaded",()=>{
+  const host = document.querySelector("upsd-site-header");
+  if (!host) return;
+
+  const root = host.attachShadow({mode: "open"});
+  root.innerHTML = `<link rel="stylesheet" href="${headerStyles}">
+<div class="upsd-header-shell" hidden>
+  <aside class="side-rail" aria-label="Quick access">
+    <div class="rail-top" aria-hidden="true">
+    </div>
+    <div class="rail-actions">
+      <div class="rail-language">
+        <button class="rail-action rail-language-toggle" type="button" aria-label="Change language" aria-expanded="false"><svg class="rail-language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.35 3.65 5.18 3.65 8.5S14.4 18.15 12 20.5C9.6 18.15 8.35 15.32 8.35 12S9.6 5.85 12 3.5"></path></svg><span class="rail-language-code">EN</span></button>
+        <div class="rail-language-menu" role="menu" aria-label="Language options">
+          <button type="button" data-language="en" role="menuitem">EN</button>
+          <button type="button" data-language="tr" role="menuitem">TR</button>
+          <button type="button" data-language="ar" role="menuitem">AR</button>
+        </div>
+      </div>
+      <button class="rail-action rail-search-toggle" type="button" aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 5 5"></path></svg></button>
+    </div>
+    <div class="rail-bottom">
+      <a href="#ana" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"></path></svg></a>
+    </div>
+    <div class="rail-search-panel" aria-hidden="true">
+      <form class="rail-search-form">
+        <label for="upsd-site-search">Search</label>
+        <div>
+          <input id="upsd-site-search" type="search" placeholder="Search UPSD"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 5 5"></path></svg></button>
+        </div>
+      </form>
+    </div>
+  </aside>
+  <header class="header">
+    <div class="head-inner">
+      <nav class="header-left" aria-label="Sol menü">
+        <div class="menu-item">
+          <button class="menu-trigger" data-page="kurumsal.html">Kurumsal <span class="caret">⌄</span></button>
+          <div class="mega cols-3">
+            <div class="mega-column">
+              <a href="#kurumsal">Kuruluş Öykümüz</a>
+              <a href="#kurumsal">Hikâyemiz</a>
+              <a href="#kurumsal">Rakamlarla Upsd</a>
+            </div>
+            <div class="mega-column">
+              <a href="#kurumsal">Neler Yapıyoruz?</a>
+              <a href="neler-yapabilirsiniz.html">Neler Yapabilirsiniz?</a>
+              <a href="kurumsal.html#etik-degerler">Etik Değerler</a>
+            </div>
+            <div class="mega-column">
+              <a href="#kurumsal">Faaliyet Raporu</a>
+              <a href="#kurumsal">Kurumsal Kimlik Kılavuzu</a>
+              <a href="#kurumsal">Sıkça Sorulan Sorular?</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger">Organizasyon <span class="caret">⌄</span></button>
+          <div class="mega cols-2">
+            <div class="mega-column">
+              <a href="#kurumsal">Onursal Başkanlarımız</a>
+              <a href="#kurumsal">Mütevelli Heyet</a>
+              <a href="kurumsal.html#yonetim">Yönetim Kurulu</a>
+              <a href="#kurumsal">Bilim Kurulu</a>
+              <a href="#kurumsal">Genel Merkez Ekibi</a>
+            </div>
+            <div class="mega-column">
+              <a href="#kurumsal">Temsilciliklerimiz</a>
+              <a href="#kurumsal">İş Ortaklarımız</a>
+              <a href="#kurumsal">Sponsorlarımız</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger">Projeler <span class="caret">⌄</span></button>
+          <div class="mega cols-2 projects-menu">
+            <div class="mega-column">
+              <h3 class="mega-title">Sanat Markalarımız</h3>
+              <a href="#faaliyetler">Nova Sanat</a>
+              <a href="#faaliyetler">Zümrüdü Ankara Müzikali</a>
+              <a href="#faaliyetler">The Colors of Türkiye</a>
+              <a href="#faaliyetler">Mektebim Yıldızları</a>
+              <span class="mega-image art"></span>
+            </div>
+            <div class="mega-column">
+              <h3 class="mega-title">Spor Markalarımız</h3>
+              <a href="#faaliyetler">Basketbol Gelişim Merkezi</a>
+              <a href="#faaliyetler">Voleybol Gelişim Merkezi</a>
+              <a href="#faaliyetler">Futsal Gelişim Merkezi</a>
+              <span class="mega-image sport"></span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger">Faaliyetlerimiz <span class="caret">⌄</span></button>
+          <div class="mega cols-1">
+            <div class="mega-column">
+              <a href="#faaliyetler">Upsd Çalıştayları</a>
+              <a href="#faaliyetler">Enstitü</a>
+              <a href="#faaliyetler">Sempozyumlar</a>
+              <a href="#faaliyetler">Konferanslar</a>
+              <a href="#faaliyetler">Ödül Töreni</a>
+              <a href="#faaliyetler">Panel ve Seminerler</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <a class="header-logo" href="#ana" aria-label="UPSD ana sayfa"><img src="assets/upsd-yatay-header-trim.png?v=1" alt="UPSD logosu"></a>
+      <nav class="header-right" aria-label="Sağ menü">
+        <div class="menu-item">
+          <button class="menu-trigger">Kütüphane <span class="caret">⌄</span></button>
+          <div class="mega cols-2 library-menu">
+            <div class="mega-column">
+              <h3 class="mega-title">Ulusal Yayınlar</h3>
+              <a href="#haberler">Sanat Yayınları</a>
+              <a href="#haberler">Spor Yayınları</a>
+            </div>
+            <div class="mega-column">
+              <h3 class="mega-title">Uluslararası Yayınlar</h3>
+              <a href="#haberler">Sanat Yayınları</a>
+              <a href="#haberler">Spor Yayınları</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <button class="menu-trigger">Duyurular <span class="caret">⌄</span></button>
+          <div class="mega cols-1">
+            <div class="mega-column">
+              <a href="#haberler">Duyurular</a>
+              <a href="#haberler">Haberler</a>
+              <a href="#haberler">Galeri</a>
+              <a href="#haberler">Basında Biz</a>
+            </div>
+          </div>
+        </div>
+        <a href="iletisim.html">İletişim</a>
+        <a class="btn volunteer" href="#gonullu">Gönüllü Ol</a>
+      </nav>
+      <button class="hamb" aria-label="Menüyü aç">☰</button>
+      <nav class="nav">
+        <a href="#kurumsal">Kurumsal</a>
+        <a href="#kurumsal">Organizasyon</a>
+        <a href="#faaliyetler">Projeler</a>
+        <a href="#faaliyetler">Faaliyetlerimiz</a>
+        <a href="#haberler">Kütüphane</a>
+        <a href="#haberler">Duyurular</a>
+        <a href="iletisim.html">İletişim</a>
+        <a class="btn volunteer" href="#gonullu">Gönüllü Ol</a>
+      </nav>
+    </div>
+  </header>
+</div>`;
+
+  const header = root.querySelector(".header");
+  const rail = root.querySelector(".side-rail");
+  const page = location.pathname.split("/").pop() || "index.html";
+  if (page !== "index.html") {
+    header.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.setAttribute("href", "index.html" + link.getAttribute("href"));
+    });
+    rail.querySelector(".rail-bottom a").setAttribute("href", "#");
+    header.querySelectorAll(`a[href="${CSS.escape(page)}"]`).forEach(link => {
+      link.setAttribute("aria-current", "page");
+    });
+  }
+
   const translations={
     en:{
       "Kurumsal":"Corporate","Kuruluş Öykümüz":"Our Story","Hikâyemiz":"Our Journey","Rakamlarla Upsd":"UPSD in Numbers","Rakamlarla UPSD":"UPSD in Numbers","Neler Yapıyoruz?":"What We Do","Neler Yapabilirsiniz?":"How You Can Contribute","Etik Değerler":"Ethical Values","Etik Değerlerimiz":"Our Ethical Values","Faaliyet Raporu":"Annual Activity Report","Kurumsal Kimlik Kılavuzu":"Corporate Identity Guide","Sıkça Sorulan Sorular?":"Frequently Asked Questions","Sıkça Sorulan Sorular":"Frequently Asked Questions","Organizasyon":"Organisation","Onursal Başkanlarımız":"Our Honorary Presidents","Mütevelli Heyet":"Board of Trustees","Yönetim Kurulu":"Board of Directors","Bilim Kurulu":"Scientific Board","Genel Merkez Ekibi":"Head Office Team","Temsilciliklerimiz":"Our Representatives","İş Ortaklarımız":"Our Partners","Sponsorlarımız":"Our Sponsors","Projeler":"Projects","Sanat Markalarımız":"Our Arts Brands","Spor Markalarımız":"Our Sports Brands","Faaliyetlerimiz":"Our Activities","Upsd Çalıştayları":"UPSD Workshops","Enstitü":"Institute","Sempozyumlar":"Symposiums","Konferanslar":"Conferences","Ödül Töreni":"Awards Ceremony","Panel ve Seminerler":"Panels & Seminars","Kütüphane":"Library","Ulusal Yayınlar":"National Publications","Sanat Yayınları":"Arts Publications","Spor Yayınları":"Sports Publications","Uluslararası Yayınlar":"International Publications","Duyurular":"Announcements","Haberler":"News","Galeri":"Gallery","Basında Biz":"In the Press","İletişim":"Contact","Gönüllü Ol":"Volunteer","Yetenekleri Keşfediyoruz.":"Discovering Talent.","AŞAĞI KAYDIR":"SCROLL DOWN","ŞUBELERİMİZ":"OUR BRANCHES","Türkiye’de gelişim noktası":"development hubs across Türkiye","FAALİYET ALANLARI":"FIELDS OF ACTIVITY","Eğitim, sanat, spor ve sosyal etki programları":"Education, arts, sport and social impact programmes","GÖNÜLLÜ GÜCÜ":"VOLUNTEER POWER","Gençlere ve topluma değer katan gönüllü ağımız":"Our volunteer network creating value for young people and society","TEMEL DİSİPLİN":"CORE DISCIPLINES","Eğitim · Sanat · Spor":"Education · Arts · Sport","ORTAK HEDEF":"SHARED GOAL","Geleceğe daha güçlü nesiller hazırlamak":"Preparing stronger generations for the future","Türkiye’nin her noktasında yeteneğin yanındayız.":"Supporting talent across every corner of Türkiye.","İstanbul Şubesi":"Istanbul Branch","Ankara Şubesi":"Ankara Branch","İzmir Şubesi":"Izmir Branch","50 şehirde UPSD ağı":"UPSD network in 50 cities","Haberler ve duyurular.":"News and announcements.","Tüm Haberler →":"All News →","Yeni dönem performans programları başlıyor":"New performance programmes are starting","Sporcular ve genç yetenekler için disiplinler arası gelişim programları hazırlanıyor.":"Interdisciplinary development programmes are being prepared for athletes and young talents.","Sanat ve spor aynı sahnede buluşuyor":"Arts and sport meet on the same stage","Farklı branşlardan katılımcıları bir araya getiren yeni etkinlik takvimi oluşturuluyor.":"A new calendar of events bringing participants from different disciplines together is being created.","Herkes için erişilebilir spor çalışmaları":"Accessible sport programmes for everyone","Yerel buluşmalar ve kapsayıcı eğitimler için hazırlıklar devam ediyor.":"Preparations for local gatherings and inclusive training continue.","Potansiyeli fırsata dönüştürüyoruz.":"We turn potential into opportunity.","Kurumsal Yapımız":"Our Corporate Structure","DEĞERLERİMİZ":"OUR VALUES","Birlikte gelişimin":"The strong foundation of","güçlü zemini.":"growing together.","UPSD; sanatın, sporun ve ortak üretimin dönüştürücü gücüne inanır.":"UPSD believes in the transformative power of art, sport and co-creation.","Vizyon":"Vision","Gelişim":"Growth","Dayanışma":"Solidarity","01 · ORTAK UFUK":"01 · SHARED HORIZON","02 · SÜREKLİ İLERLEME":"02 · CONTINUOUS PROGRESS","03 · BİRLİKTE GÜÇLÜ":"03 · STRONGER TOGETHER","Yerelden evrensele uzanan iş birlikleriyle gençlerin yeteneğini kalıcı başarı hikâyelerine dönüştürüyoruz.":"Through collaborations from local to global, we turn young people's talent into lasting success stories.","Bilimsel, disiplinli ve yaratıcı programlarla her katılımcının kendi potansiyelini güçlendiriyoruz.":"With scientific, disciplined and creative programmes, we empower every participant to develop their potential.","Farklı kültürleri, disiplinleri ve yetenekleri ortak değerler etrafında buluşturuyoruz.":"We bring together different cultures, disciplines and talents around shared values.","Detaylı İncele":"Explore in Detail","FAALİYETLERİMİZ":"OUR ACTIVITIES","01 / GELİŞİM":"01 / DEVELOPMENT","Eğitim ve Yetenek Geliştirme":"Education & Talent Development","02 / SANAT":"02 / ARTS","Performans Sanatları":"Performing Arts","03 / SPOR":"03 / SPORT","Spor":"Sport","04 / SAĞLIK":"04 / WELLBEING","Sağlık, Ritim ve Sanat Terapileri":"Health, Rhythm & Arts Therapies","05 / ARAŞTIRMA":"05 / RESEARCH","Araştırma ve Enstitü Çalışmaları":"Research & Institute Studies","06 / AĞ":"06 / NETWORK","Ulusal ve Uluslararası Faaliyetler":"National & International Activities","Bilim, disiplin ve yeteneği aynı noktada buluşturuyoruz.":"We unite science, discipline and talent in one place.","Spor, sahne sanatları ve kişisel gelişim programlarıyla gençlerin çok yönlü potansiyeline eşlik ediyoruz.":"We support young people's multidimensional potential through sport, performing arts and personal development programmes.","Akademiyi İncele":"Explore the Academy","Projelerimiz":"Our Projects","GENÇLİK VE GELİŞİM":"YOUTH & DEVELOPMENT","Performans Akademisi":"Performance Academy","Genç yetenekler için bilimsel ve sahaya dokunan bütüncül gelişim programı.":"A holistic development programme that is both scientific and rooted in practice for young talents.","İncele →":"Explore →","ULUSLARARASI PROGRAM":"INTERNATIONAL PROGRAMME","Kültürlerarası Sahne":"Intercultural Stage","Farklı ülkelerden katılımcıları ortak üretim ve sahne deneyiminde buluşturuyoruz.":"We bring participants from different countries together through co-creation and stage experience.","TOPLUMSAL ETKİ":"SOCIAL IMPACT","Herkes İçin Spor":"Sport for Everyone","Her yaş ve kesim için erişilebilir spor kültürünü yaygınlaştırıyoruz.":"We expand an accessible sport culture for every age and community.","KURUMSAL":"CORPORATE","ORGANİZASYON":"ORGANISATION","KEŞFEDİN":"EXPLORE","İLETİŞİM":"CONTACT","YASAL":"LEGAL","Çerez Politikası":"Cookie Policy","Gizlilik Politikası":"Privacy Policy","Aydınlatma Metni":"Privacy Notice","Açık Rıza Metni":"Explicit Consent Text","HIZLI ERİŞİM":"QUICK ACCESS","Bize Ulaşın":"Contact Us","Birlikte harekete geçelim.":"Let’s take action together.","Bilgilerinizi bırakın, en kısa sürede size ulaşalım.":"Leave your details and we will contact you shortly.","Şehir seçin":"Select city","İlgi alanınız":"Your area of interest","Eğitim":"Education","Sanat":"Arts","Sosyal projeler":"Social projects","Başvuruyu Gönder":"Submit Application","Anasayfa  ›  Kurumsal":"Home  ›  Corporate","Biz Kimiz":"Who We Are","Geleceğin eğitim sistemi yeniden şekilleniyor.":"The education system of the future is being reshaped.","İşte Uluslararası Performans Sanatları ve Spor Derneği, tam da bu dönüşümün merkezinde doğmuştur.":"The International Performance Arts and Sports Association was born at the heart of this transformation.","Ancak hedefimiz yalnızca yetenek keşfetmek değildir.":"Yet our aim is not only to discover talent.","Güven, adalet ve saygıyla değer üretiyoruz.":"We create value with trust, fairness and respect.","Her çalışmamızda insan onurunu, fırsat eşitliğini ve toplumsal faydayı merkeze alıyoruz.":"In every effort, we place human dignity, equal opportunity and public benefit at the centre.","UPSD, bütün faaliyetlerini açık, adil ve sorumlu bir anlayışla yürütür.":"UPSD carries out all of its activities with an open, fair and responsible approach.","Çocukların ve gençlerin gelişim yolculuğunda güvenli, kapsayıcı ve saygılı bir alan oluşturmayı temel sorumluluğumuz kabul ederiz.":"We regard creating a safe, inclusive and respectful space for children and young people as a core responsibility.","İnsan onuruna ve farklılıklara saygı":"Respect for human dignity and diversity","yaklaşımımızın temelidir. Dil, din, kültür, cinsiyet, yetenek ve sosyal koşullardan bağımsız olarak herkesin eşit imkânlara erişmesini önemseriz.":"is fundamental to our approach. We value equal access to opportunity for everyone regardless of language, religion, culture, gender, ability or social circumstances.","Şeffaflık ve hesap verebilirlik":"Transparency and accountability","Bilimsel yaklaşım ve güvenilirlik":"Scientific approach and reliability","için çalışmalarımızı uzmanlık, doğrulanabilir bilgi ve ölçülebilir etki temelinde geliştiririz.":"guide us in developing our work through expertise, verifiable knowledge and measurable impact.","Dayanışma ve toplumsal fayda":"Solidarity and social benefit","anlayışıyla sanat, spor ve eğitimin dönüştürücü gücünü herkes için erişilebilir kılmayı hedefleriz.":"lead us to make the transformative power of art, sport and education accessible to everyone.","UPSD’nin hikâyesi, hayalleri ortak bir hedefe dönüştüren adımların hikâyesidir. Bir yıla tıklayarak bu yolculuktaki dönüm noktalarını keşfedebilirsiniz.":"The UPSD story is the story of steps that turn dreams into a shared goal. Click a year to discover the milestones of this journey.","UPSD’nin hedeflerini ortak vizyonla hayata geçiren yönetim ekibimizi yakından tanıyın.":"Meet the management team that brings UPSD's goals to life through a shared vision.","Yönetim Kurulu Başkanı":"Chair of the Board","Genel Sekreter":"Secretary General","Onursal Başkan ve Uluslararası Projeler Koordinatörü":"Honorary Chair & International Projects Coordinator","Ar-Ge Başkanı":"Head of R&D","Müzik ve Performans Sanatları Koordinatörü":"Music & Performing Arts Coordinator","Uluslararası Projeler Başkanı":"Head of International Projects","UPSD · BİRLİKTE GELİŞİM":"UPSD · GROWING TOGETHER","UPSD ile Neler Yapabilirsiniz?":"How Can You Contribute with UPSD?","Bilginizi, deneyiminizi ve enerjinizi geleceğin sanatçıları, sporcuları ve gençleri için değer üreten bir harekete dönüştürebilirsiniz.":"You can turn your knowledge, experience and energy into a movement creating value for the artists, athletes and young people of the future.","Katkınız, bir gencin geleceğinde iz bırakabilir.":"Your contribution can leave a lasting mark on a young person's future.","UPSD çatısı altında sanat, spor, eğitim, gençlik ve sosyal sorumluluk alanlarında bilgi, deneyim ve iş birliklerinizle sürdürülebilir bir etki oluşturabilirsiniz.":"Under UPSD, you can create sustainable impact through your knowledge, experience and collaborations in arts, sport, education, youth and social responsibility.","Yeteneklerin Keşfine":"Discovering Talent","Katkı Sağlayın":"Contribute","Bilginizi ve":"Your Knowledge &","Uzmanlığınızı Paylaşın":"Share Your Expertise","Sanat ve Kültür Projelerinde":"In Arts & Culture Projects","Yer Alın":"Take Part","Sporun Gelişimine":"To the Development of Sport","Destek Olun":"Give Support","Araştırma ve Fikir":"Research & Ideas","Üretimine Katılın":"Contribute","Sağlık ve Gelişim Programlarına":"Health & Development Programmes","Destek Verin":"Support","Gençlik ve Sosyal Sorumluluk":"Youth & Social Responsibility","Çalışmalarına Katılın":"Join the Initiatives","Yeni İş Birlikleri Geliştirmemize":"Building New Partnerships","Yardımcı Olun":"Help Us","Uluslararası Çalışmalarda":"In International Work","Bizi Destekleyin":"Support Us","Kurumsal Gelişime":"To Corporate Development","Katkı Sunun":"Contribute","Geleceğin sanatçıları, sporcuları ve gençleri için birlikte değer üretelim.":"Let us create value together for the artists, athletes and young people of the future.","UPSD çatısı altında bize katılın, katkı sağlayın ve ortak hedefler için harekete geçin.":"Join UPSD, contribute and take action for shared goals.","Bize Katılın →":"Join Us →","Adres":"Address","Telefon":"Phone","Bilgi ve iş birlikleri için":"For information and collaboration","bizimle iletişime geçin.":"get in touch with us.","Ad Soyad":"Full Name","Konu":"Subject","Konu seçiniz":"Select subject","İş birliği":"Collaboration","Gönüllülük":"Volunteering","Genel bilgi":"General information","Mesajınız":"Your Message","Kişisel verilerimin KVKK kapsamında işlenmesine onay veriyorum.":"I consent to the processing of my personal data under the Turkish data-protection law.","Gönder":"Send","UPSD Genel Merkez · Next Level, Çankaya":"UPSD Headquarters · Next Level, Çankaya","Search":"Search"
@@ -50,15 +217,22 @@ document.addEventListener("DOMContentLoaded",()=>{
   const normalized=value=>String(value||"").replace(/\s+/g," ").trim();
   const localize=(locale)=>{
     if(!localeState.text.length){
-      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-      let node;while(node=walker.nextNode()){
-        const parent=node.parentElement;if(!parent||parent.closest("script,style,svg,.side-rail"))continue;
-        const key=normalized(node.nodeValue);if(key)localeState.text.push([node,key,node.nodeValue]);
+      for (const scope of [document.body, header]) {
+        const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+        let node;
+        while (node = walker.nextNode()) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest("script,style,svg")) continue;
+          const key = normalized(node.nodeValue);
+          if (key) localeState.text.push([node, key, node.nodeValue]);
+        }
+        scope.querySelectorAll("[placeholder],[title],[alt]").forEach(element => {
+          for (const attribute of ["placeholder", "title", "alt"]) {
+            const key = normalized(element.getAttribute(attribute));
+            if (key) localeState.attrs.push([element, attribute, key]);
+          }
+        });
       }
-      document.querySelectorAll("[placeholder],[title],[alt]").forEach(element=>{
-        if(element.closest(".side-rail"))return;
-        ["placeholder","title","alt"].forEach(attribute=>{const value=element.getAttribute(attribute),key=normalized(value);if(key)localeState.attrs.push([element,attribute,key]);});
-      });
     }
     const dictionary=translations[locale]||{};
     localeState.text.forEach(([node,key,raw])=>{
@@ -70,22 +244,27 @@ document.addEventListener("DOMContentLoaded",()=>{
     const titleKey=normalized(document.title);if(locale!=="tr"&&dictionary[titleKey])document.title=dictionary[titleKey];
   };
   window.upsdLocalize=localize;
-  const h=document.querySelector(".header"),hamb=h?.querySelector(".hamb"),nav=h?.querySelector(".nav");
-  if(hamb&&nav)hamb.addEventListener("click",()=>nav.classList.toggle("open"));
-  h?.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{location.href=b.dataset.page}));
-  h?.querySelectorAll(".mega").forEach(mega=>{
+  const hamb=header.querySelector(".hamb"),nav=header.querySelector(".nav");
+  hamb.setAttribute("aria-expanded", "false");
+  hamb.setAttribute("aria-controls", "upsd-mobile-nav");
+  nav.id = "upsd-mobile-nav";
+  hamb.addEventListener("click", () => {
+    hamb.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+  });
+  header.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{location.href=b.dataset.page}));
+  header.querySelectorAll(".mega").forEach(mega=>{
     const cols=[...mega.querySelectorAll(".mega-column")],titles=cols.flatMap(col=>[...col.querySelectorAll(".mega-title")]),linkLists=cols.map(col=>[...col.querySelectorAll("a")]);
     let sequence=[...titles];
     for(let row=0;row<Math.max(0,...linkLists.map(list=>list.length));row++)linkLists.forEach(list=>{if(list[row])sequence.push(list[row])});
     sequence.forEach((el,index)=>el.style.setProperty("--reveal-index",String(index)));
   });
 
-  const rail=document.querySelector(".side-rail");
-  if(rail){
+  {
     const languageToggle=rail.querySelector(".rail-language-toggle"), languageMenu=rail.querySelector(".rail-language-menu");
     const searchToggle=rail.querySelector(".rail-search-toggle"), searchPanel=rail.querySelector(".rail-search-panel"), searchInput=rail.querySelector("#upsd-site-search");
     const labels={en:{search:"Search UPSD",change:"Change language"},tr:{search:"UPSD'de ara",change:"Dil değiştir"},ar:{search:"ابحث في UPSD",change:"تغيير اللغة"}};
     let language=localStorage.getItem("upsd-language")||"en";
+    if (!Object.hasOwn(labels, language)) language = "en";
     const applyLanguage=(value)=>{
       language=value; localStorage.setItem("upsd-language",value);
       document.documentElement.lang=value; document.documentElement.dir=value==="ar"?"rtl":"ltr"; localize(value);
@@ -122,6 +301,6 @@ document.addEventListener("DOMContentLoaded",()=>{
         toggle.setAttribute("aria-label",muted?activeLabels[0]:activeLabels[1]);
     toggle.setAttribute("aria-pressed",String(!muted));
     toggle.querySelector("span").textContent=muted?"🔇":"🔊";
-    toggle.querySelector("em").textContent=muted?(language==="en"?"Sound on":language==="ar"?"تشغيل الصوت":"Sesi aç"):(language==="en"?"Sound off":language==="ar"?"إيقاف الصوت":"Sesi kapat");
+    toggle.querySelector("em").textContent=muted?activeLabels[0]:activeLabels[1];
   });
 });
