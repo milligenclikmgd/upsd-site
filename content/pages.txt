@@ -29,24 +29,6 @@ Görev alanları|Yönetim çalışmalarında stratejik öncelikler, program taki
 Yönetim profilleri|Kurumsal sayfadaki yönetim bölümünde yayımlanan kartlar üzerinden isim ve görev bilgilerini inceleyebilirsiniz. Resmî unvan ve temsil talepleri için güncel teyidi kurumdan alın.
 Görüşme ve gündem|Kurula iletilecek proje, iş birliği veya bilgi taleplerinde konu başlığını, görüşme amacını ve beklentinizi kısa bir not halinde paylaşın.
 
-temsilcilikler|directory|meeting|Yerelde katılım
-Temsilcilikler, sanat, spor ve eğitim alanlarındaki fikirlerin yerel ihtiyaçlar ve ortaklarla buluşması için bir iletişim zemini oluşturur.
-Yerel etkinlik önerisi|Şehrinizdeki ihtiyaç, hedef kitle ve kullanılabilecek alanı tarif edin. Okul, spor tesisi, kültür merkezi veya atölye gibi uygun mekânların koşullarını belirtin.
-Şehir ağı|Ana sayfadaki şehir haritası yerel ağın görsel keşfi için kullanılabilir. Güncel temsilci ve görev bilgilerini doğrudan genel merkezden teyit edin.
-Yerel ortaklar|Uygulama için eğitmen, mekân ve saha koordinasyonu ayrı sorumluluklar olabilir. Bir iş birliği önerisinde hangi katkının kim tarafından sunulabileceğini açıkça belirtin.
-
-is-ortaklari|cards|meeting|Birlikte üretim
-UPSD’nin alanlarında iş birliği, ortak bir hedefi uygulamaya dönüştürmek için bilgi, mekân, erişim veya ekip desteğini bir araya getirir.
-Eğitim kurumları|Okullar ve eğitimciler, atölye ile yetenek geliştirme çalışmalarında öğrenme hedefinin tanımlanmasına katkı sunabilir. Yaş grubu ve güvenlik gereksinimleri baştan ele alınır.
-Kültür ve spor kurumları|Sahne, salon, antrenman alanı ve alan uzmanlığı gibi katkılar programın uygulanabilirliğini güçlendirir. Mekân ve ekipman koşulları planlama aşamasında kararlaştırılır.
-Proje önerisi|Kurumunuzu, iş birliği fikrini ve sunabileceğiniz katkıyı kısa bir dosya veya mesajla tanıtın. Beklenen çıktı ve iletişim kişisini ekleyin.
-
-sponsorlar|profile|conference|Proje desteği
-Sponsorluk, belirli bir sanat, spor veya eğitim programının gerçekleşmesi için kaynak desteğinin program hedefleriyle bir araya getirilmesidir.
-Katkı biçimleri|Mekân, ulaşım, ekipman, yayın veya finansman desteği bir programın farklı ihtiyaçlarına karşılık gelir. Destek alanı ve süresi uygulama ekibiyle birlikte değerlendirilir.
-Görünürlük ve sorumluluk|Marka görünürlüğü, katılımcı güvenliği ve programın amacıyla uyumlu biçimde planlanır. Kullanılacak kanallar ve onay akışı öneri aşamasında netleştirilir.
-İlk görüşme|Desteklemek istediğiniz çalışma alanını ve katkı biçimini paylaşın. Kurumsal hedefleriniz ve öngördüğünüz dönem varsa görüşmeye ekleyin.
-
 sanat-markalari|directory|empty-theatre|Proje portföyü
 UPSD’nin sanat başlıklarını sahne üretimi, kültürel anlatı ve gençlerin sanatsal deneyimi üzerinden keşfedin. Her proje kendi konusu ve üretim yaklaşımıyla ele alınır.
 Sahne ve yorum|Bir sahne çalışmasında prova, yorum, ritim ve sahneye yerleşim birbirini tamamlar. Genç katılımcılar farklı roller üzerinden üretim sürecini tanıyabilir.

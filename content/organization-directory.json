@@ -1,0 +1,29 @@
+{
+  "pages": {
+    "representatives": {
+      "url": "temsilcilikler.html",
+      "title": "Temsilciliklerimiz",
+      "intro": "Türkiye genelinde sanatın birleştirici gücünü farklı şehirlere taşımayı ve sanatçılarla güçlü bir iletişim ağı kurmayı hedefliyoruz."
+    },
+    "partner": {
+      "url": "is-ortaklari.html",
+      "title": "İş Ortaklarımız",
+      "intro": "Performans sanatlarının gelişimine katkı sunmak ve ortak değerler etrafında sürdürülebilir çalışmalar gerçekleştirmek için iş birlikleri geliştiriyoruz."
+    },
+    "sponsor": {
+      "url": "sponsorlar.html",
+      "title": "Sponsorlarımız",
+      "intro": "Sanatın gelişimine ve kültürel çalışmaların sürdürülebilirliğine katkı sunan destekçilere teşekkür ediyoruz."
+    }
+  },
+  "sponsorCategories": {
+    "main": "Ana Sponsor",
+    "corporate": "Kurumsal Sponsor",
+    "event": "Etkinlik Sponsoru",
+    "media": "Medya Sponsoru",
+    "supporter": "Destekçi Kuruluş"
+  },
+  "representatives": [],
+  "institutions": [],
+  "affiliations": []
+}

@@ -1,3 +1,4 @@
+import { directoryPages, publicRepresentatives, representativeMap } from './organization-directory.mjs';
 import { organizationPages, renderOrganization } from './organization.mjs';
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -54,7 +55,9 @@ const entries = (await read('content/pages.txt')).trim().split(/\n\s*\n/).map(bl
   return {...page, layout, photo, eyebrow, intro, sections: sections.map(line => line.split('|'))};
 });
 const organizations = organizationPages(JSON.parse(await read('content/organization.json')));
-const organizationUrls = new Set(organizations.map(team => team.url));
+const directoryData = JSON.parse(await read('content/organization-directory.json'));
+const directories = directoryPages(directoryData, JSON.parse(await read('assets/upsd-provinces.json')));
+const organizationUrls = new Set([...organizations, ...directories].map(page => page.url));
 const existing = (await readdir(root)).filter(name => name.endsWith('.html'));
 const entryByURL = new Map(entries.map(entry => [entry.url, entry]));
 if (entryByURL.size !== entries.length || existing.some(url => entryByURL.has(url) || organizationUrls.has(url)) || entries.some(page => organizationUrls.has(page.url))) throw new Error('Tekrarlanan sayfa adresi');
@@ -145,7 +148,7 @@ await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 await cp(resolve(root,'assets'),resolve(dist,'assets'),{recursive:true});
 for (const url of existing) {
-  let html = await read(url);
+  let html = (await read(url)).replace('<!-- upsd-province-map -->', representativeMap);
   if (!html.includes('<meta name="description"') && descriptions[url]) {
     html = html.replace('</head>', `<meta name="description" content="${esc(descriptions[url])}"></head>`);
   }
@@ -163,6 +166,10 @@ for (const team of organizations) {
   }
   await writeFile(resolve(dist,team.url), applyLayout(renderOrganization(team)));
 }
+for (const page of directories) {
+  await writeFile(resolve(dist,page.url), applyLayout(page.html.replace('</head>', `<link rel="canonical" href="${base+page.url}"></head>`)));
+}
+await writeFile(resolve(dist,'assets/upsd-representatives-data.json'), JSON.stringify(publicRepresentatives(directoryData)));
 const organizationDrafts = new Set(organizations.filter(team => team.status === 'draft').map(team => team.url));
 const allUrls = [...new Set([...existing,...route.keys(),...organizationUrls])].filter(url => !organizationDrafts.has(url));
 await writeFile(resolve(dist,'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allUrls.map(url=>`<url><loc>${base+(url==='index.html'?'':url)}</loc></url>`).join('')}</urlset>\n`);

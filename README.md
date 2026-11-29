@@ -20,3 +20,15 @@ Raporları `assets/upsd-annual-reports.json` dosyasından yönetin. Her kayıt `
 `content/organization.json` dosyası ekipleri (`teams`), kişileri (`people`) ve görev atamalarını (`memberships`) ayrı tutar. Aynı kişi farklı ekiplerde farklı görev ve sırayla yer alabilir. Kişi ve atama etkin olmalıdır. `draft` ekipler taslak bildirimiyle görüntülenir; `published` ekiplerde örnek profiller gösterilmez. Bir ekip menüdeyken yayından kaldırılacaksa menü bağlantısı da düzenlenir.
 
 Gelecekteki panel bu üç koleksiyonu düzenleyip aynı veri modelini bir derlemeye aktarabilir. Veri tabanına geçilirse derlemedeki JSON okuma adımı yeni veri kaynağına bağlanır; sayfa şablonu ve kartlar aynı veri modelini kullanmaya devam eder. Panel yeni bir ekip için benzersiz URL, durum ve menü bağlantısını da yönetebilir.
+
+### Temsilcilikler, iş ortakları ve sponsorlar
+
+`content/organization-directory.json` üç sayfanın başlığını ve giriş metnini yönetir. Türkiye haritasının iki kullanımı, derlemede üretilen aynı `assets/upsd-representatives-data.json` kaynağını okur. İl geometrisi daha önce kullanılan 81 il kaynağından aynı koordinat dönüşümüyle yerelleştirilmiştir. Lisans ve atıf `assets/upsd-provinces.LICENSE.txt` dosyasındadır.
+
+| Koleksiyon | Alanlar |
+| --- | --- |
+| `representatives` | `id`, `provinceCode` (iki haneli plaka kodu), `name`, `representativeName`, `role`, `photo`, `photoAlt`, `address`, `phone`, `email`, `whatsapp` (ülke koduyla), `locationURL`, `active`, `status`, `updatedAt`. İl adı harita dizininden kodla eşleştirilir. Bir ilde birden fazla kayıt olabilir. |
+| `institutions` | `id`, `name`, `logo`, `logoAlt`, `website`, `active`, `status`, `createdAt`, `updatedAt`. |
+| `affiliations` | `id`, `institutionId`, `type` (`partner` veya `sponsor`), isteğe bağlı `category`, `order`, `active`, `status`, `createdAt`, `updatedAt`. Aynı kuruma iki farklı ilişki atanabilir. |
+
+Yalnızca `active: true` ve `status: "published"` olan doğrulanmış kayıtları yayımlayın. Henüz doğrulanmış kayıt sağlanmadığı için dizin boştur. Gelecekteki panel bu modeli veritabanında veya yapılandırılmış dosyada düzenleyebilir. Kayıt kaynağını derleme adımına bağlayıp her yayında siteyi yeniden derleterek üç sayfayı ve iki haritayı birlikte güncelleyebilir. Yüklenen orijinal logolar ve portreler için proje görsel standardını uygulayın.
