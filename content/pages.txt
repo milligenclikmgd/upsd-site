@@ -10,12 +10,6 @@ Katılım ve erişim|Bir etkinliğe ilk kez katılanlarla bir programa düzenli 
 Program kapsamı|Eğitim, sanat ve spor çalışmaları farklı becerileri hedefler. Atölye, sahne ve antrenman gibi faaliyet türlerini ayrı izlemek, programların hangi alanlara ulaştığını anlamayı kolaylaştırır.
 İş birliği ve gönüllülük|Gönüllü emeği, uzman katkısı ve kurum iş birliği ayrı göstergelerdir. Karşılaştırılabilir sonuçlar için her göstergenin kapsamı ve raporlama dönemi birlikte belirtilmelidir.
 
-neler-yapiyoruz|cards|classroom|Çalışma alanları
-UPSD’nin çalışma alanları, gençlerin sahnede, spor ortamında ve eğitim programlarında deneyim kazanmasına odaklanır. Bireysel gelişimin yanında öğrenilenlerin ekip çalışmasına ve toplumsal katılıma dönüşmesi önem taşır.
-Eğitim ve yetenek gelişimi|Atölye, uygulamalı öğrenme ve mentorluk gibi yöntemler, bir ilginin beceriye dönüşmesini destekler. Katılımcının yaşına ve deneyimine uygun öğrenme hedefleri belirlemek başlangıç noktasıdır.
-Performans sanatları|Müzik, dans ve tiyatro gibi disiplinlerde prova, yorum ve sahne deneyimi birlikte ele alınır. Bir performansın hazırlık süreci de en az izleyiciyle buluşması kadar öğreticidir.
-Spor ve toplumsal katılım|Antrenman, oyun ve takım çalışması hareket becerilerini geliştirmek için kullanılır. Güvenli ortam, erişilebilir katılım ve düzenli geri bildirim spor çalışmasının temelini oluşturur.
-
 etik-degerler|principles|team|İlkeler
 UPSD’nin kurumsal yaklaşımında güven, adalet ve saygı; katılımcılarla kurulan ilişkinin temelini oluşturur. Bu ilkeler program tasarımından iletişime kadar somut kararlar için yol gösterir.
 İnsan onuru ve fırsat eşitliği|Katılım süreçleri açık ve anlaşılır olmalı, farklı yaş ve deneyim düzeylerine uygun seçenekler sunmalıdır. Çocuk ve gençlerle çalışırken güvenli ortam ve kişisel sınırlar öncelik taşır.
