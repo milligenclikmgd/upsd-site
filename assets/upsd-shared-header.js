@@ -1,4 +1,4 @@
-const headerStyles = new URL("upsd-shared-header.css?v=22", document.currentScript.src).href;
+const headerStyles = new URL("upsd-shared-header.css?v=23", document.currentScript.src).href;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const host = document.querySelector("upsd-site-header");
@@ -41,15 +41,16 @@ document.addEventListener("DOMContentLoaded",()=>{
           <div class="mega cols-3">
             <div class="mega-column">
               <a href="kurumsal.html">Kuruluş Öykümüz</a>
-              <a href="hikayemiz.html">Hikâyemiz</a>
-              <a href="rakamlarla-upsd.html">Rakamlarla Upsd</a>
+              <a href="kurumsal.html#hikayemiz" data-content-url="hikayemiz.html">Hikâyemiz</a>
+              <a href="kurumsal.html#etik-degerler" data-content-url="etik-degerler.html">Etik Değerler</a>
             </div>
             <div class="mega-column">
               <a href="neler-yapiyoruz.html">Neler Yapıyoruz?</a>
               <a href="neler-yapabilirsiniz.html">Neler Yapabilirsiniz?</a>
-              <a href="etik-degerler.html">Etik Değerler</a>
+              <a href="rakamlarla-upsd.html">Rakamlarla Upsd</a>
             </div>
             <div class="mega-column">
+              <a href="kurumsal.html#yonetim" data-content-url="yonetim-kurulu.html">Yönetim Kurulu</a>
               <a href="faaliyet-raporu.html">Faaliyet Raporu</a>
               <a href="kurumsal-kimlik.html">Kurumsal Kimlik Kılavuzu</a>
               <a href="sikca-sorulan-sorular.html">Sıkça Sorulan Sorular?</a>
@@ -62,7 +63,7 @@ document.addEventListener("DOMContentLoaded",()=>{
             <div class="mega-column">
               <a href="onursal-baskanlar.html">Onursal Başkanlarımız</a>
               <a href="mutevelli-heyet.html">Mütevelli Heyet</a>
-              <a href="yonetim-kurulu.html">Yönetim Kurulu</a>
+              <a href="kurumsal.html#yonetim" data-content-url="yonetim-kurulu.html">Yönetim Kurulu</a>
               <a href="bilim-kurulu.html">Bilim Kurulu</a>
               <a href="genel-merkez-ekibi.html">Genel Merkez Ekibi</a>
             </div>
@@ -263,7 +264,21 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.upsdLocalize=localize;
   for (const trigger of header.querySelectorAll(".menu-trigger")) {
     trigger.type = "button";
-    trigger.addEventListener("click", () => trigger.focus());
+    const item = trigger.closest(".menu-item");
+    const reopen = () => item.classList.remove("fragment-selected");
+    item.addEventListener("pointerleave", reopen);
+    trigger.addEventListener("focus", reopen);
+    trigger.addEventListener("click", () => {
+      reopen();
+      trigger.focus();
+    });
+    item.addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (link?.hash && link.pathname === location.pathname) {
+        item.classList.add("fragment-selected");
+        link.blur();
+      }
+    });
   }
   const hamb = header.querySelector(".hamb");
   hamb.setAttribute("aria-expanded", "false");

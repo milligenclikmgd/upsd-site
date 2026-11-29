@@ -365,3 +365,12 @@ button, input { font: inherit; }
   .mega .mega-title > a:hover, .mobile-menu-links h3 > a:hover { text-decoration: underline; }
   .mobile-menu-links h3 > a { font-weight: 700 !important; color: #0057b8; }
 }
+
+@scope (.upsd-header-shell) {
+  .menu-item.fragment-selected .mega {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+  }
+}

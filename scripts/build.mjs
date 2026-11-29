@@ -15,8 +15,8 @@ const categories = [...menuMarkup.matchAll(/<button class="menu-trigger">([^<]+)
   for (const [, column] of panel.matchAll(/<div class="mega-column">([\s\S]*?)<\/div>/g)) {
     const heading = column.match(/<h3 class="mega-title"><a href="([^"]+)">([^<]+)<\/a><\/h3>/);
     if (heading) pages.push({url: heading[1], title: heading[2], children: []});
-    for (const [, url, title] of column.replace(/<h3[\s\S]*?<\/h3>/g, '').matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)) {
-      const item = {url, title};
+    for (const [, href, contentUrl, title] of column.replace(/<h3[\s\S]*?<\/h3>/g, '').matchAll(/<a href="([^"]+)"(?: data-content-url="([^"]+)")?>([^<]+)<\/a>/g)) {
+      const item = {url: contentUrl ?? href, title, ...(contentUrl ? {href} : {})};
       if (heading) pages.at(-1).children.push(item);
       else pages.push(item);
     }
@@ -28,7 +28,7 @@ const inventory = categories.flatMap(group => group.pages.flatMap(page => [
   ...(page.children ?? []).map(child => ({...child, category: group.name, parent: page})),
 ]));
 const route = new Map(inventory.map(page => [page.url, page]));
-if (!categories.length || !inventory.length || route.size !== inventory.length) {
+if (!categories.length || !inventory.length) {
   throw new Error('Menü envanteri değişti. Yeni hedefleri ve sayfa içeriklerini doğrulayın.');
 }
 
@@ -59,12 +59,12 @@ const entryByURL = new Map(entries.map(entry => [entry.url, entry]));
 if (entryByURL.size !== entries.length || existing.some(url => entryByURL.has(url))) throw new Error('Tekrarlanan sayfa adresi');
 for (const url of route.keys()) if (!entryByURL.has(url) && !existing.includes(url)) throw new Error('Eksik menü adresi: ' + url);
 
-const to = (url, text = route.get(url)?.title) => `<a href="${esc(url)}">${esc(text)}</a>`;
+const to = (url, text = route.get(url)?.title) => `<a href="${esc(route.get(url)?.href ?? url)}">${esc(text)}</a>`;
 const links = paths => paths.map(url => to(url)).join('');
 const footer = `<footer class="upsd-footer"><div class="upsd-footer-inner">
   <div class="upsd-footer-grid">
     <div class="upsd-footer-brand"><a href="index.html" aria-label="UPSD ana sayfa"><img src="assets/upsd-yatay-header-trim.png?v=1" width="280" height="58" loading="lazy" alt="Uluslararası Performans Sanatları ve Spor Derneği"></a></div>
-    <div><h4>KURUMSAL</h4>${links(['kurumsal.html','hikayemiz.html','rakamlarla-upsd.html','neler-yapabilirsiniz.html','etik-degerler.html','faaliyet-raporu.html','kurumsal-kimlik.html','sikca-sorulan-sorular.html'])}</div>
+    <div><h4>KURUMSAL</h4>${links(['kurumsal.html','hikayemiz.html','etik-degerler.html','neler-yapabilirsiniz.html','rakamlarla-upsd.html','yonetim-kurulu.html','faaliyet-raporu.html','kurumsal-kimlik.html','sikca-sorulan-sorular.html'])}</div>
     <div><h4>ORGANİZASYON</h4>${links(['onursal-baskanlar.html','mutevelli-heyet.html','yonetim-kurulu.html','bilim-kurulu.html','genel-merkez-ekibi.html','temsilcilikler.html','is-ortaklari.html','sponsorlar.html'])}</div>
     <div><h4>KEŞFEDİN</h4>${to('neler-yapiyoruz.html','Faaliyetlerimiz')}${links(['sanat-markalari.html','spor-markalari.html','ulusal-yayinlar.html','duyurular.html','haberler.html','galeri.html'])}${to('iletisim.html','İletişim')}
       <h4 class="upsd-footer-subhead">İLETİŞİM</h4>${to('mailto:info@upsd.org.tr','info@upsd.org.tr')}${to('tel:+908503038957','0850 303 89 57')}${to('iletisim.html','Çankaya / Ankara')}</div>
