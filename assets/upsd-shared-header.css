@@ -353,3 +353,15 @@ button, input { font: inherit; }
     .header-right .volunteer { font-size: 11px; margin-left: 12px !important; }
   }
 }
+
+@scope (.upsd-header-shell) {
+  .mega .mega-title > a {
+    margin: 0;
+    opacity: inherit !important;
+    transform: none !important;
+    font: inherit !important;
+    color: inherit !important;
+  }
+  .mega .mega-title > a:hover, .mobile-menu-links h3 > a:hover { text-decoration: underline; }
+  .mobile-menu-links h3 > a { font-weight: 700 !important; color: #0057b8; }
+}

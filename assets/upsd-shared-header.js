@@ -1,4 +1,4 @@
-const headerStyles = new URL("upsd-shared-header.css?v=21", document.currentScript.src).href;
+const headerStyles = new URL("upsd-shared-header.css?v=22", document.currentScript.src).href;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const host = document.querySelector("upsd-site-header");
@@ -37,22 +37,22 @@ document.addEventListener("DOMContentLoaded",()=>{
     <div class="head-inner">
       <nav class="header-left" aria-label="Sol menü">
         <div class="menu-item">
-          <button class="menu-trigger" data-page="kurumsal.html">Kurumsal <span class="caret">⌄</span></button>
+          <button class="menu-trigger">Kurumsal <span class="caret">⌄</span></button>
           <div class="mega cols-3">
             <div class="mega-column">
               <a href="kurumsal.html">Kuruluş Öykümüz</a>
-              <a href="kurumsal.html#hikayemiz">Hikâyemiz</a>
-              <a href="#sayilar">Rakamlarla Upsd</a>
+              <a href="hikayemiz.html">Hikâyemiz</a>
+              <a href="rakamlarla-upsd.html">Rakamlarla Upsd</a>
             </div>
             <div class="mega-column">
-              <a href="#kurumsal">Neler Yapıyoruz?</a>
+              <a href="neler-yapiyoruz.html">Neler Yapıyoruz?</a>
               <a href="neler-yapabilirsiniz.html">Neler Yapabilirsiniz?</a>
-              <a href="kurumsal.html#etik-degerler">Etik Değerler</a>
+              <a href="etik-degerler.html">Etik Değerler</a>
             </div>
             <div class="mega-column">
-              <a href="#kurumsal">Faaliyet Raporu</a>
-              <a href="#kurumsal">Kurumsal Kimlik Kılavuzu</a>
-              <a href="#kurumsal">Sıkça Sorulan Sorular?</a>
+              <a href="faaliyet-raporu.html">Faaliyet Raporu</a>
+              <a href="kurumsal-kimlik.html">Kurumsal Kimlik Kılavuzu</a>
+              <a href="sikca-sorulan-sorular.html">Sıkça Sorulan Sorular?</a>
             </div>
           </div>
         </div>
@@ -60,16 +60,16 @@ document.addEventListener("DOMContentLoaded",()=>{
           <button class="menu-trigger">Organizasyon <span class="caret">⌄</span></button>
           <div class="mega cols-2">
             <div class="mega-column">
-              <a href="#kurumsal">Onursal Başkanlarımız</a>
-              <a href="#kurumsal">Mütevelli Heyet</a>
-              <a href="kurumsal.html#yonetim">Yönetim Kurulu</a>
-              <a href="#kurumsal">Bilim Kurulu</a>
-              <a href="#kurumsal">Genel Merkez Ekibi</a>
+              <a href="onursal-baskanlar.html">Onursal Başkanlarımız</a>
+              <a href="mutevelli-heyet.html">Mütevelli Heyet</a>
+              <a href="yonetim-kurulu.html">Yönetim Kurulu</a>
+              <a href="bilim-kurulu.html">Bilim Kurulu</a>
+              <a href="genel-merkez-ekibi.html">Genel Merkez Ekibi</a>
             </div>
             <div class="mega-column">
-              <a href="#kurumsal">Temsilciliklerimiz</a>
-              <a href="#kurumsal">İş Ortaklarımız</a>
-              <a href="#kurumsal">Sponsorlarımız</a>
+              <a href="temsilcilikler.html">Temsilciliklerimiz</a>
+              <a href="is-ortaklari.html">İş Ortaklarımız</a>
+              <a href="sponsorlar.html">Sponsorlarımız</a>
             </div>
           </div>
         </div>
@@ -77,18 +77,18 @@ document.addEventListener("DOMContentLoaded",()=>{
           <button class="menu-trigger">Projeler <span class="caret">⌄</span></button>
           <div class="mega cols-2 projects-menu">
             <div class="mega-column">
-              <h3 class="mega-title">Sanat Markalarımız</h3>
-              <a href="#faaliyetler">Nova Sanat</a>
-              <a href="#faaliyetler">Zümrüdü Ankara Müzikali</a>
-              <a href="#faaliyetler">The Colors of Türkiye</a>
-              <a href="#faaliyetler">Mektebim Yıldızları</a>
+              <h3 class="mega-title"><a href="sanat-markalari.html">Sanat Markalarımız</a></h3>
+              <a href="nova-sanat.html">Nova Sanat</a>
+              <a href="zumrudu-ankara-muzikali.html">Zümrüdü Ankara Müzikali</a>
+              <a href="the-colors-of-turkiye.html">The Colors of Türkiye</a>
+              <a href="mektebim-yildizlari.html">Mektebim Yıldızları</a>
               <span class="mega-image art"></span>
             </div>
             <div class="mega-column">
-              <h3 class="mega-title">Spor Markalarımız</h3>
-              <a href="#faaliyetler">Basketbol Gelişim Merkezi</a>
-              <a href="#faaliyetler">Voleybol Gelişim Merkezi</a>
-              <a href="#faaliyetler">Futsal Gelişim Merkezi</a>
+              <h3 class="mega-title"><a href="spor-markalari.html">Spor Markalarımız</a></h3>
+              <a href="basketbol-gelisim-merkezi.html">Basketbol Gelişim Merkezi</a>
+              <a href="voleybol-gelisim-merkezi.html">Voleybol Gelişim Merkezi</a>
+              <a href="futsal-gelisim-merkezi.html">Futsal Gelişim Merkezi</a>
               <span class="mega-image sport"></span>
             </div>
           </div>
@@ -97,30 +97,30 @@ document.addEventListener("DOMContentLoaded",()=>{
           <button class="menu-trigger">Faaliyetlerimiz <span class="caret">⌄</span></button>
           <div class="mega cols-1">
             <div class="mega-column">
-              <a href="#faaliyetler">Upsd Çalıştayları</a>
-              <a href="#faaliyetler">Enstitü</a>
-              <a href="#faaliyetler">Sempozyumlar</a>
-              <a href="#faaliyetler">Konferanslar</a>
-              <a href="#faaliyetler">Ödül Töreni</a>
-              <a href="#faaliyetler">Panel ve Seminerler</a>
+              <a href="upsd-calistaylari.html">Upsd Çalıştayları</a>
+              <a href="enstitu.html">Enstitü</a>
+              <a href="sempozyumlar.html">Sempozyumlar</a>
+              <a href="konferanslar.html">Konferanslar</a>
+              <a href="odul-toreni.html">Ödül Töreni</a>
+              <a href="panel-ve-seminerler.html">Panel ve Seminerler</a>
             </div>
           </div>
         </div>
       </nav>
-      <a class="header-logo" href="#ana" aria-label="UPSD ana sayfa"><img src="assets/upsd-yatay-header-trim.png?v=1" alt="UPSD logosu"></a>
+      <a class="header-logo" href="index.html" aria-label="UPSD ana sayfa"><img src="assets/upsd-yatay-header-trim.png?v=1" alt="UPSD logosu"></a>
       <nav class="header-right" aria-label="Sağ menü">
         <div class="menu-item">
           <button class="menu-trigger">Kütüphane <span class="caret">⌄</span></button>
           <div class="mega cols-2 library-menu">
             <div class="mega-column">
-              <h3 class="mega-title">Ulusal Yayınlar</h3>
-              <a href="#haberler">Sanat Yayınları</a>
-              <a href="#haberler">Spor Yayınları</a>
+              <h3 class="mega-title"><a href="ulusal-yayinlar.html">Ulusal Yayınlar</a></h3>
+              <a href="ulusal-sanat-yayinlari.html">Sanat Yayınları</a>
+              <a href="ulusal-spor-yayinlari.html">Spor Yayınları</a>
             </div>
             <div class="mega-column">
-              <h3 class="mega-title">Uluslararası Yayınlar</h3>
-              <a href="#haberler">Sanat Yayınları</a>
-              <a href="#haberler">Spor Yayınları</a>
+              <h3 class="mega-title"><a href="uluslararasi-yayinlar.html">Uluslararası Yayınlar</a></h3>
+              <a href="uluslararasi-sanat-yayinlari.html">Sanat Yayınları</a>
+              <a href="uluslararasi-spor-yayinlari.html">Spor Yayınları</a>
             </div>
           </div>
         </div>
@@ -128,15 +128,15 @@ document.addEventListener("DOMContentLoaded",()=>{
           <button class="menu-trigger">Duyurular <span class="caret">⌄</span></button>
           <div class="mega cols-1">
             <div class="mega-column">
-              <a href="#haberler">Duyurular</a>
-              <a href="#haberler">Haberler</a>
-              <a href="#haberler">Galeri</a>
-              <a href="#haberler">Basında Biz</a>
+              <a href="duyurular.html">Duyurular</a>
+              <a href="haberler.html">Haberler</a>
+              <a href="galeri.html">Galeri</a>
+              <a href="basinda-biz.html">Basında Biz</a>
             </div>
           </div>
         </div>
         <a href="iletisim.html">İletişim</a>
-        <a class="btn volunteer" href="#gonullu">Gönüllü Ol</a>
+        <a class="btn volunteer" href="index.html?gonullu=1">Gönüllü Ol</a>
       </nav>
       <button class="hamb" aria-label="Menüyü aç">☰</button>
       <nav class="nav" id="upsd-mobile-nav" inert aria-label="Mobil menü"></nav>
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         let node;
         while (node = walker.nextNode()) {
           const parent = node.parentElement;
-          if (!parent || parent.closest("script,style,svg")) continue;
+          if (!parent || parent.closest("script,style,svg,main.entry")) continue;
           const key = normalized(node.nodeValue);
           if (key) localeState.text.push([node, key, node.nodeValue]);
         }
@@ -261,6 +261,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     const titleKey=normalized(document.title);if(locale!=="tr"&&dictionary[titleKey])document.title=dictionary[titleKey];
   };
   window.upsdLocalize=localize;
+  for (const trigger of header.querySelectorAll(".menu-trigger")) {
+    trigger.type = "button";
+    trigger.addEventListener("click", () => trigger.focus());
+  }
   const hamb = header.querySelector(".hamb");
   hamb.setAttribute("aria-expanded", "false");
   hamb.setAttribute("aria-controls", "upsd-mobile-nav");
@@ -279,7 +283,6 @@ document.addEventListener("DOMContentLoaded",()=>{
       hamb.focus();
     }
   });
-  header.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{location.href=b.dataset.page}));
   header.querySelectorAll(".mega").forEach(mega=>{
     const cols=[...mega.querySelectorAll(".mega-column")],titles=cols.flatMap(col=>[...col.querySelectorAll(".mega-title")]),linkLists=cols.map(col=>[...col.querySelectorAll("a")]);
     let sequence=[...titles];
