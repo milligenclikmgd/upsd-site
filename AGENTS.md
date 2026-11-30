@@ -16,3 +16,7 @@
 ## Faaliyet sayfaları
 
 - Faaliyetlerimiz menüsüne bağlı sayfalarda `content/activity-pages.json` veri kaynağını, `scripts/activity-pages.mjs` ortak şablonunu ve `assets/upsd-activity-pages.css` stilini kullan. Galeri gezinmesinde ortak yatay kaydırma ve fotoğraf büyütme davranışını kullan.
+
+## Faaliyet raporu
+
+- Yıllık başlık, paragraflar ve sıralı fotoğraflar için `assets/upsd-annual-reports.json` kaynağını kullan. Yeni yıllar aynı sayfada listelenir. Doğrulanmamış içerikleri taslak olarak kaydet ve raporu web metni olarak sun.

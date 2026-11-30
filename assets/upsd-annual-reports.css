@@ -15,13 +15,20 @@ body:has(.annual-lightbox[open]) { overflow: hidden; }
 .annual-report h1, .annual-report h2 { margin: 0; font: 800 clamp(25px, 3.15vw, 46px)/1.15 Manrope, Arial, sans-serif; letter-spacing: -.04em; }
 .annual-report h1 { font-size: clamp(36px, 5vw, 70px); }
 .annual-report :is(a,button,select):focus-visible { outline: 2px solid #4299e2; outline-offset: 3px; }
-.annual-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(235px, 25vw, 365px); color: #fff; background: var(--ink); }
-.annual-hero img { position: absolute; inset: 0 0 0 auto; z-index: -2; display: block; width: 61%; height: 100%; object-fit: cover; object-position: center 48%; }
-.annual-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#071e3b 36%,#071e3bf0 45%,#071e3b5c 64%,#071e3b00 86%); }
-.annual-hero-copy { width: 58%; padding: 27px var(--space) 33px; }
-.annual-hero h1::after { content: ""; display: block; width: 49px; height: 3px; margin: 16px 0 12px; background: #499ce0; }
-.annual-hero p { margin: 0; max-width: 55ch; color: #e4eff8; }
-.annual-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; color: #e4eff8; font-size: 12px; }
+.annual-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(252px, 25vw, 360px); background: #fff; }
+.annual-hero-visual {
+  position: absolute; inset: 0 0 0 51%; z-index: -1; margin: 0; overflow: hidden;
+  border-left: clamp(7px, 1.1vw, 16px) solid #5b9ed3; border-top-left-radius: 30% 100%;
+  background: var(--ink);
+}
+.annual-hero-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.annual-hero-wave { pointer-events: none; position: absolute; bottom: -1px; left: 0; width: 100%; height: clamp(28px, 4vw, 54px); }
+.annual-hero-wave path:first-child { fill: var(--pale); }
+.annual-hero-wave path:not(:first-child) { fill: none; stroke: #c4dced; stroke-width: 1; }
+.annual-hero-copy { width: 51%; padding: 27px clamp(15px, 2vw, 35px) 52px var(--space); }
+.annual-hero h1 { border-inline-start: 4px solid var(--blue); padding-inline-start: clamp(12px, 2vw, 24px); }
+.annual-hero p { margin: 14px 0 0; max-width: 50ch; color: var(--muted); }
+.annual-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; color: #3d5a73; font-size: 13px; }
 .annual-breadcrumb a { color: inherit; text-decoration: none; }
 .annual-breadcrumb a:hover { text-decoration: underline; }
 .annual-select { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 21px var(--space); background: var(--pale); }
@@ -56,8 +63,7 @@ body:has(.annual-lightbox[open]) { overflow: hidden; }
 @media (max-width: 1000px) { #annual-photos { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 680px) {
   .annual-hero { min-height: auto; display: flex; flex-direction: column-reverse; align-items: stretch; }
-  .annual-hero img { position: static; z-index: auto; width: 100%; height: clamp(130px,41vw,260px); }
-  .annual-hero::before { display: none; }
+  .annual-hero-visual { position: relative; z-index: auto; inset: auto; margin-inline-start: 12px; height: clamp(142px,43vw,260px); }
   .annual-hero-copy { width: auto; padding: 24px var(--space); }
   .annual-hero-copy p { font-size: 14px; }
   .annual-select { padding-block: 15px; }
