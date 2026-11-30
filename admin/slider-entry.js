@@ -1,3 +1,4 @@
+import { hostingClient } from './hosting-client.js';
 import { createClient } from '@supabase/supabase-js';
 import config from '/admin/config.js';
 const hero=document.querySelector('#ana > .hero');
@@ -11,7 +12,7 @@ function link(node,url,slide) {
 }
 async function mount() {
   if(!config || !hero)return;
-  const client=createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  const client=config.hosting ? hostingClient() : createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
   const {data,error}=await client.rpc('upsd_live_slider');
   if(error || !Array.isArray(data) || !data.length)return;
   const keys=[...new Set(data.flatMap(slide=>[slide.desktop,slide.mobile]).filter(Boolean))];

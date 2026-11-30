@@ -1,3 +1,4 @@
+import { hostingClient } from './hosting-client.js';
 import { createClient } from '@supabase/supabase-js';
 import config from '/admin/config.js';
 const byId = id => document.getElementById(id);
@@ -44,7 +45,7 @@ async function open(key) {
   const id = ++request;
   dirty = false;
   notice('İçerik yükleniyor…');
-  const row = result(await client.from('upsd_documents').select('draft,revision').eq('module',key).maybeSingle());
+  const row = result(await (config.hosting ? client.document(key) : client.from('upsd_documents').select('draft,revision').eq('module',key).maybeSingle()));
   if (!row && key !== 'slider') throw new Error('Bu modülün başlangıç verisi henüz aktarılmadı.');
   const data = row?.draft ?? [];
   if (id !== request) return;
@@ -82,7 +83,7 @@ async function open(key) {
       revision = result(await client.rpc('upsd_save',{p_module:key,p_data:read(),p_revision:revision,p_publish:publish}));
       if (id === request) {
         dirty = false;
-        notice(publish ? (key === 'slider' ? 'Slider yayımlandı.' : 'Yayın verisi kaydedildi. Ziyaretçi sayfası yeni dağıtımda güncellenir.') : 'Taslak kaydedildi.');
+        notice(publish ? (key === 'slider' ? 'Slider yayımlandı.' : config.hosting ? 'İçerik sitede yayımlandı.' : 'Yayın verisi kaydedildi. Ziyaretçi sayfası yeni dağıtımda güncellenir.') : 'Taslak kaydedildi.');
       }
     } finally {
       saving = false;
@@ -240,7 +241,7 @@ async function enter() {
     view.replaceChildren();
     return;
   }
-  staff=result(await client.from('upsd_staff').select('role,modules,can_publish,active').eq('user_id',session.user.id).maybeSingle());
+  staff=result(await (config.hosting ? client.staff() : client.from('upsd_staff').select('role,modules,can_publish,active').eq('user_id',session.user.id).maybeSingle()));
   if(!staff?.active) {
     await client.auth.signOut();
     await enter();
@@ -254,7 +255,7 @@ async function enter() {
     if(!leave())return;
     ++request;
     dirty=false;
-    const entries=result(await client.from('upsd_audit').select('module,action,happened_at').order('happened_at',{ascending:false}).limit(30));
+    const entries=result(await (config.hosting ? client.audit() : client.from('upsd_audit').select('module,action,happened_at').order('happened_at',{ascending:false}).limit(30)));
     view.replaceChildren(element('h1','İşlem Geçmişi'),...entries.map(entry=>element('p',new Date(entry.happened_at).toLocaleString('tr-TR')+' · '+(modules[entry.module]??entry.module)+' · '+(entry.action==='published'?'Yayımlandı':'Kaydedildi'))));
   }));
   view.replaceChildren(element('h1','Kontrol Paneli'),element('p','Düzenlemek istediğiniz bölümü menüden seçin.'));
@@ -262,7 +263,7 @@ async function enter() {
 
 if(!config)notice('Yönetim panelinin veritabanı bağlantısı henüz yapılandırılmadı.');
 else {
-  client=createClient(config.url,config.key);
+  client=config.hosting ? hostingClient() : createClient(config.url,config.key);
   void enter().catch(error=>notice(error.message));
   byId('login').addEventListener('submit',async event=>{
     event.preventDefault();

@@ -10,11 +10,12 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const dist = resolve(root, 'dist');
+const dist = process.env.UPSD_BUILD_DIR ? resolve(process.env.UPSD_BUILD_DIR) : resolve(root, 'dist');
 const overrides = await publishedOverrides();
 const read = name => overrides.get(cmsSources[name]) ?? readFile(resolve(root, name), 'utf8');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const base = 'https://upsd-site.vercel.app/';
+const base = process.env.UPSD_HOSTING === '1' && process.env.UPSD_ORIGIN
+  ? new URL('/',process.env.UPSD_ORIGIN).href : 'https://upsd-site.vercel.app/';
 const media = buildMedia(JSON.parse(await read('content/media.json')),base);
 const projects = loadProjects(JSON.parse(await read('content/projects.json')));
 const activityPages = loadActivityPages(JSON.parse(await read('content/activity-pages.json')));

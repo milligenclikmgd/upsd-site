@@ -85,3 +85,16 @@ Slider yayını ana sayfa yeniden açıldığında doğrudan veritabanından oku
 Rollerin modül erişimi `public.upsd_staff` tablosunda tanımlanır. Görüntüleyici okuyabilir, yönetici yetkili modülleri yayımlayabilir, editör ayrıntılı yayın iznine bağlıdır. Yetki değişimleri için şu aşamada Supabase konsolu kullanılır. Panel hesabını kapatmak için ilgili yetki kaydındaki `active` alanını kapatın. Yönetim tablosu ve özel medya deposu için yedekleme ayrı ayrı etkinleştirilmelidir. Geri yüklemeyi canlı ortama geçmeden ayrı bir projede sınayın.
 
 Bu sürüm, ayrı bir UPSD veritabanı yapılandırılana kadar yönetim girişini açmaz. Başvuru ve iletişim kutusu, gelişmiş alan formları, PDF yükleme arayüzü, site ayarları ve kullanıcı yönetim ekranı bu sürümde bulunmaz.
+
+### Supabase olmadan Node.js hosting kurulumu
+
+Tek yöneticili hosting için `npm start` kullanılır. Uygulama Node.js 24, HTTPS sağlayan bir ters vekil, sürekli çalışan tek Node.js süreci ve kalıcı yazılabilir disk gerektirir. Kesintisiz süreç ve disk sağlamayan statik hosting bu çalışma modunu desteklemez.
+
+1. Proje dosyalarını hosting'e aktarın ve `npm ci` çalıştırın.
+2. Hosting ortam değişkenlerinde `UPSD_ORIGIN` (HTTPS site adresi), `UPSD_ADMIN_EMAIL`, `UPSD_ADMIN_PASSWORD` (en az 16 karakterlik benzersiz parola) ve `UPSD_DATA_DIR` (proje dizininin dışında kalıcı mutlak dizin) değerlerini ayarlayın. Platformun verdiği `PORT` kullanılır. İlk yönetici hesabı bu ayarlardan okunur ve parola istemciye veya veritabanına yazılmaz.
+3. Başlangıç komutunu `npm start` yapın. İlk açılışta site derlenir ve SQLite dosyası oluşur. `/admin/` sayfasında oturum açın.
+4. Yedeklemede çalışan uygulamayı durdurup kalıcı veri dizinindeki SQLite dosyalarını ve `media/` dizinini birlikte alın. Yayımlanan site derlemeden yeniden üretilebilir. Hosting güncellemelerinde aynı kalıcı veri dizinini kullanın.
+
+Slider görselleri yerel disk, taslaklar ve yayımlar SQLite kullanır. Yayımlanmamış slider görselleri yalnızca oturumla açılır. Slider anında güncellenir. Diğer mevcut veri modüllerini yayımlamak yeni site çıktısı üretir. Derleme başarısız olursa önceki site sunulmaya devam eder. Bu çalışma modu form mesaj kutusu veya PDF dosya yükleme arayüzü eklemez; mevcut yönetim kapsamını Supabase bağımlılığı olmadan çalıştırır.
+
+Vercel'deki statik dağıtım `npm run build` ile çalışmaya devam edebilir. Node.js hosting'in erişim ve yayın doğrulaması tamamlanana kadar DNS'i değiştirmeyin.

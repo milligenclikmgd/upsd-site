@@ -1,4 +1,4 @@
-import { mkdir, cp, writeFile } from 'node:fs/promises';
+import { mkdir, cp, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
@@ -10,6 +10,7 @@ export const cmsSources = {
 };
 
 export function cmsConfig() {
+  if (process.env.UPSD_HOSTING === "1") return {hosting:true};
   const {UPSD_SUPABASE_URL:url,UPSD_SUPABASE_PUBLISHABLE_KEY:key} = process.env;
   if (!url && !key) return null;
   if (!url || !key || new URL(url).protocol !== 'https:') throw Error('UPSD Supabase bağlantısı geçersiz.');
@@ -21,6 +22,7 @@ export function cmsConfig() {
 }
 
 export async function publishedOverrides() {
+  if (process.env.UPSD_HOSTING === "1") return new Map(process.env.UPSD_CMS_SNAPSHOT ? JSON.parse(await readFile(process.env.UPSD_CMS_SNAPSHOT,"utf8")) : []);
   const key=process.env.UPSD_SUPABASE_SERVICE_ROLE_KEY;
   const config=cmsConfig();
   if (!config || !key) return new Map();
