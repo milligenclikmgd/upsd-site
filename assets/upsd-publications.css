@@ -1,10 +1,11 @@
-.publications{--pub-navy:#071e3b;--pub-blue:#0057b8;--pub-line:#dbe7f2;--pub-red:#a81e31;color:var(--pub-navy);background:#fff}
+body:has(> .publications){margin:0}
+.publications{--pub-navy:#071e3b;--pub-blue:#0057b8;--pub-line:#dbe7f2;--pub-red:#a81e31;color:var(--pub-navy);background:#fff;font:400 16px/1.65 Inter,Arial,sans-serif}
 .pub-hero{position:relative;display:grid;grid-template-columns:52% 48%;min-height:305px;overflow:hidden;background:#f8fafc}
 .pub-copy{padding:30px 20px 76px max(24px,calc((100vw - 1290px)/2))}
 .pub-copy nav{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.875rem}
 .pub-copy nav>*+*::before{content:"›";display:inline-block;margin-right:10px;color:var(--pub-blue)}
 .pub-copy a{color:inherit}
-.pub-copy h1{margin:28px 0 12px;border-left:5px solid var(--pub-blue);padding-left:18px;font-size:clamp(2rem,4.7vw,4.35rem);line-height:1.07;overflow-wrap:break-word}
+.pub-copy h1{margin:28px 0 12px;border-left:5px solid var(--pub-blue);padding-left:18px;font:800 clamp(2rem,4.7vw,4.35rem)/1.07 Manrope,Arial,sans-serif;letter-spacing:-.04em;overflow-wrap:break-word}
 .pub-copy p{margin:0 0 0 23px;max-width:52ch;line-height:1.55}
 .pub-hero figure{margin:0;position:relative;overflow:hidden;border-start-start-radius:34% 100%;border-left:12px solid var(--pub-blue);min-height:220px}
 .pub-hero img{position:absolute;width:100%;height:100%;object-fit:cover}
@@ -36,7 +37,7 @@
 html:has(.pub-dialog[open]){overflow:hidden}
 .pub-dialog.pub-expanded{width:100vw;height:100dvh;border-radius:0}
 .pub-bar,.pub-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px}
-.pub-bar h2{font-size:clamp(.9rem,2vw,1.15rem);margin:0;min-width:0;overflow-wrap:anywhere}
+.pub-bar h2{font:700 clamp(.9rem,2vw,1.15rem)/1.18 Manrope,Arial,sans-serif;margin:0;min-width:0;overflow-wrap:anywhere}
 .pub-actions,.pub-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .pub-actions{flex:none}
 .pub-actions a{text-decoration:none;display:inline-flex;align-items:center;box-sizing:border-box}
