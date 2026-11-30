@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>UPSD Yönetim Paneli</title><link rel="stylesheet" href="/admin/panel.css"></head>
+<body><header><button id="menu" type="button" hidden aria-label="Panel menüsü" aria-expanded="true">☰</button>
+<img src="/assets/upsd-yatay-header-trim.png" alt="UPSD"><span id="account"></span>
+<a href="/" target="_blank" rel="noopener">Siteyi Görüntüle ↗</a><button id="logout" type="button" hidden>Çıkış Yap</button></header>
+<div class="workspace"><nav id="modules" aria-label="Yönetim modülleri" hidden></nav>
+<main><p id="notice" role="status" aria-live="polite"></p>
+<form id="login" hidden><h1>Yönetici Girişi</h1><label>E-posta<input type="email" name="email" autocomplete="username" required></label>
+<label>Şifre<input type="password" name="password" autocomplete="current-password" required></label><button>Giriş Yap</button></form>
+<section id="view"></section></main></div>
+<script type="module" src="/admin/panel.js"></script></body></html>

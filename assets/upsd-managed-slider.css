@@ -1,0 +1,11 @@
+#ana>.hero.managed-slider{min-height:0;padding:0;background:#071e3b;display:block}
+.managed-slider-frame,.managed-slider-frame>div:first-child{position:relative}
+.managed-slider-image,.managed-slider-image img{display:block;width:100%}
+.managed-slider-image img{height:auto;max-height:80svh;object-fit:contain}
+.managed-slider-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;pointer-events:none}
+.managed-slider-text:empty{display:none}
+.managed-slider-text a{pointer-events:auto;margin:4px 8px 4px 0}
+.managed-slider-text h2,.managed-slider-text p{max-width:65ch;text-shadow:0 1px 4px #071e3b;margin:8px 0}
+.managed-slider-controls{display:flex;justify-content:center;gap:8px;padding:8px}
+.managed-slider-controls:empty{display:none}
+.managed-slider-controls button{background:#fff;color:#071e3b;border:0;border-radius:4px;padding:5px 9px;cursor:pointer}

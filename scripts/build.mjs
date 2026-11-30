@@ -1,3 +1,4 @@
+import { buildAdmin, cmsSources, publishedOverrides } from './cms.mjs';
 import { buildMedia } from './media.mjs';
 import { loadLibrary, applyPublicationMenu, copyLibraryFiles, renderPublicationPage } from './publications.mjs';
 import { loadActivityPages, applyActivityMenu, renderActivity } from './activity-pages.mjs';
@@ -10,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = resolve(root, 'dist');
-const read = name => readFile(resolve(root, name), 'utf8');
+const overrides = await publishedOverrides();
+const read = name => overrides.get(cmsSources[name]) ?? readFile(resolve(root, name), 'utf8');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const base = 'https://upsd-site.vercel.app/';
 const media = buildMedia(JSON.parse(await read('content/media.json')),base);
@@ -156,8 +158,13 @@ await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 await cp(resolve(root,'assets'),resolve(dist,'assets'),{recursive:true});
 await writeFile(resolve(dist,'assets/upsd-shared-header.js'), header);
+for (const name of ['assets/upsd-annual-reports.json','assets/upsd-statistics.json']) {
+  if (overrides.has(cmsSources[name])) await writeFile(resolve(dist,name),await read(name));
+}
+await buildAdmin(root,dist);
 for (const url of existing) {
   let html = (await read(url)).replace('<!-- upsd-province-map -->', representativeMap).replace('<!-- upsd-home-news -->', media.home);
+  if (url === 'index.html') html = html.replace('</head>','<link rel="stylesheet" href="assets/upsd-managed-slider.css"><script type="module" src="assets/upsd-managed-slider.js"></script></head>');
   if (!html.includes('<meta name="description"') && descriptions[url]) {
     html = html.replace('</head>', `<meta name="description" content="${esc(descriptions[url])}"></head>`);
   }

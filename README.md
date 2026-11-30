@@ -68,3 +68,20 @@ Gelecekteki yönetim paneli kategori ve yayın kayıtlarını aynı şemayla tut
 `content/media.json` dosyası ana sayfa, Haberler ve Duyurular, Basında Biz ve Galeri için ortaktır. `contents` kayıtları `news`, `announcement` veya `press` türündedir. Sabit bir ID ve benzersiz, kalıcı bir `.html` adresi verin. ISO yayın tarihi, başlık, özet, metin, kapak ve alternatif metin, ek fotoğraflar, ana sayfa ve öne çıkarma ayarları, sıra, yayın durumu, oluşturulma ve güncellenme tarihleri veri modelinde tutulabilir. Basın kayıtları ayrıca `outlet` ve `sourceUrl` alır. `gallery.photos` kayıtları fotoğraf ID'si, dosya, isteğe bağlı küçük görsel, açıklama, alternatif metin, sıra ve yayın durumunu tutar. `date`, `relatedId`, `createdAt` ve `updatedAt` alanları isteğe bağlıdır.
 
 Gelecekteki yönetim paneli aynı kayıtları veri tabanı ve dosya deposundan sağlayabilir. `buildMedia` yalnızca yayımlanmış kayıtları kullanarak arşiv, kart, detay ve galeri sayfalarını üretir. Yönetim paneli yayım değişikliğinde build tetikleyebilir. Taslak fotoğraf dosyalarını doğrudan halka açık `assets` altında saklamayın.
+
+### UPSD yönetim paneli
+
+Panel adresi `/admin/`. Bağlantı ayarlanmamışsa panel açıkça kurulum durumunu gösterir. UPSD'ye ayrılmış Supabase projesinde `supabase/migrations/20261130_upsd_cms.sql` dosyasını uygulayın. Auth tarafında açık kaydı kapatın ve ilk kullanıcıyı güvenli davet ile tanımlayın. Kullanıcının Auth UUID değerini kullanarak SQL konsolunda yetki kaydını ekleyin:
+
+```sql
+insert into public.upsd_staff (user_id, role)
+values ('<Auth kullanıcı UUID değeri>', 'super');
+```
+
+Vercel sunucu ortamında `UPSD_SUPABASE_URL`, `UPSD_SUPABASE_PUBLISHABLE_KEY` ve `UPSD_SUPABASE_SERVICE_ROLE_KEY` değerlerini yapılandırın. Hizmet rolü anahtarı yalnızca kaynak aktarımı ve yayımlanmış kayıtların build sırasında okunması için kullanılmalıdır. Ardından aynı değişkenlerle `node scripts/seed-cms.mjs` çalıştırın. Var olan kayıtlar korunur. Siteyi tekrar dağıtın.
+
+Slider yayını ana sayfa yeniden açıldığında doğrudan veritabanından okunur. Diğer içerik modülleri mevcut site şablonlarının veri biçimini kullanan gelişmiş JSON editörüne sahiptir ve yayın işlemi sonrası yeni site dağıtımı gerekir. Otomatik dağıtım istenirse Vercel Deploy Hook adresini yalnızca sunucu tarafında tutup yayın alanı değiştiğinde tetikleyen bir veritabanı webhook'u veya ayrı bir yayın işi bağlayın. Deploy Hook değerini tarayıcıya veya Git'e eklemeyin. Geçersiz model veya eksik görsel işaret eden değişiklik build'i durdurabilir, bu durumda önceki başarılı yayın canlı kalır.
+
+Rollerin modül erişimi `public.upsd_staff` tablosunda tanımlanır. Görüntüleyici okuyabilir, yönetici yetkili modülleri yayımlayabilir, editör ayrıntılı yayın iznine bağlıdır. Yetki değişimleri için şu aşamada Supabase konsolu kullanılır. Panel hesabını kapatmak için ilgili yetki kaydındaki `active` alanını kapatın. Yönetim tablosu ve özel medya deposu için yedekleme ayrı ayrı etkinleştirilmelidir. Geri yüklemeyi canlı ortama geçmeden ayrı bir projede sınayın.
+
+Bu sürüm, ayrı bir UPSD veritabanı yapılandırılana kadar yönetim girişini açmaz. Başvuru ve iletişim kutusu, gelişmiş alan formları, PDF yükleme arayüzü, site ayarları ve kullanıcı yönetim ekranı bu sürümde bulunmaz.
