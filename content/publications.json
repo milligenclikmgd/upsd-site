@@ -1,0 +1,11 @@
+{
+  "categories": [
+    {"id":"ulusal","name":"Ulusal Yayınlar","title":"Ulusal Yayınlar","url":"ulusal-yayinlar.html","description":"Türkiye’de sanat, kültür ve spor alanlarında hazırlanan yayınları keşfedin.","hero":"books","order":10,"status":"published"},
+    {"id":"ulusal-sanat","parentId":"ulusal","name":"Sanat Yayınları","title":"Sanat Yayınlarımız","url":"ulusal-sanat-yayinlari.html","description":"Performans sanatları, kültür ve sanat eğitimi alanındaki ulusal yayınlarımız.","hero":"books","order":10,"status":"published"},
+    {"id":"ulusal-spor","parentId":"ulusal","name":"Spor Yayınları","title":"Spor Yayınlarımız","url":"ulusal-spor-yayinlari.html","description":"Spor eğitimi, antrenörlük ve sporcu gelişimine ilişkin ulusal yayınlarımız.","hero":"sports-hall","order":20,"status":"published"},
+    {"id":"uluslararasi","name":"Uluslararası Yayınlar","title":"Uluslararası Yayınlar","url":"uluslararasi-yayinlar.html","description":"Sanat ve spor alanlarında farklı ülkelerin deneyimlerini ele alan yayınları keşfedin.","hero":"books","order":20,"status":"published"},
+    {"id":"uluslararasi-sanat","parentId":"uluslararasi","name":"Sanat Yayınları","title":"Uluslararası Sanat Yayınlarımız","url":"uluslararasi-sanat-yayinlari.html","description":"Kültürlerarası sanat, yaratıcı eğitim ve sahne üretimi üzerine uluslararası yayınlarımız.","hero":"empty-theatre","order":10,"status":"published"},
+    {"id":"uluslararasi-spor","parentId":"uluslararasi","name":"Spor Yayınları","title":"Uluslararası Spor Yayınlarımız","url":"uluslararasi-spor-yayinlari.html","description":"Spor bilimi ve antrenörlük alanındaki uluslararası yayınlarımız.","hero":"volleyball-net","order":20,"status":"published"}
+  ],
+  "publications": []
+}

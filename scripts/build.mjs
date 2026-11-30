@@ -1,3 +1,4 @@
+import { loadLibrary, applyPublicationMenu, copyLibraryFiles, renderPublicationPage } from './publications.mjs';
 import { loadActivityPages, applyActivityMenu, renderActivity } from './activity-pages.mjs';
 import { loadProjects, applyProjectMenu, renderProject } from './projects.mjs';
 import { directoryPages, publicRepresentatives, representativeMap } from './organization-directory.mjs';
@@ -13,7 +14,8 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<'
 const base = 'https://upsd-site.vercel.app/';
 const projects = loadProjects(JSON.parse(await read('content/projects.json')));
 const activityPages = loadActivityPages(JSON.parse(await read('content/activity-pages.json')));
-const header = applyActivityMenu(applyProjectMenu(await read('assets/upsd-shared-header.js'), projects), activityPages);
+const library = loadLibrary(JSON.parse(await read('content/publications.json')));
+const header = applyPublicationMenu(applyActivityMenu(applyProjectMenu(await read('assets/upsd-shared-header.js'), projects), activityPages), library.pages);
 const version = header.match(/upsd-shared-header\.css\?v=(\d+)/)[1];
 const menuMarkup = header.slice(header.indexOf('<nav class="header-left"'), header.indexOf('<button class="hamb"'));
 const categories = [...menuMarkup.matchAll(/<button class="menu-trigger">([^<]+)<span class="caret">[\s\S]*?<\/span><\/button>([\s\S]*?)(?=<div class="menu-item">|<\/nav>)/g)].map(([, name, panel]) => {
@@ -61,7 +63,7 @@ const entries = (await read('content/pages.txt')).trim().split(/\n\s*\n/).map(bl
 const organizations = organizationPages(JSON.parse(await read('content/organization.json')));
 const directoryData = JSON.parse(await read('content/organization-directory.json'));
 const directories = directoryPages(directoryData, JSON.parse(await read('assets/upsd-provinces.json')));
-const organizationUrls = new Set([...organizations, ...directories, ...projects, ...activityPages].map(page => page.url));
+const organizationUrls = new Set([...organizations, ...directories, ...projects, ...activityPages, ...library.pages].map(page => page.url));
 const existing = (await readdir(root)).filter(name => name.endsWith('.html'));
 const entryByURL = new Map(entries.map(entry => [entry.url, entry]));
 if (entryByURL.size !== entries.length || existing.some(url => entryByURL.has(url) || organizationUrls.has(url)) || entries.some(page => organizationUrls.has(page.url))) throw new Error('Tekrarlanan sayfa adresi');
@@ -186,6 +188,16 @@ for (const activity of activityPages) {
     if (image.thumbnail) await stat(resolve(root,image.thumbnail));
   }
   await writeFile(resolve(dist,activity.url), applyLayout(renderActivity(activity,base)));
+}
+await copyLibraryFiles(root, dist, library.visible);
+const pdfRuntime = resolve(root,'node_modules/pdfjs-dist');
+const pdfTarget = resolve(dist,'assets/pdfjs');
+await mkdir(pdfTarget,{recursive:true});
+for (const name of ['pdf.mjs','pdf.worker.mjs']) await cp(resolve(pdfRuntime,'legacy/build',name),resolve(pdfTarget,name));
+for (const name of ['LICENSE','cmaps','standard_fonts','wasm']) await cp(resolve(pdfRuntime,name),resolve(pdfTarget,name),{recursive:true});
+for (const page of library.pages) {
+  await stat(resolve(root,'assets/editorial',page.hero + '.webp'));
+  await writeFile(resolve(dist,page.url),applyLayout(renderPublicationPage(page,library,base)));
 }
 const organizationDrafts = new Set(organizations.filter(team => team.status === 'draft').map(team => team.url));
 const allUrls = [...new Set([...existing,...route.keys(),...organizationUrls])].filter(url => !organizationDrafts.has(url));

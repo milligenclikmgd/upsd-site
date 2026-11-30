@@ -42,3 +42,23 @@ Derleme, yayımlanan projeleri `scripts/projects.mjs` ortak şablonuyla üretir.
 ### Faaliyetlerimiz
 
 `content/activity-pages.json` içindeki `activities`, `features` ve `photos` kayıtları ortak faaliyet şablonunu besler. Özellikler ile fotoğraflar `activityId` üzerinden bağlanır. `order` sıralamayı, `status: "published"` ve özelliklerde `active` görünürlüğü belirler. `people`, `layers` ve `link` çizgisel ikon seçenekleridir. Yeni yayımlanan faaliyet aynı derlemede sayfa, menü bağlantısı ve site haritası kaydı oluşturur. Gelecekte panel bu modeli düzenleyip derlemeyi tetikleyebilir.
+
+### Yayın arşivi
+
+Altı kategori ve menü sırası `content/publications.json` içindedir. Üst kategoriler kendi kayıtlarını ve doğrudan alt kategorilerinin kayıtlarını listeler. Kategori kayıtları ek olarak `createdAt` ve `updatedAt` alabilir.
+
+PDF içe aktarma için Poppler (`pdfinfo`, `pdftocairo`) gerekir. Yetkili bir depo kullanıcısı aşağıdaki komutla bir kayıt ekleyebilir veya aynı ID ile PDF'yi değiştirebilir.
+
+```sh
+node scripts/import-publication.mjs dosya.pdf kayit.json
+```
+
+Örnek kayıt:
+
+```json
+{"id":"yayin-kimligi","categoryId":"ulusal-sanat","title":"Yayın başlığı","info1":"Yazar veya tür","info2":"Yıl veya sayı","status":"draft"}
+```
+
+Varsayılan sınır 50 MiB (`UPSD_PUBLICATION_MAX_BYTES`). Kapak ilk sayfadan JPEG olarak oluşturulur. İsteğe bağlı özel kapak, SHA-256 adıyla `content/publication-files` içine kaydedilir ve `customCover` alanıyla tanımlanır. Bu klasör kaynak dosya deposudur. Yalnızca yayımlanmış, görünür kategorilere ait kayıtların kaynakları build ile `dist` içine aktarılır. Gizli dosyaları paylaşılabilir Git depolarına göndermeyin. Bir kayıt değiştiğinde yeni PDF yeni bir dosya adı alır. Eski kaynak dosyaları, başka kayıttan referans verilmediği doğrulandıktan sonra kaldırılabilir. Arşivlenmiş dağıtımlara önceden yayımlanmış dosyalar için ayrıca dağıtım saklama politikası uygulanır.
+
+Gelecekteki yönetim paneli kategori ve yayın kayıtlarını aynı şemayla tutabilir. PDF doğrulama ve kapak üretimi yetkili bir sunucu işine taşınabilir. Depolama sağlayıcısına bağlanırken dosya erişimi yayın durumuna göre çözülmeli, üretim manifesti yalnızca yayımlanan kayıtları almalı ve yayın değişikliği yeni build tetiklemelidir. Üretimde yükleme uç noktası ve yönetim ekranı bulunmaz.

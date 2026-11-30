@@ -29,42 +29,6 @@ Görev alanları|Yönetim çalışmalarında stratejik öncelikler, program taki
 Yönetim profilleri|Kurumsal sayfadaki yönetim bölümünde yayımlanan kartlar üzerinden isim ve görev bilgilerini inceleyebilirsiniz. Resmî unvan ve temsil talepleri için güncel teyidi kurumdan alın.
 Görüşme ve gündem|Kurula iletilecek proje, iş birliği veya bilgi taleplerinde konu başlığını, görüşme amacını ve beklentinizi kısa bir not halinde paylaşın.
 
-ulusal-yayinlar|directory|books|Türkiye odaklı kaynaklar
-Ulusal Yayınlar bölümü, Türkiye bağlamında sanat ve spor okumaları için iki ayrı kaynak rehberi sunar. Rehberler, yayın seçerken konu, hedef kitle ve bağlamı değerlendirmenize yardımcı olur.
-Sanat yayınları|Sahne sanatı, kültürel aktarım, sanat eğitimi ve yaratıcı üretim üzerine Türkçe kaynakları değerlendirirken yazar ve yayıncı bilgisini kontrol edin.
-Spor yayınları|Antrenman, yaş grubu gelişimi ve spor eğitimi kaynakları farklı uygulama bağlamlarına hitap eder. Hazırlanış amacı ve kullanılan yöntem kaynak seçiminde önem taşır.
-Kaynak önerisi|Eklenmesini önerdiğiniz bir yayın için ad, yazar, yayıncı ve erişim bağlantısını paylaşın. Önerinin hangi başlıkla ilişkili olduğunu bir cümleyle belirtin.
-
-ulusal-sanat-yayinlari|library|art|Ulusal yayınlar
-Türkiye’de sahne sanatları, yaratıcı eğitim ve kültürel üretim üzerine okuma alanlarını keşfedin. Bu rehber, öğretmen, sanatçı ve öğrencilerin çalışmalarına uygun kaynak seçmesine yardımcı olur.
-Sahne metni ve dramaturji|Oyun metni, uyarlama ve sahne yorumunu birlikte okumak, bir performansın anlam katmanlarını incelemeyi sağlar. Eserin basım bilgisi ve sahne bağlamını birlikte dikkate alın.
-Sanat eğitimi|Atölye ve öğretim kaynaklarını yaş grubu, süre ve uygulama ortamı açısından değerlendirin. Örnek çalışmaları kendi grubunuzun ihtiyaçlarına uyarlarken kazanımı koruyun.
-Kültürel miras okumaları|Bir kültürel öğenin bölgesi, dönemi ve aktarım biçimi hakkında bilgi veren kaynakları önceliklendirin. Saha kaydı ve yorum metnini birbirinden ayırarak okuyun.
-
-ulusal-spor-yayinlari|library|sports-hall|Ulusal yayınlar
-Türkiye’de spor eğitimi, takım oyunları ve genç sporcu gelişimi üzerine kaynakları değerlendirmek için konu odaklı bir okuma rehberi.
-Antrenman planlama|Bir egzersiz dizisinin hedefi, tekrar sıklığı ve dinlenme koşulları birlikte okunur. Yaş grubu belirtilmeyen bir uygulama planını doğrudan sahaya aktarmayın.
-Takım sporları pedagojisi|Branşa özgü teknikler ve oyun içi kararlar farklı öğrenme basamaklarında ele alınır. Antrenörlük kaynakları oyuncunun deneyim düzeyine göre seçilmelidir.
-Altyapıda katılımcı deneyimi|Sporcunun düzenli katılımı, motivasyonu ve ekip içi ilişkileri de gelişimin parçasıdır. Değerlendirme kaynaklarında performansla birlikte bu boyutlara bakın.
-
-uluslararasi-yayinlar|directory|books|Karşılaştırmalı kaynaklar
-Uluslararası Yayınlar bölümü, sanat ve spor alanlarında farklı ülkelerin yaklaşımlarını incelemek için tematik okuma rehberleri sunar.
-Bağlamı karşılaştırma|Bir ülkenin eğitim sistemi, saha koşulları ve kültürel üretim ortamı diğerlerinden farklı olabilir. Bir modeli değerlendirirken hangi koşullarda uygulandığını araştırın.
-Kaynak niteliği|Yazarın alanı, yayıncının niteliği, tarihleme ve yöntem, yabancı dildeki bir yayının değerlendirilmesinde temel göstergelerdir.
-Uyarlama ve erişim|Bir çevirinin özgün kaynağına ulaşın. Yayın kullanım şartlarını kontrol edin ve bir uygulama önerisini yerel koşullara göre değerlendirin.
-
-uluslararasi-sanat-yayinlari|library|empty-theatre|Uluslararası yayınlar
-Performans sanatı, yaratıcı eğitim ve kültürler arası sahne üretimine dair uluslararası yayınları değerlendirmek için bir okuma rotası.
-Performans çalışmaları|Canlı performans, beden ve mekân üzerine yayınlar farklı disiplinlerin kavramlarını bir araya getirir. Bir kavramın araştırma, eleştiri veya prova pratiğinde nasıl kullanıldığına bakın.
-Yaratıcı öğrenme|Yayınların katılımcı yaşı, kurum türü ve uygulama süresi bilgisi örneklerin karşılaştırılmasını sağlar. Ders ve atölye modellerini kültürel bağlamıyla birlikte değerlendirin.
-Kültürler arası üretim|Ortak yapım, turne ve çok dilli sahne deneyimine dair kaynaklar temsil ve bağlam sorularını görünür kılar. Çeviri ve dramaturji tekniklerini örnekler üzerinden inceleyin.
-
-uluslararasi-spor-yayinlari|library|sports-hall|Uluslararası yayınlar
-Spor bilimi, antrenörlük ve genç sporcu gelişimi alanlarında uluslararası yayınlara yaklaşmak için bir kaynak değerlendirme rehberi.
-Araştırma yöntemini okumak|Örneklemin yaşı, deneyimi ve çalışma süresi sonuçların hangi gruplara uygulanabileceğini etkiler. Tek bir performans ölçüsünü genel gelişimle eşitlemeyin.
-Antrenman önerileri|Yük ve toparlanma önerilerini ilgili branş, sezon dönemi ve katılımcı düzeyiyle birlikte okuyun. Farklı branşlara ait uygulamalar doğrudan karşılaştırılamayabilir.
-Güvenli katılım|Erişilebilirlik ve katılımcı güvenliği üzerine kaynakları saha koşullarıyla birlikte ele alın. Uygulama standartları için güncel ve yetkili kaynaklara başvurun.
-
 duyurular|report|conference|Katılım ve başvurular
 UPSD çalışmalarına ilişkin başvuru, katılım ve program bilgilerini doğru okumak için ilk başvuru noktası. Her programın koşulları kendi duyurusuyla birlikte değerlendirilir.
 Başvuru bilgisi|Bir program duyurusunda katılımcı grubu, başvuru yöntemi ve son tarih bilgilerini birlikte kontrol edin. Koşulların kapsamı hakkında tereddüt varsa programın adını belirterek iletişim kurun.

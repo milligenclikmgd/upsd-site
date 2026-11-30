@@ -20,3 +20,8 @@
 ## Faaliyet raporu
 
 - Yıllık başlık, paragraflar ve sıralı fotoğraflar için `assets/upsd-annual-reports.json` kaynağını kullan. Yeni yıllar aynı sayfada listelenir. Doğrulanmamış içerikleri taslak olarak kaydet ve raporu web metni olarak sun.
+
+## Yayın arşivi
+
+- Yayın kategorilerini ve kayıtlarını `content/publications.json` dosyasından yönet. Yayın kartları ve menü aynı kaynaktan üretilir.
+- Yetkili depo erişimiyle PDF ekle veya yenile. İlk sayfa kapağı için `scripts/import-publication.mjs` kullan. PDF içeriğinin kullanım iznini, güvenliğini ve kapak görselini yayımdan önce kontrol et. Taslak dosyaları üretim çıktısına ekleme. Faaliyet Raporu web metni arşivini ayrı tut.
