@@ -1,0 +1,181 @@
+{
+  "contents": [
+    {
+      "id": "yeni-donem-performans-programlari",
+      "type": "announcement",
+      "title": "Yeni dönem performans programları başlıyor",
+      "summary": "Sporcular ve genç yetenekler için disiplinler arası gelişim programları hazırlanıyor.",
+      "body": [
+        "Sporcular ve genç yetenekler için disiplinler arası gelişim programları hazırlanıyor."
+      ],
+      "cover": {
+        "file": "assets/editorial/sports-hall.webp",
+        "alt": "Boş kapalı spor salonu"
+      },
+      "date": "2026-09-22",
+      "label": "PROGRAM",
+      "url": "yeni-donem-performans-programlari.html",
+      "onHome": true,
+      "featured": false,
+      "order": 0,
+      "status": "published",
+      "gallery": []
+    },
+    {
+      "id": "sanat-ve-spor-ayni-sahnede",
+      "type": "announcement",
+      "title": "Sanat ve spor aynı sahnede buluşuyor",
+      "summary": "Farklı branşlardan katılımcıları bir araya getiren yeni etkinlik takvimi oluşturuluyor.",
+      "body": [
+        "Farklı branşlardan katılımcıları bir araya getiren yeni etkinlik takvimi oluşturuluyor."
+      ],
+      "cover": {
+        "file": "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=80",
+        "alt": "Sahne sanatı"
+      },
+      "date": "2026-09-18",
+      "label": "ETKİNLİK",
+      "url": "sanat-ve-spor-ayni-sahnede.html",
+      "onHome": true,
+      "featured": false,
+      "order": 1,
+      "status": "published",
+      "gallery": []
+    },
+    {
+      "id": "erisilebilir-spor-calismalari",
+      "type": "announcement",
+      "title": "Herkes için erişilebilir spor çalışmaları",
+      "summary": "Yerel buluşmalar ve kapsayıcı eğitimler için hazırlıklar devam ediyor.",
+      "body": [
+        "Yerel buluşmalar ve kapsayıcı eğitimler için hazırlıklar devam ediyor."
+      ],
+      "cover": {
+        "file": "assets/editorial/sports-hall.webp",
+        "alt": "Boş kapalı spor salonu"
+      },
+      "date": "2026-09-12",
+      "label": "SOSYAL ETKİ",
+      "url": "erisilebilir-spor-calismalari.html",
+      "onHome": true,
+      "featured": false,
+      "order": 2,
+      "status": "published",
+      "gallery": []
+    },
+    {
+      "id": "haberler-rehberi",
+      "type": "news",
+      "title": "Editoryal Dosyalar",
+      "summary": "Sanat, spor ve eğitim arasında kurulan çalışmaların arkasındaki fikirleri üç editoryal dosyada inceleyin. Bu metinler, kurum adına gerçekleşmiş etkinlik haberi veya sonuç duyurusu niteliği taşımaz.",
+      "body": [
+        {
+          "title": "Sahne üretiminin görünmeyen kısmı",
+          "text": "Bir gösteri sahneye çıkmadan önce metin, prova, teknik hazırlık ve ekip içi iletişim aşamalarından geçer. Müzik ve hareketin birlikte ele alındığı işlerde bu hazırlık yaratıcı kararların temelini oluşturur."
+        },
+        {
+          "title": "Takım sporunda karar verme",
+          "text": "Antrenmanda hedeflenen bir hareket, oyun sırasında farklı baskılar altında yeniden yorumlanır. Küçük oyunlar sporcuya alanı okuma ve ekip arkadaşlarıyla iletişim kurma deneyimi kazandırır."
+        },
+        {
+          "title": "Atölyede öğrenmenin izi",
+          "text": "Bir atölyenin sonucu yalnızca ortaya çıkan ürün değildir. Gözlem, geri bildirim ve tekrar, katılımcının öğrenme sürecinde hangi adımları geçtiğini anlamayı sağlar."
+        }
+      ],
+      "cover": {
+        "file": "assets/editorial/meeting.webp",
+        "alt": "Temsili çalışma toplantısı"
+      },
+      "date": null,
+      "label": "REHBER",
+      "url": "haberler-rehberi.html",
+      "onHome": false,
+      "featured": false,
+      "order": 3,
+      "status": "published",
+      "gallery": []
+    },
+    {
+      "id": "duyurular-rehberi",
+      "type": "announcement",
+      "title": "Katılım ve Başvuru Rehberi",
+      "summary": "UPSD çalışmalarına ilişkin başvuru, katılım ve program bilgilerini doğru okumak için ilk başvuru noktası. Her programın koşulları kendi duyurusuyla birlikte değerlendirilir.",
+      "body": [
+        {
+          "title": "Başvuru bilgisi",
+          "text": "Bir program duyurusunda katılımcı grubu, başvuru yöntemi ve son tarih bilgilerini birlikte kontrol edin. Koşulların kapsamı hakkında tereddüt varsa programın adını belirterek iletişim kurun."
+        },
+        {
+          "title": "Yer ve program akışı",
+          "text": "Yüz yüze etkinliklerde mekân ve saat, çevrim içi etkinliklerde erişim yöntemi ve saat dilimi önemlidir. Etkinlikten önce kurumun son bilgilendirmesini esas alın."
+        },
+        {
+          "title": "Katılım kanalları",
+          "text": "Gönüllü katkı, akademik öneri ve kurumsal iş birliği talepleri farklı amaçlar taşır. Önerinizi ilgili konu başlığı altında kısa ve açık biçimde iletin."
+        }
+      ],
+      "cover": {
+        "file": "assets/editorial/conference.webp",
+        "alt": "Temsili konferans salonu"
+      },
+      "date": null,
+      "label": "REHBER",
+      "url": "duyurular-rehberi.html",
+      "onHome": false,
+      "featured": false,
+      "order": 4,
+      "status": "published",
+      "gallery": []
+    }
+  ],
+  "gallery": {
+    "title": "Galeri",
+    "intro": "Sahne üretimi, takım sporları ve ortak öğrenme ortamlarından temsili bir fotoğraf seçkisi. Görseller UPSD faaliyetlerinin etkinlik kaydı değildir.",
+    "photos": [
+      {
+        "id": "empty-theatre",
+        "file": "assets/editorial/empty-theatre.webp",
+        "thumbnail": "assets/editorial/empty-theatre-700.webp",
+        "caption": "Tiyatro sahnesi ve salonu",
+        "alt": "Tiyatro sahnesi ve salonu",
+        "status": "published",
+        "order": 0
+      },
+      {
+        "id": "basketball",
+        "file": "assets/editorial/basketball.webp",
+        "thumbnail": "assets/editorial/basketball-700.webp",
+        "caption": "Potaya giden basketbol topu",
+        "alt": "Potaya giden basketbol topu",
+        "status": "published",
+        "order": 1
+      },
+      {
+        "id": "classroom",
+        "file": "assets/editorial/classroom.webp",
+        "thumbnail": "assets/editorial/classroom-700.webp",
+        "caption": "Sınıfta ortak öğrenme çalışması",
+        "alt": "Sınıfta ortak öğrenme çalışması",
+        "status": "published",
+        "order": 2
+      }
+    ]
+  },
+  "press": {
+    "intro": "UPSD hakkında kurumsal bilgi, yayın talebi veya röportaj önerisi için kullanılabilecek medya iletişim noktası. Yayımlanmış basın haberleri için kaynak, tarih ve özgün bağlantı doğrulanır.",
+    "sections": [
+      [
+        "Kurumsal bilgi dosyası",
+        "Kurumun kuruluş anlatısı, çalışma alanları ve görsel kimlik rehberi, hazırlık sürecinde başvurulabilecek kurumsal kaynaklardır. Logo kullanımı için yayın formatını belirtin."
+      ],
+      [
+        "Röportaj ve yayın isteği",
+        "Konu, yayın mecrası, hedef tarih ve soruların kapsamını paylaşın. Doğru muhatabın belirlenebilmesi için iletişim bilgilerinizi ve teslim sürenizi ekleyin."
+      ],
+      [
+        "Basın yansımaları",
+        "Bir yayın bağlantısı iletirken yayın adını, tarihi ve haber bağlantısını ekleyin. Yayın kaynağı görünür olduğunda basın yansımaları doğrulanabilir biçimde sunulabilir."
+      ]
+    ]
+  }
+}

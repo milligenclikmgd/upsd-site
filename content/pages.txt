@@ -28,27 +28,3 @@ Yönetim kurulu, kurumsal hedeflerin belirlenmesi ile faaliyetlerin koordinasyon
 Görev alanları|Yönetim çalışmalarında stratejik öncelikler, program takibi, kurumlar arası ilişkiler ve idari koordinasyon birbiriyle bağlantılıdır. Bir konu için başvuruyu ilgili çalışma alanına göre tanımlamak süreci hızlandırır.
 Yönetim profilleri|Kurumsal sayfadaki yönetim bölümünde yayımlanan kartlar üzerinden isim ve görev bilgilerini inceleyebilirsiniz. Resmî unvan ve temsil talepleri için güncel teyidi kurumdan alın.
 Görüşme ve gündem|Kurula iletilecek proje, iş birliği veya bilgi taleplerinde konu başlığını, görüşme amacını ve beklentinizi kısa bir not halinde paylaşın.
-
-duyurular|report|conference|Katılım ve başvurular
-UPSD çalışmalarına ilişkin başvuru, katılım ve program bilgilerini doğru okumak için ilk başvuru noktası. Her programın koşulları kendi duyurusuyla birlikte değerlendirilir.
-Başvuru bilgisi|Bir program duyurusunda katılımcı grubu, başvuru yöntemi ve son tarih bilgilerini birlikte kontrol edin. Koşulların kapsamı hakkında tereddüt varsa programın adını belirterek iletişim kurun.
-Yer ve program akışı|Yüz yüze etkinliklerde mekân ve saat, çevrim içi etkinliklerde erişim yöntemi ve saat dilimi önemlidir. Etkinlikten önce kurumun son bilgilendirmesini esas alın.
-Katılım kanalları|Gönüllü katkı, akademik öneri ve kurumsal iş birliği talepleri farklı amaçlar taşır. Önerinizi ilgili konu başlığı altında kısa ve açık biçimde iletin.
-
-haberler|editorial|meeting|Editoryal dosyalar
-Sanat, spor ve eğitim arasında kurulan çalışmaların arkasındaki fikirleri üç editoryal dosyada inceleyin. Bu metinler, kurum adına gerçekleşmiş etkinlik haberi veya sonuç duyurusu niteliği taşımaz.
-Sahne üretiminin görünmeyen kısmı|Bir gösteri sahneye çıkmadan önce metin, prova, teknik hazırlık ve ekip içi iletişim aşamalarından geçer. Müzik ve hareketin birlikte ele alındığı işlerde bu hazırlık yaratıcı kararların temelini oluşturur.
-Takım sporunda karar verme|Antrenmanda hedeflenen bir hareket, oyun sırasında farklı baskılar altında yeniden yorumlanır. Küçük oyunlar sporcuya alanı okuma ve ekip arkadaşlarıyla iletişim kurma deneyimi kazandırır.
-Atölyede öğrenmenin izi|Bir atölyenin sonucu yalnızca ortaya çıkan ürün değildir. Gözlem, geri bildirim ve tekrar, katılımcının öğrenme sürecinde hangi adımları geçtiğini anlamayı sağlar.
-
-galeri|gallery|festival|Fotoğraf seçkisi
-Sahne üretimi, takım sporları ve ortak öğrenme ortamlarından temsili bir fotoğraf seçkisi. Görseller UPSD faaliyetlerinin etkinlik kaydı değildir.
-Sahne ve performans|Bir sahne ortamında ışık, hareket ve izleyiciyle kurulan ilişki performansın atmosferini belirler. Bu bölüm sahne üretiminin görsel boyutuna odaklanır.
-Spor ve antrenman|Saha, ekipman ve hareket arasındaki ilişki sporun gündelik çalışma ortamını görünür kılar. Seçki, farklı spor çalışmalarının mekânlarını örnekler.
-Atölye ve bir arada öğrenme|Küçük grup çalışmaları, eğitim sırasında deneyim paylaşımını ve birlikte üretimi mümkün kılar. Bu kareler atölye ortamını temsil eder.
-
-basinda-biz|press|meeting|Medya iletişimi
-UPSD hakkında kurumsal bilgi, yayın talebi veya röportaj önerisi için kullanılabilecek medya iletişim noktası. Yayımlanmış basın haberleri için kaynak, tarih ve özgün bağlantı doğrulanır.
-Kurumsal bilgi dosyası|Kurumun kuruluş anlatısı, çalışma alanları ve görsel kimlik rehberi, hazırlık sürecinde başvurulabilecek kurumsal kaynaklardır. Logo kullanımı için yayın formatını belirtin.
-Röportaj ve yayın isteği|Konu, yayın mecrası, hedef tarih ve soruların kapsamını paylaşın. Doğru muhatabın belirlenebilmesi için iletişim bilgilerinizi ve teslim sürenizi ekleyin.
-Basın yansımaları|Bir yayın bağlantısı iletirken yayın adını, tarihi ve haber bağlantısını ekleyin. Yayın kaynağı görünür olduğunda basın yansımaları doğrulanabilir biçimde sunulabilir.

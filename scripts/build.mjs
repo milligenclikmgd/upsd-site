@@ -1,3 +1,4 @@
+import { buildMedia } from './media.mjs';
 import { loadLibrary, applyPublicationMenu, copyLibraryFiles, renderPublicationPage } from './publications.mjs';
 import { loadActivityPages, applyActivityMenu, renderActivity } from './activity-pages.mjs';
 import { loadProjects, applyProjectMenu, renderProject } from './projects.mjs';
@@ -12,6 +13,7 @@ const dist = resolve(root, 'dist');
 const read = name => readFile(resolve(root, name), 'utf8');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const base = 'https://upsd-site.vercel.app/';
+const media = buildMedia(JSON.parse(await read('content/media.json')),base);
 const projects = loadProjects(JSON.parse(await read('content/projects.json')));
 const activityPages = loadActivityPages(JSON.parse(await read('content/activity-pages.json')));
 const library = loadLibrary(JSON.parse(await read('content/publications.json')));
@@ -63,7 +65,7 @@ const entries = (await read('content/pages.txt')).trim().split(/\n\s*\n/).map(bl
 const organizations = organizationPages(JSON.parse(await read('content/organization.json')));
 const directoryData = JSON.parse(await read('content/organization-directory.json'));
 const directories = directoryPages(directoryData, JSON.parse(await read('assets/upsd-provinces.json')));
-const organizationUrls = new Set([...organizations, ...directories, ...projects, ...activityPages, ...library.pages].map(page => page.url));
+const organizationUrls = new Set([...organizations, ...directories, ...projects, ...activityPages, ...library.pages, ...media.pages].map(page => page.url));
 const existing = (await readdir(root)).filter(name => name.endsWith('.html'));
 const entryByURL = new Map(entries.map(entry => [entry.url, entry]));
 if (entryByURL.size !== entries.length || existing.some(url => entryByURL.has(url) || organizationUrls.has(url)) || entries.some(page => organizationUrls.has(page.url))) throw new Error('Tekrarlanan sayfa adresi');
@@ -76,7 +78,7 @@ const footer = `<footer class="upsd-footer"><div class="upsd-footer-inner">
     <div class="upsd-footer-brand"><a href="index.html" aria-label="UPSD ana sayfa"><img src="assets/upsd-yatay-header-trim.png?v=1" width="280" height="58" loading="lazy" alt="Uluslararası Performans Sanatları ve Spor Derneği"></a></div>
     <div><h4>KURUMSAL</h4>${links(['kurumsal.html','hikayemiz.html','etik-degerler.html','neler-yapabilirsiniz.html','rakamlarla-upsd.html','yonetim-kurulu.html','faaliyet-raporu.html','kurumsal-kimlik.html','sikca-sorulan-sorular.html'])}</div>
     <div><h4>ORGANİZASYON</h4>${links(['onursal-baskanlar.html','mutevelli-heyet.html','yonetim-kurulu.html','bilim-kurulu.html','genel-merkez-ekibi.html','temsilcilikler.html','is-ortaklari.html','sponsorlar.html'])}</div>
-    <div><h4>KEŞFEDİN</h4>${to('neler-yapiyoruz.html','Faaliyetlerimiz')}${links(['sanat-markalari.html','spor-markalari.html','ulusal-yayinlar.html','duyurular.html','haberler.html','galeri.html'])}${to('iletisim.html','İletişim')}
+    <div><h4>KEŞFEDİN</h4>${to('neler-yapiyoruz.html','Faaliyetlerimiz')}${links(['sanat-markalari.html','spor-markalari.html','ulusal-yayinlar.html','haberler-ve-duyurular.html','galeri.html','basinda-biz.html'])}${to('iletisim.html','İletişim')}
       <h4 class="upsd-footer-subhead">İLETİŞİM</h4>${to('mailto:info@upsd.org.tr','info@upsd.org.tr')}${to('tel:+908503038957','0850 303 89 57')}${to('iletisim.html','Çankaya / Ankara')}</div>
     <div><h4>YASAL</h4>${to('iletisim.html#bilgi-talepleri','Kişisel Veri ve Bilgi Talepleri')}
       <h4 class="upsd-footer-subhead">HIZLI ERİŞİM</h4>${to('index.html?gonullu=1','Gönüllü Ol')}${to('iletisim.html','Bize Ulaşın')}</div>
@@ -155,7 +157,7 @@ await mkdir(dist,{recursive:true});
 await cp(resolve(root,'assets'),resolve(dist,'assets'),{recursive:true});
 await writeFile(resolve(dist,'assets/upsd-shared-header.js'), header);
 for (const url of existing) {
-  let html = (await read(url)).replace('<!-- upsd-province-map -->', representativeMap);
+  let html = (await read(url)).replace('<!-- upsd-province-map -->', representativeMap).replace('<!-- upsd-home-news -->', media.home);
   if (!html.includes('<meta name="description"') && descriptions[url]) {
     html = html.replace('</head>', `<meta name="description" content="${esc(descriptions[url])}"></head>`);
   }
@@ -199,6 +201,7 @@ for (const page of library.pages) {
   await stat(resolve(root,'assets/editorial',page.hero + '.webp'));
   await writeFile(resolve(dist,page.url),applyLayout(renderPublicationPage(page,library,base)));
 }
+for (const page of media.pages) await writeFile(resolve(dist,page.url),applyLayout(page.html));
 const organizationDrafts = new Set(organizations.filter(team => team.status === 'draft').map(team => team.url));
 const allUrls = [...new Set([...existing,...route.keys(),...organizationUrls])].filter(url => !organizationDrafts.has(url));
 await writeFile(resolve(dist,'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allUrls.map(url=>`<url><loc>${base+(url==='index.html'?'':url)}</loc></url>`).join('')}</urlset>\n`);

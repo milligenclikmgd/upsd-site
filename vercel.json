@@ -1,5 +1,27 @@
 {
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "dist",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/haberler.html",
+      "destination": "/haberler-ve-duyurular.html",
+      "permanent": true
+    },
+    {
+      "source": "/haberler",
+      "destination": "/haberler-ve-duyurular.html",
+      "permanent": true
+    },
+    {
+      "source": "/duyurular.html",
+      "destination": "/haberler-ve-duyurular.html",
+      "permanent": true
+    },
+    {
+      "source": "/duyurular",
+      "destination": "/haberler-ve-duyurular.html",
+      "permanent": true
+    }
+  ]
 }
