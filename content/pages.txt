@@ -29,60 +29,6 @@ Görev alanları|Yönetim çalışmalarında stratejik öncelikler, program taki
 Yönetim profilleri|Kurumsal sayfadaki yönetim bölümünde yayımlanan kartlar üzerinden isim ve görev bilgilerini inceleyebilirsiniz. Resmî unvan ve temsil talepleri için güncel teyidi kurumdan alın.
 Görüşme ve gündem|Kurula iletilecek proje, iş birliği veya bilgi taleplerinde konu başlığını, görüşme amacını ve beklentinizi kısa bir not halinde paylaşın.
 
-sanat-markalari|directory|empty-theatre|Proje portföyü
-UPSD’nin sanat başlıklarını sahne üretimi, kültürel anlatı ve gençlerin sanatsal deneyimi üzerinden keşfedin. Her proje kendi konusu ve üretim yaklaşımıyla ele alınır.
-Sahne ve yorum|Bir sahne çalışmasında prova, yorum, ritim ve sahneye yerleşim birbirini tamamlar. Genç katılımcılar farklı roller üzerinden üretim sürecini tanıyabilir.
-Kültürel anlatı|Yerel hikâyeler ve kültürel ifade biçimleri farklı disiplinler aracılığıyla sahneye taşınabilir. Araştırma ve dramaturji, anlatının bağlamını görünür kılar.
-Projeleri keşfedin|Aşağıdaki proje sayfaları, her başlığın yaratıcı odağını ve olası katkı alanlarını ayrı ayrı ele alır.
-
-nova-sanat|feature|empty-theatre|Sahne sanatları
-Nova Sanat başlığı, sahne sanatlarında fikir geliştirme, prova ve performans arasındaki yaratıcı sürece odaklanır. Oyuncu, müzisyen ve dansçıların farklı ifade yöntemlerini ortak bir üretim içinde keşfetmesine alan açan bir yaklaşım sunar.
-Atölyede deneme|Beden, ses ve ritim çalışmalarıyla bir fikrin sahnede nasıl ifade edilebileceği araştırılır. Kısa doğaçlamalar katılımcıların kendi malzemesini geliştirmesine yardımcı olur.
-Prova ve geri bildirim|Üretim, sahne üzerinde tekrar edilerek olgunlaşır. İzleyici bakışı, zamanlama ve ekip içi iletişim provalarda ayrı ayrı ele alınabilir.
-Üretime katkı|Koreografi, müzik, dramaturji veya teknik sahne alanında katkı önermek isteyenler çalışma örneği ve rollerini paylaşabilir.
-
-zumrudu-ankara-muzikali|poster|empty-theatre|Müzikal
-Zümrüdü Ankara Müzikali, adını taşıdığı kenti müzikli sahne anlatısıyla ele alan proje başlığıdır. Metin, müzik ve hareketin birlikte işlemesi bir müzikalin anlatı gücünü belirler.
-Kente dair anlatı|Ankara ile ilişkilendirilen mekânlar, sesler ve gündelik yaşam ayrıntıları bir sahne metni için yaratıcı çıkış noktalarıdır. Yerel anlatının bağlamını korumak için araştırma ve metin çalışması birlikte ilerler.
-Müzik ve sahne hareketi|Şarkı, konuşma ve koreografinin anlatının hangi bölümünü taşıdığı provalarda denenir. Kostüm, dekor ve ışık tasarımı bu bütünlüğü görsel olarak destekler.
-Program ve iş birliği|Gösterim veya prodüksiyon bilgisi isteyenler proje adını belirterek kurumla iletişime geçebilir. Burada gösterim tarihi veya bilet bilgisi yayımlanmamaktadır.
-
-the-colors-of-turkiye|feature|festival|Kültürel anlatı
-The Colors of Türkiye, Türkiye’nin farklı kültürel ifade biçimlerini ortak bir sahne anlatısı içinde düşünmeye açan proje başlığıdır.
-Kültürel malzeme|Müzik, hareket, kostüm ve hikâye farklı bölgelerin deneyimlerini ifade edebilir. Kullanılan öğelerin kaynağı ve bağlamı araştırılarak sahne yorumunun temeli oluşturulur.
-Çok disiplinli sahne|Farklı performans dillerini bir araya getirirken geçiş, ritim ve görsel kurgu önem kazanır. Bir sahne dili ortak bir akışa kavuşurken her öğenin karakteri korunur.
-Kültürler arası diyalog|Yurt içi ve yurt dışından izleyiciler için anlaşılır program notları ve tanıtım malzemeleri hazırlanabilir. Kültürel iş birliği önerilerinde hedef kitle ve sunum koşullarını paylaşın.
-
-mektebim-yildizlari|journey|classroom|Öğrenci gelişimi
-Mektebim Yıldızları, öğrencilerin ilgi alanlarını keşfetmesi, denemesi ve ürettiklerini paylaşması üzerine kurulu bir proje yaklaşımıdır.
-İlgi alanını keşfet|Öğrencinin müzik, sahne, hareket veya yaratıcı üretimle ilişkisi kısa uygulamalarla gözlemlenebilir. Her katılımcının başlangıç düzeyi ve ilgi biçimi farklıdır.
-Güvenle dene|Küçük gruplarla yapılan çalışmalar, deneme ve geri bildirim için destekleyici bir ortam sağlar. Eğitimcinin görevi sürece rehberlik etmek ve katılımı teşvik etmektir.
-Üretimini paylaş|Öğrenme süreci bir sunum, kısa performans veya ortak çalışma ile görünür hale gelebilir. Okullar iş birliği için yaş grubu, süre ve etkinlik alanını paylaşabilir.
-
-spor-markalari|directory|sports-hall|Branş odaklı gelişim
-Spor markaları, gençlerin farklı takım sporlarında temel teknik, oyun bilgisi ve düzenli antrenman alışkanlığı geliştirmesine odaklanan proje başlıklarını bir araya getirir.
-Temel hareket ve branş tekniği|Her sporun temel hareketleri ayrı öğrenme basamakları gerektirir. Başlangıç düzeyinde hareket kalitesi, güvenli uygulama ve doğru ekipman önceliklidir.
-Oyun bilgisi ve takım|Takım içinde iletişim, alan kullanımı ve karar verme becerileri küçük oyunlarla desteklenebilir. Antrenman hedefi yaş ve deneyime göre uyarlanır.
-Branşları keşfedin|Basketbol, voleybol ve futsal sayfalarında her branşın kendine özgü uygulama ve gelişim alanlarını inceleyebilirsiniz.
-
-basketbol-gelisim-merkezi|feature|basketball|Basketbol eğitimi
-Basketbol Gelişim Merkezi başlığı, temel hareketlerden oyun içi karar vermeye uzanan basketbol becerilerinin gelişimine odaklanır.
-Top hakimiyeti ve bitiriş|Dripling, pas, duruş ve şut mekaniği kontrollü tekrarlarla çalışılır. Farklı açılardan bitiriş ve zayıf eli kullanma çalışmaları seviyeye göre çeşitlendirilir.
-Oyun içinde karar verme|Küçük gruplu oyunlar, savunma yerleşimini okuma ve boş alanı kullanma fırsatı sunar. Takım iletişimi ve geçiş oyunu uygulamalarda birlikte ele alınır.
-Katılım bilgisi|Yaş grubu, deneyim düzeyi ve şehir bilgisi, mevcut çalışma seçenekleri hakkında doğru yönlendirme yapılmasını kolaylaştırır.
-
-voleybol-gelisim-merkezi|feature|sports-hall|Voleybol eğitimi
-Voleybol Gelişim Merkezi başlığı, file önünde ve arka alanda temel teknikleri öğrenme, takım dizilişini anlama ve birlikte oyun kurma becerilerine odaklanır.
-Temas kalitesi|Manşet, parmak pası ve servis kontrollü tekrarlarla geliştirilir. Topun geliş yönünü okuma ve doğru pozisyon alma, temas kalitesiyle birlikte çalışılır.
-Saha paylaşımı|Servis karşılama, savunma ve hücum geçişlerinde oyuncuların rol paylaşımı belirleyicidir. İletişim ve rotasyon becerileri küçük oyunlarla çalışılabilir.
-Antrenman ortamı|File yüksekliği, top tipi ve egzersiz şiddeti yaş ve deneyime göre değerlendirilir. Çalışma seçeneklerini öğrenmek için yaş grubu ve şehir bilgisiyle iletişime geçin.
-
-futsal-gelisim-merkezi|feature|sports-hall|Salon futbolu
-Futsal Gelişim Merkezi başlığı, dar alanda top kontrolü ve hızlı karar vermeye dayanan salon futbolu becerilerini geliştirme yaklaşımını ele alır.
-Dar alanda teknik|Tabanla kontrol, kısa pas ve ilk dokunuş çalışmaları oyuncunun baskı altında topu yönetmesine yardım eder. Vücut pozisyonu ve oyun yönü teknikle birlikte ele alınır.
-Geçiş ve alan kullanımı|Top kazanıldığında veya kaybedildiğinde hızlı yerleşim, futsalın belirleyici unsurlarındandır. Küçük oyunlar, oyuncuların savunma ve hücum rollerini anlamasını destekler.
-Güvenli oyun|Salon zemini, uygun ayakkabı ve ısınma çalışması güvenli uygulama için önemlidir. Antrenman seçeneklerini öğrenmek için şehir ve yaş grubu bilgisiyle iletişim kurabilirsiniz.
-
 upsd-calistaylari|journey|workshop|Ortak çalışma
 UPSD Çalıştayları, belirli bir ihtiyacı farklı paydaşlarla değerlendirmek ve görüşleri uygulanabilir önerilere dönüştürmek için kullanılan çalışma biçimini ele alır.
 Soruyu tanımlamak|Çalıştay öncesinde konu, hedef kitle ve beklenen çıktı belirlenir. Bir grup aynı soruya odaklandığında farklı uzmanlıkların önerileri karşılaştırılabilir hale gelir.

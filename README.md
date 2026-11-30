@@ -32,3 +32,9 @@ Gelecekteki panel bu üç koleksiyonu düzenleyip aynı veri modelini bir derlem
 | `affiliations` | `id`, `institutionId`, `type` (`partner` veya `sponsor`), isteğe bağlı `category`, `order`, `active`, `status`, `createdAt`, `updatedAt`. Aynı kuruma iki farklı ilişki atanabilir. |
 
 Yalnızca `active: true` ve `status: "published"` olan doğrulanmış kayıtları yayımlayın. Henüz doğrulanmış kayıt sağlanmadığı için dizin boştur. Gelecekteki panel bu modeli veritabanında veya yapılandırılmış dosyada düzenleyebilir. Kayıt kaynağını derleme adımına bağlayıp her yayında siteyi yeniden derleterek üç sayfayı ve iki haritayı birlikte güncelleyebilir. Yüklenen orijinal logolar ve portreler için proje görsel standardını uygulayın.
+
+### Projeler
+
+`content/projects.json` dosyasındaki `projects` kayıtları proje adı, sayfa başlığı, URL, logo, paragraf metinleri, menü grubu, sıra, yayın durumu ve güncelleme tarihini yönetir. `photos` kayıtları proje kimliğine bağlanır ve dosya, isteğe bağlı küçük görsel, başlık, alternatif metin, sıra, yayın durumu ve temsili görsel bilgisini tutar. Orijinal logo varsa `logo` alanına yerel dosya yolu girilir.
+
+Derleme, yayımlanan projeleri `scripts/projects.mjs` ortak şablonuyla üretir. Sanat ve spor gruplarındaki proje bağlantılarını aynı kayıtlardan merkezi menüye ekler. İleride panel bu veri modelini düzenleyip derlemeyi tetikleyebilir.

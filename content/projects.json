@@ -1,0 +1,555 @@
+{
+  "projects": [
+    {
+      "id": "sanat-markalari",
+      "name": "Sanat Markalarımız",
+      "pageTitle": "Sanat Markalarımız",
+      "url": "sanat-markalari.html",
+      "menuGroup": "sanat-markalari",
+      "order": 0,
+      "logo": null,
+      "paragraphs": [
+        "UPSD’nin sanat başlıklarını sahne üretimi, kültürel anlatı ve gençlerin sanatsal deneyimi üzerinden keşfedin. Her proje kendi konusu ve üretim yaklaşımıyla ele alınır.",
+        "Bir sahne çalışmasında prova, yorum, ritim ve sahneye yerleşim birbirini tamamlar. Genç katılımcılar farklı roller üzerinden üretim sürecini tanıyabilir.",
+        "Yerel hikâyeler ve kültürel ifade biçimleri farklı disiplinler aracılığıyla sahneye taşınabilir. Araştırma ve dramaturji, anlatının bağlamını görünür kılar.",
+        "Aşağıdaki proje sayfaları, her başlığın yaratıcı odağını ve olası katkı alanlarını ayrı ayrı ele alır."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "nova-sanat",
+      "name": "Nova Sanat",
+      "pageTitle": "Nova Sanat",
+      "url": "nova-sanat.html",
+      "menuGroup": "sanat-markalari",
+      "order": 10,
+      "logo": null,
+      "paragraphs": [
+        "Nova Sanat başlığı, sahne sanatlarında fikir geliştirme, prova ve performans arasındaki yaratıcı sürece odaklanır. Oyuncu, müzisyen ve dansçıların farklı ifade yöntemlerini ortak bir üretim içinde keşfetmesine alan açan bir yaklaşım sunar.",
+        "Beden, ses ve ritim çalışmalarıyla bir fikrin sahnede nasıl ifade edilebileceği araştırılır. Kısa doğaçlamalar katılımcıların kendi malzemesini geliştirmesine yardımcı olur.",
+        "Üretim, sahne üzerinde tekrar edilerek olgunlaşır. İzleyici bakışı, zamanlama ve ekip içi iletişim provalarda ayrı ayrı ele alınabilir.",
+        "Koreografi, müzik, dramaturji veya teknik sahne alanında katkı önermek isteyenler çalışma örneği ve rollerini paylaşabilir."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "zumrudu-ankara-muzikali",
+      "name": "Zümrüdü Ankara Müzikali",
+      "pageTitle": "Zümrüdü Ankara Müzikali",
+      "url": "zumrudu-ankara-muzikali.html",
+      "menuGroup": "sanat-markalari",
+      "order": 20,
+      "logo": null,
+      "paragraphs": [
+        "Zümrüdü Ankara Müzikali, adını taşıdığı kenti müzikli sahne anlatısıyla ele alan proje başlığıdır. Metin, müzik ve hareketin birlikte işlemesi bir müzikalin anlatı gücünü belirler.",
+        "Ankara ile ilişkilendirilen mekânlar, sesler ve gündelik yaşam ayrıntıları bir sahne metni için yaratıcı çıkış noktalarıdır. Yerel anlatının bağlamını korumak için araştırma ve metin çalışması birlikte ilerler.",
+        "Şarkı, konuşma ve koreografinin anlatının hangi bölümünü taşıdığı provalarda denenir. Kostüm, dekor ve ışık tasarımı bu bütünlüğü görsel olarak destekler.",
+        "Gösterim veya prodüksiyon bilgisi isteyenler proje adını belirterek kurumla iletişime geçebilir. Burada gösterim tarihi veya bilet bilgisi yayımlanmamaktadır."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "the-colors-of-turkiye",
+      "name": "The Colors of Türkiye",
+      "pageTitle": "The Colors of Türkiye",
+      "url": "the-colors-of-turkiye.html",
+      "menuGroup": "sanat-markalari",
+      "order": 30,
+      "logo": null,
+      "paragraphs": [
+        "The Colors of Türkiye, Türkiye’nin farklı kültürel ifade biçimlerini ortak bir sahne anlatısı içinde düşünmeye açan proje başlığıdır.",
+        "Müzik, hareket, kostüm ve hikâye farklı bölgelerin deneyimlerini ifade edebilir. Kullanılan öğelerin kaynağı ve bağlamı araştırılarak sahne yorumunun temeli oluşturulur.",
+        "Farklı performans dillerini bir araya getirirken geçiş, ritim ve görsel kurgu önem kazanır. Bir sahne dili ortak bir akışa kavuşurken her öğenin karakteri korunur.",
+        "Yurt içi ve yurt dışından izleyiciler için anlaşılır program notları ve tanıtım malzemeleri hazırlanabilir. Kültürel iş birliği önerilerinde hedef kitle ve sunum koşullarını paylaşın."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "mektebim-yildizlari",
+      "name": "Mektebim Yıldızları",
+      "pageTitle": "Mektebim Yıldızları",
+      "url": "mektebim-yildizlari.html",
+      "menuGroup": "sanat-markalari",
+      "order": 40,
+      "logo": null,
+      "paragraphs": [
+        "Mektebim Yıldızları, öğrencilerin ilgi alanlarını keşfetmesi, denemesi ve ürettiklerini paylaşması üzerine kurulu bir proje yaklaşımıdır.",
+        "Öğrencinin müzik, sahne, hareket veya yaratıcı üretimle ilişkisi kısa uygulamalarla gözlemlenebilir. Her katılımcının başlangıç düzeyi ve ilgi biçimi farklıdır.",
+        "Küçük gruplarla yapılan çalışmalar, deneme ve geri bildirim için destekleyici bir ortam sağlar. Eğitimcinin görevi sürece rehberlik etmek ve katılımı teşvik etmektir.",
+        "Öğrenme süreci bir sunum, kısa performans veya ortak çalışma ile görünür hale gelebilir. Okullar iş birliği için yaş grubu, süre ve etkinlik alanını paylaşabilir."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "spor-markalari",
+      "name": "Spor Markalarımız",
+      "pageTitle": "Spor Markalarımız",
+      "url": "spor-markalari.html",
+      "menuGroup": "spor-markalari",
+      "order": 50,
+      "logo": null,
+      "paragraphs": [
+        "Spor markaları, gençlerin farklı takım sporlarında temel teknik, oyun bilgisi ve düzenli antrenman alışkanlığı geliştirmesine odaklanan proje başlıklarını bir araya getirir.",
+        "Her sporun temel hareketleri ayrı öğrenme basamakları gerektirir. Başlangıç düzeyinde hareket kalitesi, güvenli uygulama ve doğru ekipman önceliklidir.",
+        "Takım içinde iletişim, alan kullanımı ve karar verme becerileri küçük oyunlarla desteklenebilir. Antrenman hedefi yaş ve deneyime göre uyarlanır.",
+        "Basketbol, voleybol ve futsal sayfalarında her branşın kendine özgü uygulama ve gelişim alanlarını inceleyebilirsiniz."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "basketbol-gelisim-merkezi",
+      "name": "Basketbol Gelişim Merkezi",
+      "pageTitle": "Basketbol Gelişim Merkezi",
+      "url": "basketbol-gelisim-merkezi.html",
+      "menuGroup": "spor-markalari",
+      "order": 60,
+      "logo": null,
+      "paragraphs": [
+        "Basketbol Gelişim Merkezi başlığı, temel hareketlerden oyun içi karar vermeye uzanan basketbol becerilerinin gelişimine odaklanır.",
+        "Dripling, pas, duruş ve şut mekaniği kontrollü tekrarlarla çalışılır. Farklı açılardan bitiriş ve zayıf eli kullanma çalışmaları seviyeye göre çeşitlendirilir.",
+        "Küçük gruplu oyunlar, savunma yerleşimini okuma ve boş alanı kullanma fırsatı sunar. Takım iletişimi ve geçiş oyunu uygulamalarda birlikte ele alınır.",
+        "Yaş grubu, deneyim düzeyi ve şehir bilgisi, mevcut çalışma seçenekleri hakkında doğru yönlendirme yapılmasını kolaylaştırır."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "voleybol-gelisim-merkezi",
+      "name": "Voleybol Gelişim Merkezi",
+      "pageTitle": "Voleybol Gelişim Merkezi",
+      "url": "voleybol-gelisim-merkezi.html",
+      "menuGroup": "spor-markalari",
+      "order": 70,
+      "logo": null,
+      "paragraphs": [
+        "Voleybol Gelişim Merkezi başlığı, file önünde ve arka alanda temel teknikleri öğrenme, takım dizilişini anlama ve birlikte oyun kurma becerilerine odaklanır.",
+        "Manşet, parmak pası ve servis kontrollü tekrarlarla geliştirilir. Topun geliş yönünü okuma ve doğru pozisyon alma, temas kalitesiyle birlikte çalışılır.",
+        "Servis karşılama, savunma ve hücum geçişlerinde oyuncuların rol paylaşımı belirleyicidir. İletişim ve rotasyon becerileri küçük oyunlarla çalışılabilir.",
+        "File yüksekliği, top tipi ve egzersiz şiddeti yaş ve deneyime göre değerlendirilir. Çalışma seçeneklerini öğrenmek için yaş grubu ve şehir bilgisiyle iletişime geçin."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "futsal-gelisim-merkezi",
+      "name": "Futsal Gelişim Merkezi",
+      "pageTitle": "Futsal Gelişim Merkezi",
+      "url": "futsal-gelisim-merkezi.html",
+      "menuGroup": "spor-markalari",
+      "order": 80,
+      "logo": null,
+      "paragraphs": [
+        "Futsal Gelişim Merkezi başlığı, dar alanda top kontrolü ve hızlı karar vermeye dayanan salon futbolu becerilerini geliştirme yaklaşımını ele alır.",
+        "Tabanla kontrol, kısa pas ve ilk dokunuş çalışmaları oyuncunun baskı altında topu yönetmesine yardım eder. Vücut pozisyonu ve oyun yönü teknikle birlikte ele alınır.",
+        "Top kazanıldığında veya kaybedildiğinde hızlı yerleşim, futsalın belirleyici unsurlarındandır. Küçük oyunlar, oyuncuların savunma ve hücum rollerini anlamasını destekler.",
+        "Salon zemini, uygun ayakkabı ve ısınma çalışması güvenli uygulama için önemlidir. Antrenman seçeneklerini öğrenmek için şehir ve yaş grubu bilgisiyle iletişim kurabilirsiniz."
+      ],
+      "status": "published",
+      "updatedAt": "2026-11-30"
+    }
+  ],
+  "photos": [
+    {
+      "id": "sanat-markalari-1",
+      "projectId": "sanat-markalari",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro salonundan görünüm",
+      "alt": "Tiyatro salonu",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "sanat-markalari-2",
+      "projectId": "sanat-markalari",
+      "file": "assets/editorial/orchestra.webp",
+      "thumbnail": "assets/editorial/orchestra-700.webp",
+      "caption": "Konser sahnesinde orkestra",
+      "alt": "Orkestra ve sahne",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "sanat-markalari-3",
+      "projectId": "sanat-markalari",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "sanat-markalari-4",
+      "projectId": "sanat-markalari",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Kültür sanat buluşmaları",
+      "alt": "Kültür sanat buluşmaları",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "nova-sanat-1",
+      "projectId": "nova-sanat",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro salonundan görünüm",
+      "alt": "Tiyatro salonu",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "nova-sanat-2",
+      "projectId": "nova-sanat",
+      "file": "assets/editorial/orchestra.webp",
+      "thumbnail": "assets/editorial/orchestra-700.webp",
+      "caption": "Konser sahnesinde orkestra",
+      "alt": "Orkestra ve sahne",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "nova-sanat-3",
+      "projectId": "nova-sanat",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "nova-sanat-4",
+      "projectId": "nova-sanat",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Kültür sanat buluşmaları",
+      "alt": "Kültür sanat buluşmaları",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "zumrudu-ankara-muzikali-1",
+      "projectId": "zumrudu-ankara-muzikali",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro salonundan görünüm",
+      "alt": "Tiyatro salonu",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "zumrudu-ankara-muzikali-2",
+      "projectId": "zumrudu-ankara-muzikali",
+      "file": "assets/editorial/orchestra.webp",
+      "thumbnail": "assets/editorial/orchestra-700.webp",
+      "caption": "Konser sahnesinde orkestra",
+      "alt": "Orkestra ve sahne",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "zumrudu-ankara-muzikali-3",
+      "projectId": "zumrudu-ankara-muzikali",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Kültür sanat buluşmaları",
+      "alt": "Kültür sanat buluşmaları",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "zumrudu-ankara-muzikali-4",
+      "projectId": "zumrudu-ankara-muzikali",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "the-colors-of-turkiye-1",
+      "projectId": "the-colors-of-turkiye",
+      "file": "assets/editorial/festival.webp",
+      "thumbnail": "assets/editorial/festival-700.webp",
+      "caption": "Sahne ve izleyiciler",
+      "alt": "Sahne ve izleyiciler",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "the-colors-of-turkiye-2",
+      "projectId": "the-colors-of-turkiye",
+      "file": "assets/editorial/orchestra.webp",
+      "thumbnail": "assets/editorial/orchestra-700.webp",
+      "caption": "Konser sahnesinde orkestra",
+      "alt": "Orkestra ve sahne",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "the-colors-of-turkiye-3",
+      "projectId": "the-colors-of-turkiye",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro salonundan görünüm",
+      "alt": "Tiyatro salonu",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "the-colors-of-turkiye-4",
+      "projectId": "the-colors-of-turkiye",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Kültür sanat buluşmaları",
+      "alt": "Kültür sanat buluşmaları",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "mektebim-yildizlari-1",
+      "projectId": "mektebim-yildizlari",
+      "file": "assets/editorial/classroom.webp",
+      "thumbnail": "assets/editorial/classroom-700.webp",
+      "caption": "Sınıfta grup çalışması",
+      "alt": "Sınıfta grup çalışması",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "mektebim-yildizlari-2",
+      "projectId": "mektebim-yildizlari",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "mektebim-yildizlari-3",
+      "projectId": "mektebim-yildizlari",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro salonundan görünüm",
+      "alt": "Tiyatro salonu",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "mektebim-yildizlari-4",
+      "projectId": "mektebim-yildizlari",
+      "file": "assets/editorial/orchestra.webp",
+      "thumbnail": "assets/editorial/orchestra-700.webp",
+      "caption": "Konser sahnesinde orkestra",
+      "alt": "Orkestra ve sahne",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "spor-markalari-1",
+      "projectId": "spor-markalari",
+      "file": "assets/editorial/sports-hall.webp",
+      "thumbnail": "assets/editorial/sports-hall-700.webp",
+      "caption": "Kapalı spor salonu",
+      "alt": "Kapalı spor salonu",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "spor-markalari-2",
+      "projectId": "spor-markalari",
+      "file": "assets/editorial/basketball.webp",
+      "thumbnail": "assets/editorial/basketball-700.webp",
+      "caption": "Basketbol potası ve top",
+      "alt": "Basketbol potası ve top",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "spor-markalari-3",
+      "projectId": "spor-markalari",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Program hazırlık toplantısı",
+      "alt": "Program hazırlık toplantısı",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "spor-markalari-4",
+      "projectId": "spor-markalari",
+      "file": "assets/editorial/research.webp",
+      "thumbnail": "assets/editorial/research-700.webp",
+      "caption": "Eğitim planı çalışması",
+      "alt": "Eğitim planı çalışması",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "basketbol-gelisim-merkezi-1",
+      "projectId": "basketbol-gelisim-merkezi",
+      "file": "assets/editorial/basketball.webp",
+      "thumbnail": "assets/editorial/basketball-700.webp",
+      "caption": "Basketbol potası ve top",
+      "alt": "Basketbol potası ve top",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "basketbol-gelisim-merkezi-2",
+      "projectId": "basketbol-gelisim-merkezi",
+      "file": "assets/editorial/sports-hall.webp",
+      "thumbnail": "assets/editorial/sports-hall-700.webp",
+      "caption": "Kapalı spor salonu",
+      "alt": "Kapalı spor salonu",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "basketbol-gelisim-merkezi-3",
+      "projectId": "basketbol-gelisim-merkezi",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Program hazırlık toplantısı",
+      "alt": "Program hazırlık toplantısı",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "basketbol-gelisim-merkezi-4",
+      "projectId": "basketbol-gelisim-merkezi",
+      "file": "assets/editorial/research.webp",
+      "thumbnail": "assets/editorial/research-700.webp",
+      "caption": "Eğitim planı çalışması",
+      "alt": "Eğitim planı çalışması",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "voleybol-gelisim-merkezi-1",
+      "projectId": "voleybol-gelisim-merkezi",
+      "file": "assets/editorial/sports-hall.webp",
+      "thumbnail": "assets/editorial/sports-hall-700.webp",
+      "caption": "Kapalı spor salonu",
+      "alt": "Kapalı spor salonu",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "voleybol-gelisim-merkezi-2",
+      "projectId": "voleybol-gelisim-merkezi",
+      "file": "assets/editorial/research.webp",
+      "thumbnail": "assets/editorial/research-700.webp",
+      "caption": "Eğitim planı çalışması",
+      "alt": "Eğitim planı çalışması",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "voleybol-gelisim-merkezi-3",
+      "projectId": "voleybol-gelisim-merkezi",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Program hazırlık toplantısı",
+      "alt": "Program hazırlık toplantısı",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "futsal-gelisim-merkezi-1",
+      "projectId": "futsal-gelisim-merkezi",
+      "file": "assets/editorial/sports-hall.webp",
+      "thumbnail": "assets/editorial/sports-hall-700.webp",
+      "caption": "Kapalı spor salonu",
+      "alt": "Kapalı spor salonu",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "futsal-gelisim-merkezi-2",
+      "projectId": "futsal-gelisim-merkezi",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Program hazırlık toplantısı",
+      "alt": "Program hazırlık toplantısı",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "futsal-gelisim-merkezi-3",
+      "projectId": "futsal-gelisim-merkezi",
+      "file": "assets/editorial/research.webp",
+      "thumbnail": "assets/editorial/research-700.webp",
+      "caption": "Eğitim planı çalışması",
+      "alt": "Eğitim planı çalışması",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "voleybol-gelisim-merkezi-court",
+      "projectId": "voleybol-gelisim-merkezi",
+      "file": "assets/editorial/volleyball-net.webp",
+      "thumbnail": "assets/editorial/volleyball-net-700.webp",
+      "caption": "Salon voleybolu filesi",
+      "alt": "Salon voleybolu filesi",
+      "order": -10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "futsal-gelisim-merkezi-court",
+      "projectId": "futsal-gelisim-merkezi",
+      "file": "assets/editorial/small-sided-court.webp",
+      "thumbnail": "assets/editorial/small-sided-court-700.webp",
+      "caption": "Küçük saha kalesi",
+      "alt": "Küçük saha kalesi",
+      "order": -10,
+      "status": "published",
+      "representative": true
+    }
+  ]
+}
