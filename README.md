@@ -38,3 +38,7 @@ Yalnızca `active: true` ve `status: "published"` olan doğrulanmış kayıtlar�
 `content/projects.json` dosyasındaki `projects` kayıtları proje adı, sayfa başlığı, URL, logo, paragraf metinleri, menü grubu, sıra, yayın durumu ve güncelleme tarihini yönetir. `photos` kayıtları proje kimliğine bağlanır ve dosya, isteğe bağlı küçük görsel, başlık, alternatif metin, sıra, yayın durumu ve temsili görsel bilgisini tutar. Orijinal logo varsa `logo` alanına yerel dosya yolu girilir.
 
 Derleme, yayımlanan projeleri `scripts/projects.mjs` ortak şablonuyla üretir. Sanat ve spor gruplarındaki proje bağlantılarını aynı kayıtlardan merkezi menüye ekler. İleride panel bu veri modelini düzenleyip derlemeyi tetikleyebilir.
+
+### Faaliyetlerimiz
+
+`content/activity-pages.json` içindeki `activities`, `features` ve `photos` kayıtları ortak faaliyet şablonunu besler. Özellikler ile fotoğraflar `activityId` üzerinden bağlanır. `order` sıralamayı, `status: "published"` ve özelliklerde `active` görünürlüğü belirler. `people`, `layers` ve `link` çizgisel ikon seçenekleridir. Yeni yayımlanan faaliyet aynı derlemede sayfa, menü bağlantısı ve site haritası kaydı oluşturur. Gelecekte panel bu modeli düzenleyip derlemeyi tetikleyebilir.

@@ -1,0 +1,652 @@
+{
+  "activities": [
+    {
+      "id": "upsd-calisma-daireleri",
+      "name": "UPSD Çalışma Daireleri",
+      "pageTitle": "UPSD Çalışma Daireleri",
+      "url": "upsd-calisma-daireleri.html",
+      "hero": {
+        "file": "assets/editorial/meeting.webp",
+        "thumbnail": "assets/editorial/meeting-700.webp",
+        "alt": "Çalışma masasında görüşme",
+        "representative": true
+      },
+      "intro": "UPSD’nin sanat, spor ve eğitim alanlarındaki çalışmaları için uzmanlık, koordinasyon ve planlama yaklaşımını keşfedin.",
+      "descriptionTitle": "UPSD Çalışma Daireleri Hakkında",
+      "paragraphs": [
+        "Çalışma daireleri yaklaşımı, sanat, spor ve eğitim başlıklarını kendi uzmanlık alanları içinde ele almayı amaçlar. Faaliyet önerisinin amacı, hedef kitlesi ve ihtiyaç duyduğu uzmanlık baştan tanımlanır.",
+        "Birden fazla alanı ilgilendiren önerilerde görev paylaşımı, kaynak ihtiyaçları ve çalışma takvimi birlikte değerlendirilir. Program ekipleri böylece ortak bir çerçevede ilerleyebilir.",
+        "Çalışmanın sonuçlarını değerlendirmek için ölçütlerin ve geri bildirim yöntemlerinin planlama aşamasında ele alınması öngörülür. Dairelerin resmî görev ve çalışma esasları için kurumun onaylı duyuruları esas alınır."
+      ],
+      "galleryTitle": "Faaliyet Görselleri",
+      "order": 0,
+      "status": "published",
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "upsd-calistaylari",
+      "name": "Upsd Çalıştayları",
+      "pageTitle": "UPSD Çalıştayları",
+      "url": "upsd-calistaylari.html",
+      "hero": {
+        "file": "assets/editorial/books.webp",
+        "thumbnail": "assets/editorial/books-700.webp",
+        "alt": "Eğitim notları hazırlığı",
+        "representative": true
+      },
+      "intro": "UPSD Çalıştayları, belirli bir ihtiyacı farklı paydaşlarla değerlendirmek ve görüşleri uygulanabilir önerilere dönüştürmek için kullanılan çalışma biçimini ele alır.",
+      "descriptionTitle": "UPSD Çalıştayları Hakkında",
+      "paragraphs": [
+        "Çalıştay öncesinde konu, hedef kitle ve beklenen çıktı belirlenir. Bir grup aynı soruya odaklandığında farklı uzmanlıkların önerileri karşılaştırılabilir hale gelir.",
+        "Katılımcılar deneyim ve önerilerini gruplarda tartışabilir. Kolaylaştırıcı, görüşlerin dengeli ifade edilmesini ve önerilerin somutlaşmasını destekler.",
+        "Öneriler sorumluluk, süre ve öncelik başlıklarıyla özetlenir. Bir çalıştay fikri sunarken ele almak istediğiniz ihtiyacı ve kimlerin katkı verebileceğini belirtin."
+      ],
+      "galleryTitle": "Faaliyet Görselleri",
+      "order": 10,
+      "status": "published",
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "enstitu",
+      "name": "Enstitü",
+      "pageTitle": "Enstitü",
+      "url": "enstitu.html",
+      "hero": {
+        "file": "assets/editorial/research.webp",
+        "thumbnail": "assets/editorial/research-700.webp",
+        "alt": "Araştırma ve değerlendirme",
+        "representative": true
+      },
+      "intro": "Enstitü başlığı, gençlik, eğitim, performans sanatları ve spor alanlarında üretilen bilginin uygulamaya aktarılması için bir çalışma alanı tarif eder.",
+      "descriptionTitle": "Enstitü Hakkında",
+      "paragraphs": [
+        "Araştırmayı bir uygulama sorusundan başlatmak, üretilen bilginin eğitimci ve antrenörler için işe yararlılığını artırır. Gözlem ve geri bildirim yöntemleri amaca göre seçilir.",
+        "Bulgular, atölye planı, eğitim notu veya değerlendirme rehberi gibi kullanılabilir biçimlere dönüştürülebilir. Kaynağın hangi yaş grubuna ve ortama uygun olduğu belirtilir.",
+        "Araştırmacılar, eğitim kurumları ve uygulayıcılar önerilerini konu, yöntem ve hedef çıktı üzerinden paylaşabilir."
+      ],
+      "galleryTitle": "Faaliyet Görselleri",
+      "order": 20,
+      "status": "published",
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "sempozyumlar",
+      "name": "Sempozyumlar",
+      "pageTitle": "Sempozyumlar",
+      "url": "sempozyumlar.html",
+      "hero": {
+        "file": "assets/editorial/conference.webp",
+        "thumbnail": "assets/editorial/conference-700.webp",
+        "alt": "Konferans salonunda dinleyiciler",
+        "representative": true
+      },
+      "intro": "Sempozyumlar, bir temayı farklı araştırma ve saha perspektifleriyle ele alan, bildiriler ve oturumlar etrafında düzenlenen buluşmalardır.",
+      "descriptionTitle": "Sempozyumlar Hakkında",
+      "paragraphs": [
+        "Bir temanın kapsamı, oturumları birbirine bağlayan sorular üzerinden tanımlanır. Akademik araştırma ile uygulama deneyiminin aynı programda yer alması karşılaştırma imkânı sağlar.",
+        "Bir bildiri önerisi hazırlanırken araştırma sorusu, yöntem ve katkı özeti açık olmalıdır. Çağrı metninde belirtilen format ve teslim koşulları esas alınır.",
+        "Yayımlanan oturum bilgileri, konuşmacılar ve katılım koşulları duyuru üzerinden takip edilir. Akademik iş birliği önerinizi etkinlik temasıyla birlikte iletebilirsiniz."
+      ],
+      "galleryTitle": "Faaliyet Görselleri",
+      "order": 30,
+      "status": "published",
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "konferanslar",
+      "name": "Konferanslar",
+      "pageTitle": "Konferanslar",
+      "url": "konferanslar.html",
+      "hero": {
+        "file": "assets/editorial/empty-theatre.webp",
+        "thumbnail": "assets/editorial/empty-theatre-700.webp",
+        "alt": "Tiyatro sahnesi ve salon",
+        "representative": true
+      },
+      "intro": "Konferanslar, bir konunun uzman bakışıyla derinlemesine ele alınmasına ve dinleyicilerin ortak sorular etrafında buluşmasına imkân verir.",
+      "descriptionTitle": "Konferanslar Hakkında",
+      "paragraphs": [
+        "Bir konuşmanın kapsamı dinleyicinin bilgi düzeyine göre belirlenir. Bir tema eğitimci, öğrenci ya da spor profesyonelleri için farklı örneklerle ele alınabilir.",
+        "Soru-cevap ve görüş paylaşımı, uzman konuşmasını dinleyicilerin deneyimiyle ilişkilendirir. Sorular, program akışına ve moderasyon biçimine uygun alınır.",
+        "Uzman, konu başlığı ve hedef kitleyi belirterek konferans önerisi iletebilirsiniz. Yer, süre ve teknik düzen hakkında varsa ön bilgiyi ekleyin."
+      ],
+      "galleryTitle": "Faaliyet Görselleri",
+      "order": 40,
+      "status": "published",
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "odul-toreni",
+      "name": "Ödül Töreni",
+      "pageTitle": "Ödül Töreni",
+      "url": "odul-toreni.html",
+      "hero": {
+        "file": "assets/editorial/festival.webp",
+        "thumbnail": "assets/editorial/festival-700.webp",
+        "alt": "Etkinlik sahnesi ve ışıklar",
+        "representative": true
+      },
+      "intro": "Ödül töreni başlığı; sanat, spor ve eğitim çalışmalarında emeği görünür kılma, üretimi takdir etme ve farklı paydaşları aynı programda buluşturma fikrine odaklanır.",
+      "descriptionTitle": "Ödül Töreni Hakkında",
+      "paragraphs": [
+        "Ödül kategorisi, uygunluk koşulu ve değerlendirme ölçütleri adaylık sürecinden önce açıklanmalıdır. Kategoriler, ilgili çalışma alanlarının farklı katkı biçimlerini görünür kılar.",
+        "Program, sahne sunumu, ödül takdimi ve katılımcı bilgilendirmesi gibi adımları içerir. Süre ve teknik ihtiyaçlar prova ve salon koşullarıyla birlikte planlanır.",
+        "Adaylık, jüri, tarih ve sonuç bilgileri ilgili program duyurusu yayımlandığında o duyuru üzerinden takip edilir."
+      ],
+      "galleryTitle": "Faaliyet Görselleri",
+      "order": 50,
+      "status": "published",
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "panel-ve-seminerler",
+      "name": "Panel ve Seminerler",
+      "pageTitle": "Panel ve Seminerler",
+      "url": "panel-ve-seminerler.html",
+      "hero": {
+        "file": "assets/editorial/workshop.webp",
+        "thumbnail": "assets/editorial/workshop-700.webp",
+        "alt": "Uygulamalı öğrenme ortamı",
+        "representative": true
+      },
+      "intro": "Panel ve seminerler, bir konuyu farklı açılardan anlamak ya da belirli bir beceri hakkında yapılandırılmış bilgi edinmek için farklı oturum biçimleri sunar.",
+      "descriptionTitle": "Panel ve Seminerler Hakkında",
+      "paragraphs": [
+        "Moderatör eşliğinde birden fazla konuşmacı aynı soruyu kendi alanından değerlendirir. Oturum, görüş ayrılıklarının ve ortak noktaların anlaşılmasını sağlar.",
+        "Bir uzman, belirli bir konu veya beceriyi örneklerle ve sıralı bir içerikle açıklar. Seminer, bir yöntemi ilk kez öğrenmek veya uygulama bilgilerini güncellemek için uygundur.",
+        "Konuyu, hedef kitleyi ve dinleyicinin oturumdan ne kazanmasını beklediğinizi belirterek kurumla iletişime geçin."
+      ],
+      "galleryTitle": "Faaliyet Görselleri",
+      "order": 60,
+      "status": "published",
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-11-30"
+    }
+  ],
+  "features": [
+    {
+      "id": "upsd-calisma-daireleri-feature-1",
+      "activityId": "upsd-calisma-daireleri",
+      "title": "Uzmanlık alanları",
+      "icon": "people",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "upsd-calisma-daireleri-feature-2",
+      "activityId": "upsd-calisma-daireleri",
+      "title": "Kurumsal koordinasyon",
+      "icon": "layers",
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "upsd-calisma-daireleri-feature-3",
+      "activityId": "upsd-calisma-daireleri",
+      "title": "Stratejik planlama",
+      "icon": "link",
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "upsd-calistaylari-feature-1",
+      "activityId": "upsd-calistaylari",
+      "title": "Uygulamalı öğrenme",
+      "icon": "people",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "upsd-calistaylari-feature-2",
+      "activityId": "upsd-calistaylari",
+      "title": "Deneyim paylaşımı",
+      "icon": "layers",
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "upsd-calistaylari-feature-3",
+      "activityId": "upsd-calistaylari",
+      "title": "Uzman katkısı",
+      "icon": "link",
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "enstitu-feature-1",
+      "activityId": "enstitu",
+      "title": "Saha araştırması",
+      "icon": "people",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "enstitu-feature-2",
+      "activityId": "enstitu",
+      "title": "Uygulama kaynakları",
+      "icon": "layers",
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "enstitu-feature-3",
+      "activityId": "enstitu",
+      "title": "Akademik iş birliği",
+      "icon": "link",
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "sempozyumlar-feature-1",
+      "activityId": "sempozyumlar",
+      "title": "Akademik buluşmalar",
+      "icon": "people",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "sempozyumlar-feature-2",
+      "activityId": "sempozyumlar",
+      "title": "Bilimsel sunumlar",
+      "icon": "layers",
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "sempozyumlar-feature-3",
+      "activityId": "sempozyumlar",
+      "title": "Disiplinler arası iş birliği",
+      "icon": "link",
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "konferanslar-feature-1",
+      "activityId": "konferanslar",
+      "title": "Uzman konuşmaları",
+      "icon": "people",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "konferanslar-feature-2",
+      "activityId": "konferanslar",
+      "title": "Soru ve cevap",
+      "icon": "layers",
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "konferanslar-feature-3",
+      "activityId": "konferanslar",
+      "title": "Dinleyici etkileşimi",
+      "icon": "link",
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "odul-toreni-feature-1",
+      "activityId": "odul-toreni",
+      "title": "Değerlendirme ölçütleri",
+      "icon": "people",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "odul-toreni-feature-2",
+      "activityId": "odul-toreni",
+      "title": "Sahne ve sunum",
+      "icon": "layers",
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "odul-toreni-feature-3",
+      "activityId": "odul-toreni",
+      "title": "Kurumsal takdir",
+      "icon": "link",
+      "order": 20,
+      "active": true
+    },
+    {
+      "id": "panel-ve-seminerler-feature-1",
+      "activityId": "panel-ve-seminerler",
+      "title": "Moderatörlü tartışma",
+      "icon": "people",
+      "order": 0,
+      "active": true
+    },
+    {
+      "id": "panel-ve-seminerler-feature-2",
+      "activityId": "panel-ve-seminerler",
+      "title": "Yapılandırılmış öğrenme",
+      "icon": "layers",
+      "order": 10,
+      "active": true
+    },
+    {
+      "id": "panel-ve-seminerler-feature-3",
+      "activityId": "panel-ve-seminerler",
+      "title": "Deneyim aktarımı",
+      "icon": "link",
+      "order": 20,
+      "active": true
+    }
+  ],
+  "photos": [
+    {
+      "id": "upsd-calisma-daireleri-photo-1",
+      "activityId": "upsd-calisma-daireleri",
+      "file": "assets/editorial/research.webp",
+      "thumbnail": "assets/editorial/research-700.webp",
+      "caption": "Araştırma ve değerlendirme",
+      "alt": "Araştırma ve değerlendirme",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "upsd-calisma-daireleri-photo-2",
+      "activityId": "upsd-calisma-daireleri",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "upsd-calisma-daireleri-photo-3",
+      "activityId": "upsd-calisma-daireleri",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Konferans salonunda dinleyiciler",
+      "alt": "Konferans salonunda dinleyiciler",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "upsd-calisma-daireleri-photo-4",
+      "activityId": "upsd-calisma-daireleri",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Çalışma masasında görüşme",
+      "alt": "Çalışma masasında görüşme",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "upsd-calistaylari-photo-1",
+      "activityId": "upsd-calistaylari",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "upsd-calistaylari-photo-2",
+      "activityId": "upsd-calistaylari",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Çalışma masasında görüşme",
+      "alt": "Çalışma masasında görüşme",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "upsd-calistaylari-photo-3",
+      "activityId": "upsd-calistaylari",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Konferans salonunda dinleyiciler",
+      "alt": "Konferans salonunda dinleyiciler",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "upsd-calistaylari-photo-4",
+      "activityId": "upsd-calistaylari",
+      "file": "assets/editorial/books.webp",
+      "thumbnail": "assets/editorial/books-700.webp",
+      "caption": "Eğitim notları hazırlığı",
+      "alt": "Eğitim notları hazırlığı",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "enstitu-photo-1",
+      "activityId": "enstitu",
+      "file": "assets/editorial/books.webp",
+      "thumbnail": "assets/editorial/books-700.webp",
+      "caption": "Eğitim notları hazırlığı",
+      "alt": "Eğitim notları hazırlığı",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "enstitu-photo-2",
+      "activityId": "enstitu",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "enstitu-photo-3",
+      "activityId": "enstitu",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Çalışma masasında görüşme",
+      "alt": "Çalışma masasında görüşme",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "enstitu-photo-4",
+      "activityId": "enstitu",
+      "file": "assets/editorial/research.webp",
+      "thumbnail": "assets/editorial/research-700.webp",
+      "caption": "Araştırma ve değerlendirme",
+      "alt": "Araştırma ve değerlendirme",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "sempozyumlar-photo-1",
+      "activityId": "sempozyumlar",
+      "file": "assets/editorial/research.webp",
+      "thumbnail": "assets/editorial/research-700.webp",
+      "caption": "Araştırma ve değerlendirme",
+      "alt": "Araştırma ve değerlendirme",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "sempozyumlar-photo-2",
+      "activityId": "sempozyumlar",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro sahnesi ve salon",
+      "alt": "Tiyatro sahnesi ve salon",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "sempozyumlar-photo-3",
+      "activityId": "sempozyumlar",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Çalışma masasında görüşme",
+      "alt": "Çalışma masasında görüşme",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "sempozyumlar-photo-4",
+      "activityId": "sempozyumlar",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Konferans salonunda dinleyiciler",
+      "alt": "Konferans salonunda dinleyiciler",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "konferanslar-photo-1",
+      "activityId": "konferanslar",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Konferans salonunda dinleyiciler",
+      "alt": "Konferans salonunda dinleyiciler",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "konferanslar-photo-2",
+      "activityId": "konferanslar",
+      "file": "assets/editorial/books.webp",
+      "thumbnail": "assets/editorial/books-700.webp",
+      "caption": "Eğitim notları hazırlığı",
+      "alt": "Eğitim notları hazırlığı",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "konferanslar-photo-3",
+      "activityId": "konferanslar",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Çalışma masasında görüşme",
+      "alt": "Çalışma masasında görüşme",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "konferanslar-photo-4",
+      "activityId": "konferanslar",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro sahnesi ve salon",
+      "alt": "Tiyatro sahnesi ve salon",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "odul-toreni-photo-1",
+      "activityId": "odul-toreni",
+      "file": "assets/editorial/empty-theatre.webp",
+      "thumbnail": "assets/editorial/empty-theatre-700.webp",
+      "caption": "Tiyatro sahnesi ve salon",
+      "alt": "Tiyatro sahnesi ve salon",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "odul-toreni-photo-2",
+      "activityId": "odul-toreni",
+      "file": "assets/editorial/orchestra.webp",
+      "thumbnail": "assets/editorial/orchestra-700.webp",
+      "caption": "Konser sahnesinde orkestra",
+      "alt": "Konser sahnesinde orkestra",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "odul-toreni-photo-3",
+      "activityId": "odul-toreni",
+      "file": "assets/editorial/art.webp",
+      "thumbnail": "assets/editorial/art-700.webp",
+      "caption": "Sahne ve izleyiciler",
+      "alt": "Sahne ve izleyiciler",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "odul-toreni-photo-4",
+      "activityId": "odul-toreni",
+      "file": "assets/editorial/festival.webp",
+      "thumbnail": "assets/editorial/festival-700.webp",
+      "caption": "Etkinlik sahnesi ve ışıklar",
+      "alt": "Etkinlik sahnesi ve ışıklar",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "panel-ve-seminerler-photo-1",
+      "activityId": "panel-ve-seminerler",
+      "file": "assets/editorial/meeting.webp",
+      "thumbnail": "assets/editorial/meeting-700.webp",
+      "caption": "Çalışma masasında görüşme",
+      "alt": "Çalışma masasında görüşme",
+      "order": 0,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "panel-ve-seminerler-photo-2",
+      "activityId": "panel-ve-seminerler",
+      "file": "assets/editorial/conference.webp",
+      "thumbnail": "assets/editorial/conference-700.webp",
+      "caption": "Konferans salonunda dinleyiciler",
+      "alt": "Konferans salonunda dinleyiciler",
+      "order": 10,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "panel-ve-seminerler-photo-3",
+      "activityId": "panel-ve-seminerler",
+      "file": "assets/editorial/books.webp",
+      "thumbnail": "assets/editorial/books-700.webp",
+      "caption": "Eğitim notları hazırlığı",
+      "alt": "Eğitim notları hazırlığı",
+      "order": 20,
+      "status": "published",
+      "representative": true
+    },
+    {
+      "id": "panel-ve-seminerler-photo-4",
+      "activityId": "panel-ve-seminerler",
+      "file": "assets/editorial/workshop.webp",
+      "thumbnail": "assets/editorial/workshop-700.webp",
+      "caption": "Uygulamalı öğrenme ortamı",
+      "alt": "Uygulamalı öğrenme ortamı",
+      "order": 30,
+      "status": "published",
+      "representative": true
+    }
+  ]
+}

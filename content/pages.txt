@@ -29,42 +29,6 @@ Görev alanları|Yönetim çalışmalarında stratejik öncelikler, program taki
 Yönetim profilleri|Kurumsal sayfadaki yönetim bölümünde yayımlanan kartlar üzerinden isim ve görev bilgilerini inceleyebilirsiniz. Resmî unvan ve temsil talepleri için güncel teyidi kurumdan alın.
 Görüşme ve gündem|Kurula iletilecek proje, iş birliği veya bilgi taleplerinde konu başlığını, görüşme amacını ve beklentinizi kısa bir not halinde paylaşın.
 
-upsd-calistaylari|journey|workshop|Ortak çalışma
-UPSD Çalıştayları, belirli bir ihtiyacı farklı paydaşlarla değerlendirmek ve görüşleri uygulanabilir önerilere dönüştürmek için kullanılan çalışma biçimini ele alır.
-Soruyu tanımlamak|Çalıştay öncesinde konu, hedef kitle ve beklenen çıktı belirlenir. Bir grup aynı soruya odaklandığında farklı uzmanlıkların önerileri karşılaştırılabilir hale gelir.
-Küçük grup çalışması|Katılımcılar deneyim ve önerilerini gruplarda tartışabilir. Kolaylaştırıcı, görüşlerin dengeli ifade edilmesini ve önerilerin somutlaşmasını destekler.
-Sonuç ve takip|Öneriler sorumluluk, süre ve öncelik başlıklarıyla özetlenir. Bir çalıştay fikri sunarken ele almak istediğiniz ihtiyacı ve kimlerin katkı verebileceğini belirtin.
-
-enstitu|report|research|Araştırma ve uygulama
-Enstitü başlığı, gençlik, eğitim, performans sanatları ve spor alanlarında üretilen bilginin uygulamaya aktarılması için bir çalışma alanı tarif eder.
-Saha araştırması|Araştırmayı bir uygulama sorusundan başlatmak, üretilen bilginin eğitimci ve antrenörler için işe yararlılığını artırır. Gözlem ve geri bildirim yöntemleri amaca göre seçilir.
-Uygulama kaynakları|Bulgular, atölye planı, eğitim notu veya değerlendirme rehberi gibi kullanılabilir biçimlere dönüştürülebilir. Kaynağın hangi yaş grubuna ve ortama uygun olduğu belirtilir.
-Akademik iş birliği|Araştırmacılar, eğitim kurumları ve uygulayıcılar önerilerini konu, yöntem ve hedef çıktı üzerinden paylaşabilir.
-
-sempozyumlar|programme|conference|Akademik paylaşım
-Sempozyumlar, bir temayı farklı araştırma ve saha perspektifleriyle ele alan, bildiriler ve oturumlar etrafında düzenlenen buluşmalardır.
-Tema ve oturum|Bir temanın kapsamı, oturumları birbirine bağlayan sorular üzerinden tanımlanır. Akademik araştırma ile uygulama deneyiminin aynı programda yer alması karşılaştırma imkânı sağlar.
-Bildiri ve değerlendirme|Bir bildiri önerisi hazırlanırken araştırma sorusu, yöntem ve katkı özeti açık olmalıdır. Çağrı metninde belirtilen format ve teslim koşulları esas alınır.
-Katılım ve program|Yayımlanan oturum bilgileri, konuşmacılar ve katılım koşulları duyuru üzerinden takip edilir. Akademik iş birliği önerinizi etkinlik temasıyla birlikte iletebilirsiniz.
-
-konferanslar|programme|empty-theatre|Uzman konuşmaları
-Konferanslar, bir konunun uzman bakışıyla derinlemesine ele alınmasına ve dinleyicilerin ortak sorular etrafında buluşmasına imkân verir.
-Konu ve hedef kitle|Bir konuşmanın kapsamı dinleyicinin bilgi düzeyine göre belirlenir. Bir tema eğitimci, öğrenci ya da spor profesyonelleri için farklı örneklerle ele alınabilir.
-Etkileşim|Soru-cevap ve görüş paylaşımı, uzman konuşmasını dinleyicilerin deneyimiyle ilişkilendirir. Sorular, program akışına ve moderasyon biçimine uygun alınır.
-Konuşmacı önerisi|Uzman, konu başlığı ve hedef kitleyi belirterek konferans önerisi iletebilirsiniz. Yer, süre ve teknik düzen hakkında varsa ön bilgiyi ekleyin.
-
-odul-toreni|poster|festival|Emek ve takdir
-Ödül töreni başlığı; sanat, spor ve eğitim çalışmalarında emeği görünür kılma, üretimi takdir etme ve farklı paydaşları aynı programda buluşturma fikrine odaklanır.
-Değerlendirme çerçevesi|Ödül kategorisi, uygunluk koşulu ve değerlendirme ölçütleri adaylık sürecinden önce açıklanmalıdır. Kategoriler, ilgili çalışma alanlarının farklı katkı biçimlerini görünür kılar.
-Tören akışı|Program, sahne sunumu, ödül takdimi ve katılımcı bilgilendirmesi gibi adımları içerir. Süre ve teknik ihtiyaçlar prova ve salon koşullarıyla birlikte planlanır.
-Resmî duyurular|Adaylık, jüri, tarih ve sonuç bilgileri ilgili program duyurusu yayımlandığında o duyuru üzerinden takip edilir.
-
-panel-ve-seminerler|compare|conference|Tartışma ve öğrenme
-Panel ve seminerler, bir konuyu farklı açılardan anlamak ya da belirli bir beceri hakkında yapılandırılmış bilgi edinmek için farklı oturum biçimleri sunar.
-Panel|Moderatör eşliğinde birden fazla konuşmacı aynı soruyu kendi alanından değerlendirir. Oturum, görüş ayrılıklarının ve ortak noktaların anlaşılmasını sağlar.
-Seminer|Bir uzman, belirli bir konu veya beceriyi örneklerle ve sıralı bir içerikle açıklar. Seminer, bir yöntemi ilk kez öğrenmek veya uygulama bilgilerini güncellemek için uygundur.
-Oturum önerisi|Konuyu, hedef kitleyi ve dinleyicinin oturumdan ne kazanmasını beklediğinizi belirterek kurumla iletişime geçin.
-
 ulusal-yayinlar|directory|books|Türkiye odaklı kaynaklar
 Ulusal Yayınlar bölümü, Türkiye bağlamında sanat ve spor okumaları için iki ayrı kaynak rehberi sunar. Rehberler, yayın seçerken konu, hedef kitle ve bağlamı değerlendirmenize yardımcı olur.
 Sanat yayınları|Sahne sanatı, kültürel aktarım, sanat eğitimi ve yaratıcı üretim üzerine Türkçe kaynakları değerlendirirken yazar ve yayıncı bilgisini kontrol edin.

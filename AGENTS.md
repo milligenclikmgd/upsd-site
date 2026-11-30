@@ -12,3 +12,7 @@
 
 - Ekip sayfalarını `content/organization.json` veri modeli ve `scripts/organization.mjs` ortak şablonuyla oluştur. Kart yerleşimini `assets/upsd-organization.css` içinde yönet. Yönetim Kurulu bu şablonun kapsamı dışındadır.
 - Kişiyi tekrar kaydetmek yerine ekip üyeliği kaydı ekle. Görev, ekip içindeki unvan, sıra ve görünürlük üyelik kaydına aittir. Temsili profilleri taslakta göster ve yayımlanmış ekiplerden çıkar.
+
+## Faaliyet sayfaları
+
+- Faaliyetlerimiz menüsüne bağlı sayfalarda `content/activity-pages.json` veri kaynağını, `scripts/activity-pages.mjs` ortak şablonunu ve `assets/upsd-activity-pages.css` stilini kullan. Galeri gezinmesinde ortak yatay kaydırma ve fotoğraf büyütme davranışını kullan.

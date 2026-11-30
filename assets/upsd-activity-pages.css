@@ -1,0 +1,62 @@
+.activity-page { --activity-gutter:clamp(20px,5vw,76px); --activity-tint:#64a9e3; }
+.activity-hero {
+  display:grid; align-items:center; position:relative; isolation:isolate; overflow:hidden;
+  min-height:clamp(285px,26vw,400px); background:#071e3b; color:white;
+}
+.activity-hero-copy { width:49%; padding:30px 20px 36px var(--activity-gutter); }
+.activity-hero-copy nav { display:flex; flex-wrap:wrap; gap:5px 8px; margin-bottom:22px; color:#d9eafa; font-size:13px; }
+.activity-hero-copy a { color:inherit; text-underline-offset:3px; }
+.activity-hero-copy h1 {
+  margin:0; padding-left:clamp(12px,2vw,24px); border-left:4px solid var(--activity-tint);
+  font:800 clamp(32px,4vw,61px)/1.08 Manrope,Arial,sans-serif; letter-spacing:-.045em; overflow-wrap:anywhere;
+}
+.activity-hero-copy p { margin:16px 0 0; max-width:48ch; color:#e5eff8; }
+.activity-hero-image {
+  position:absolute; inset:0 0 0 46%; z-index:-1; margin:0; overflow:hidden;
+  border-left:clamp(7px,1.35vw,20px) solid var(--activity-tint); border-top-left-radius:25% 100%;
+}
+.activity-hero-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.activity-hero-image figcaption { position:absolute; inset:auto 10px 10px auto; padding:3px 8px; background:#071e3bdd; color:white; font-size:11px; }
+.activity-content {
+  width:min(1380px,calc(100% - 2 * var(--activity-gutter))); margin-inline:auto;
+  padding-block:clamp(30px,5vw,65px); display:grid; gap:clamp(20px,4vw,54px);
+}
+.activity-content--split { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+.activity-description h2 { margin:0; font:800 clamp(25px,3.15vw,41px)/1.12 Manrope,Arial,sans-serif; letter-spacing:-.035em; }
+.activity-description h2::after { content:""; display:block; width:50px; height:3px; margin-top:14px; background:#0057b8; }
+.activity-description p { margin:14px 0 0; color:#29445d; max-width:76ch; }
+.activity-highlights {
+  display:grid; align-content:center; gap:12px; list-style:none; margin:0;
+  padding:0 0 0 clamp(18px,3vw,38px); border-left:1px solid #ccdae8;
+}
+.activity-highlights li {
+  display:flex; align-items:center; gap:13px; min-height:62px; padding:5px 12px 5px 5px;
+  border:1px solid #d7e3ee; border-radius:9px; font-weight:700; line-height:1.3;
+}
+.activity-highlights li span { display:grid; place-items:center; width:52px; height:49px; flex:none; border-radius:6px; background:#eef4fa; color:#0057b8; }
+.activity-icon { width:27px; height:27px; flex:none; fill:none; stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
+.activity-page .activity-gallery {
+  position:relative; isolation:isolate; overflow:hidden; margin:0; width:100%; background:#fff;
+  padding:clamp(25px,4vw,51px) var(--activity-gutter) clamp(36px,4vw,63px);
+}
+.activity-gallery::before {
+  content:""; position:absolute; z-index:-1; inset:0 -8% auto; height:76%; background:#0d2b4e;
+  border-bottom:5px solid #c6def0; border-radius:0 0 49% 35% / 0 0 13% 10%;
+}
+.activity-gallery h2 { display:flex; align-items:center; flex-wrap:wrap; gap:9px 13px; color:#fff; }
+.activity-gallery h2::after { flex-basis:100%; height:0; margin:0; background:none; border:none; }
+.activity-gallery .project-gallery-head { position:relative; }
+.activity-gallery .project-gallery-head::after { content:""; position:absolute; bottom:0; left:0; width:47px; height:3px; background:var(--activity-tint); }
+.activity-gallery .project-arrows button { color:white; background:transparent; border-color:#bdd3e7; }
+.activity-gallery .project-note { color:#e0edf8; }
+.activity-gallery #project-track img { aspect-ratio:8/5; border:2px solid #fff; }
+.activity-gallery #project-track figcaption { border-inline-start:3px solid #0057b8; }
+.activity-gallery .project-arrows button:focus-visible { outline-color:#9cccf3; }
+@media(max-width:700px) {
+  .activity-hero { display:flex; flex-direction:column-reverse; align-items:stretch; }
+  .activity-hero-copy { width:auto; padding:25px var(--activity-gutter); }
+  .activity-hero-copy nav { margin-bottom:15px; }
+  .activity-hero-image { position:relative; inset:auto; height:clamp(150px,46vw,270px); margin-left:12px; z-index:auto; }
+  .activity-content--split { grid-template-columns:minmax(0,1fr); }
+  .activity-highlights { padding:0; border:0; }
+}
