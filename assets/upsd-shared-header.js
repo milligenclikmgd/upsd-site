@@ -1,4 +1,4 @@
-const headerStyles = new URL("upsd-shared-header.css?v=24", document.currentScript.src).href;
+const headerStyles = new URL("upsd-shared-header.css?v=25", document.currentScript.src).href;
 
 document.addEventListener("DOMContentLoaded",()=>{
   const host = document.querySelector("upsd-site-header");
@@ -306,7 +306,25 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 
   {
-    const languageToggle=rail.querySelector(".rail-language-toggle"), languageMenu=rail.querySelector(".rail-language-menu");
+    const desktopLanguage = rail.querySelector(".rail-language");
+    const mobileLanguage = desktopLanguage.cloneNode(true);
+    mobileLanguage.classList.add("mobile-language");
+    hamb.before(mobileLanguage);
+    const names = { tr: "Türkçe", en: "English", ar: "العربية" };
+    const mobileOptions = mobileLanguage.querySelector(".rail-language-menu");
+    mobileOptions.id = "upsd-mobile-languages";
+    mobileOptions.removeAttribute("role");
+    mobileLanguage.querySelector(".rail-language-toggle").setAttribute("aria-controls", mobileOptions.id);
+    mobileOptions.querySelectorAll("[data-language]").forEach(button => {
+      button.removeAttribute("role");
+      button.lang = button.dataset.language;
+      button.textContent = names[button.dataset.language];
+    });
+    const languageControls = [desktopLanguage, mobileLanguage];
+    const setLanguageMenu = (control, open) => {
+      control.querySelector(".rail-language-menu").classList.toggle("open", open);
+      control.querySelector(".rail-language-toggle").setAttribute("aria-expanded", String(open));
+    };
     const searchToggle=rail.querySelector(".rail-search-toggle"), searchPanel=rail.querySelector(".rail-search-panel"), searchInput=rail.querySelector("#upsd-site-search");
     const labels={en:{search:"Search UPSD",change:"Change language"},tr:{search:"UPSD'de ara",change:"Dil değiştir"},ar:{search:"ابحث في UPSD",change:"تغيير اللغة"}};
     let language=localStorage.getItem("upsd-language")||"en";
@@ -314,15 +332,41 @@ document.addEventListener("DOMContentLoaded",()=>{
     const applyLanguage=(value)=>{
       language=value; localStorage.setItem("upsd-language",value);
       document.documentElement.lang=value; document.documentElement.dir=value==="ar"?"rtl":"ltr"; localize(value);
-      const code=languageToggle.querySelector(".rail-language-code"); if(code) code.textContent=value.toUpperCase();
-      languageToggle.setAttribute("aria-label",labels[value].change);
+      for (const control of languageControls) {
+        control.querySelector(".rail-language-code").textContent = value.toUpperCase();
+        control.querySelector(".rail-language-toggle").setAttribute("aria-label", labels[value].change + " · " + names[value]);
+        control.querySelectorAll("[data-language]").forEach(button => {
+          const active = button.dataset.language === value;
+          button.classList.toggle("active", active);
+          if (control === mobileLanguage) button.setAttribute("aria-pressed", String(active));
+        });
+      }
       searchToggle.setAttribute("aria-label",labels[value].search);
       searchInput.placeholder=labels[value].search; const searchLabel=rail.querySelector(".rail-search-form label");if(searchLabel)searchLabel.textContent=labels[value].search;
-      rail.querySelectorAll("[data-language]").forEach(button=>button.classList.toggle("active",button.dataset.language===value));
     };
     applyLanguage(language);
-    languageToggle.addEventListener("click",()=>{const open=languageMenu.classList.toggle("open");languageToggle.setAttribute("aria-expanded",String(open));});
-    rail.querySelectorAll("[data-language]").forEach(button=>button.addEventListener("click",()=>{applyLanguage(button.dataset.language);languageMenu.classList.remove("open");languageToggle.setAttribute("aria-expanded","false");}));
+    for (const control of languageControls) {
+      const toggle = control.querySelector(".rail-language-toggle");
+      toggle.addEventListener("click", () => {
+        if (control === mobileLanguage) setMobileMenuOpen(false);
+        setLanguageMenu(control, toggle.getAttribute("aria-expanded") !== "true");
+      });
+      control.querySelectorAll("[data-language]").forEach(button => button.addEventListener("click", () => {
+        applyLanguage(button.dataset.language);
+        setLanguageMenu(control, false);
+        toggle.focus();
+      }));
+      control.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          setLanguageMenu(control, false);
+          toggle.focus();
+        }
+      });
+    }
+    hamb.addEventListener("click", () => setLanguageMenu(mobileLanguage, false));
+    document.addEventListener("click", event => {
+      if (!event.composedPath().includes(mobileLanguage)) setLanguageMenu(mobileLanguage, false);
+    });
     searchToggle.addEventListener("click",()=>{const open=searchPanel.classList.toggle("open");searchPanel.setAttribute("aria-hidden",String(!open));if(open)searchInput.focus();});
     rail.querySelector(".rail-search-form").addEventListener("submit",event=>{event.preventDefault();const query=searchInput.value.trim().toLocaleLowerCase();if(!query)return;const match=[...document.querySelectorAll("main h1,main h2,main h3,main p,main a")].find(el=>el.textContent.toLocaleLowerCase().includes(query));if(match){match.scrollIntoView({behavior:"smooth",block:"center"});match.classList.add("upsd-search-hit");setTimeout(()=>match.classList.remove("upsd-search-hit"),1800);}});
   }
