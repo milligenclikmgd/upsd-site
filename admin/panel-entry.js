@@ -68,6 +68,9 @@ async function open(key) {
       try {return JSON.parse(textarea.value);}
       catch {throw new Error('JSON biçimi geçersiz. Değişiklik kaydedilmedi.');}
     };
+    if (key === 'organization' && config.hosting && writable()) {
+      organizationPhotoUpload(textarea, read, id);
+    }
   }
   const toolbar = element('div');
   toolbar.className = 'toolbar';
@@ -126,6 +129,48 @@ async function mediaFile(file) {
   const name = crypto.randomUUID()+'.'+extension;
   result(await client.storage.from('upsd-media').upload(name,file,{contentType:'image/'+(extension==='jpg'?'jpeg':extension)}));
   return name;
+}
+
+function organizationPhotoUpload(textarea, read, requestId) {
+  const personLabel = element('label', 'Fotoğrafı yüklenecek kişi');
+  const personSelect = element('select');
+  personLabel.append(personSelect);
+  const photoLabel = element('label', 'Boy fotoğrafı (JPEG, PNG veya WebP)');
+  const photoInput = element('input');
+  photoInput.type = 'file';
+  photoInput.accept = 'image/jpeg,image/png,image/webp';
+  photoLabel.append(photoInput);
+
+  function refreshPeople() {
+    const selected = personSelect.value;
+    let people;
+    try { people = read()?.people; }
+    catch { people = []; }
+    personSelect.replaceChildren(new Option('Kişi seçin', ''));
+    for (const person of Array.isArray(people) ? people : []) {
+      if (person?.id && !person.sample) personSelect.append(new Option(person.name || person.id, person.id));
+    }
+    if ([...personSelect.options].some(option => option.value === selected)) personSelect.value = selected;
+  }
+
+  textarea.addEventListener('input', refreshPeople);
+  refreshPeople();
+  view.append(personLabel, photoLabel, button('Fotoğrafı Yükle', async () => {
+    const personId = personSelect.value;
+    const file = photoInput.files[0];
+    if (!personId || !file) throw new Error('Bir kişi ve boy fotoğrafı seçin.');
+    const name = await mediaFile(file);
+    if (requestId !== request) return;
+    const data = read();
+    const person = data.people?.find(item => item?.id === personId && !item.sample);
+    if (!person) throw new Error('Seçilen kişi kaydı bulunamadı.');
+    person.photo = 'assets/organization/uploads/' + name;
+    person.alt = person.name;
+    textarea.value = JSON.stringify(data, null, 2);
+    photoInput.value = '';
+    dirty = true;
+    notice('Fotoğraf kişi kaydına eklendi. Değişikliği kaydedebilirsiniz.');
+  }));
 }
 
 function sliderEditor(slides) {

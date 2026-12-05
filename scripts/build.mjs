@@ -177,11 +177,31 @@ for (const page of entries) {
   await stat(resolve(root,`assets/editorial/${page.photo}-700.webp`));
   await writeFile(resolve(dist,page.url), applyLayout(render(page)));
 }
+const uploadedPortraits = 'assets/organization/uploads/';
+const copiedPortraits = new Set();
 for (const team of organizations) {
   for (const {person} of team.members) {
-    if (person.photo && !/^https?:\/\//.test(person.photo)) await stat(resolve(root, person.photo));
+    const photo = person.photo;
+    if (!photo || /^https?:\/\//.test(photo)) continue;
+    if (!photo.startsWith(uploadedPortraits)) {
+      await stat(resolve(root, photo));
+      continue;
+    }
+    const name = photo.slice(uploadedPortraits.length);
+    if (!/^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(name) || process.env.UPSD_HOSTING !== '1' || !process.env.UPSD_DATA_DIR) {
+      throw new Error('Geçersiz kişi fotoğrafı: ' + photo);
+    }
+    if (team.status === 'published' && !copiedPortraits.has(name)) {
+      await mkdir(resolve(dist, uploadedPortraits), {recursive:true});
+      await cp(resolve(process.env.UPSD_DATA_DIR, 'media', name), resolve(dist, photo));
+      copiedPortraits.add(name);
+    }
   }
-  await writeFile(resolve(dist,team.url), applyLayout(renderOrganization(team)));
+  const visibleTeam = team.status === 'draft' ? {...team, members:team.members.map(member =>
+    member.person.photo?.startsWith(uploadedPortraits)
+      ? {...member, person:{...member.person, photo:''}}
+      : member)} : team;
+  await writeFile(resolve(dist,team.url), applyLayout(renderOrganization(visibleTeam)));
 }
 for (const page of directories) {
   await writeFile(resolve(dist,page.url), applyLayout(page.html.replace('</head>', `<link rel="canonical" href="${base+page.url}"></head>`)));
