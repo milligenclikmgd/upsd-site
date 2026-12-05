@@ -31,37 +31,45 @@ export function organizationPages(data) {
   });
 }
 
-function profileCard({person, title, role}) {
-  const focus = [person.focus?.x, person.focus?.y].map(value =>
-    Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 50);
-  return `<li class="organization-card">
-    <div class="organization-portrait">${person.photo
-      ? `<img src="${escape(person.photo)}" alt="${escape(person.alt || person.name)}" width="560" height="480" loading="lazy" decoding="async" style="object-position:${focus[0]}% ${focus[1]}%">`
-      : ''}</div>
-    <div class="organization-card-copy">
-      <h2>${escape([title || person.title, person.name].filter(Boolean).join(' '))}</h2>
-      <p>${escape(role)}</p>
-    </div>
-  </li>`;
+function profileCard({person, title, role}, index, count) {
+  const name = [title || person.title, person.name].filter(Boolean).join(' ');
+  const tag = count > 1 ? 'button' : 'div';
+  return `<article class="board-card${index === 0 ? ' active' : ''}">
+    <${tag} ${count > 1 ? 'type="button"' : 'class="board-card-content"'}>
+      <span class="board-name">${escape(name)}</span>
+      <span class="board-role">${escape(role)}</span>
+      <span class="portrait">${person.photo
+        ? `<img src="${escape(person.photo)}" alt="${escape(person.alt || person.name)}" decoding="async">`
+        : ''}</span>
+    </${tag}>
+  </article>`;
 }
 
 export function renderOrganization(team) {
+  const count = team.members.length;
   return `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(team.pageTitle)} | UPSD</title>
 <meta name="description" content="${escape('UPSD Organizasyon · ' + team.title)}">
 ${team.status === 'draft' ? '<meta name="robots" content="noindex">' : ''}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/upsd-organization.css">
+${count ? '<script src="assets/upsd-person-carousel.js" defer></script>' : ''}
 </head><body>
 <!-- global-header -->
-<main class="entry organization-page" lang="tr" dir="ltr" aria-labelledby="organization-title">
-  <section class="organization-heading">
-    <p>Organizasyon</p>
+<main class="organization-page board" aria-labelledby="organization-title"${count ? ' data-person-carousel' : ''}>
+  <div class="wrap">
     <h1 id="organization-title">${escape(team.title)}</h1>
-  </section>
-  ${team.status === 'draft' ? '<p class="organization-note">Taslak önizleme · Örnek profiller ve temsili portreler kullanılmıştır.</p>' : ''}
-  ${team.members.length ? `<ul class="organization-grid">${team.members.map(profileCard).join('')}</ul>`
-    : '<p class="organization-note">Yayımlanmış ekip üyesi bulunmuyor.</p>'}
+    ${team.status === 'draft' ? '<p class="board-lead">Taslak önizleme · Örnek profiller ve temsili portreler kullanılmıştır.</p>' : ''}
+    ${count ? `<div class="board-viewport"><div class="board-track">${team.members.map((member,i) => profileCard(member,i,count)).join('')}</div></div>`
+      : '<p class="board-lead">Yayımlanmış ekip üyesi bulunmuyor.</p>'}
+    ${count > 1 ? `<div class="board-nav">
+      <button type="button" data-prev aria-label="Önceki üye">‹</button>
+      <button type="button" data-next aria-label="Sonraki üye">›</button>
+    </div>` : ''}
+  </div>
 </main>
 <!-- global-footer -->
 </body></html>`;
