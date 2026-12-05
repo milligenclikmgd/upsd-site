@@ -17,13 +17,18 @@ if ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 24 ? 0
   exit 1
 fi
 
-document_root=$(/usr/local/cpanel/bin/uapi --output=json DomainInfo single_domain_data domain="$domain" |
-  node -e '
+document_root=
+if domain_data=$(/usr/local/cpanel/bin/uapi --output=json DomainInfo single_domain_data domain="$domain" 2>/dev/null); then
+  document_root=$(node -e '
     const response = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
     const root = response.result?.data?.documentroot;
-    if (response.result?.status !== 1 || !root) throw Error("Alan adının yayın klasörü alınamadı.");
-    process.stdout.write(root);
-  ')
+    if (response.result?.status === 1 && typeof root === "string") process.stdout.write(root);
+  ' <<< "$domain_data" 2>/dev/null) || document_root=
+fi
+if [[ -z "$document_root" ]]; then
+  document_root="$HOME/public_html"
+  echo "Alan adı sorgusu kullanılamıyor. Yayın klasörü: $document_root"
+fi
 document_root=$(realpath -e -- "$document_root")
 account_home=$(realpath -e -- "$HOME")
 if [[ "$document_root" != "$account_home/"* || ! -d "$document_root" ]]; then
