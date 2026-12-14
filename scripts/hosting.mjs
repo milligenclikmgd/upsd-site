@@ -40,7 +40,7 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 const now=()=>Date.now();
 const sessionAge=12*3600;
 const cookieName=secure?'__Host-upsd_session':'upsd_local_session';
-const filePattern=/^[a-z0-9-]+\.(jpg|png|webp)$/;
+const filePattern=/^[a-z0-9-]+\.(jpg|png|webp|mp4|webm)$/;
 const doc=module=>db.prepare('select * from docs where module=?').get(module);
 const seeds=new Map(await Promise.all(Object.entries(cmsSources).map(async([path,module])=>[module,JSON.parse(await readFile(join(root,path),'utf8'))])));
 const exec=promisify(execFile);
@@ -111,7 +111,7 @@ function validateSlides(items) {
     for(const key of ['desktop','mobile','name','title','subtitle','description','alt','buttonText','secondText'])if(item[key]!=null && typeof item[key]!=='string')fail(400,'Geçersiz slider metni.');
   }
 }
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.pdf':'application/pdf','.wasm':'application/wasm','.mp4':'video/mp4','.xml':'application/xml','.ico':'image/x-icon','.txt':'text/plain; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.pdf':'application/pdf','.wasm':'application/wasm','.mp4':'video/mp4','.webm':'video/webm','.xml':'application/xml','.ico':'image/x-icon','.txt':'text/plain; charset=utf-8'};
 async function serve(req,res,path,isPrivate=false) {
   const metadata=await stat(path).catch(()=>null);
   if(!metadata?.isFile())fail(404,'Dosya bulunamadı.');
@@ -170,14 +170,21 @@ async function api(req,res,path) {
   if(method==='PUT'&&path.startsWith('files/')){
     const name=path.slice(6);
     if(!filePattern.test(name))fail(400,'Geçersiz dosya adı.');
-    const raw=await bytes(req,10*1024*1024);
+    const video=/\.(mp4|webm)$/.exec(name);
+    const raw=await bytes(req,video?100*1024*1024:10*1024*1024);
     let output;
-    try {
-      const image=sharp(raw,{limitInputPixels:24_000_000,failOn:'error'});
-      const {format}=await image.metadata();
-      if(!['jpeg','png','webp'].includes(format))fail(400,'JPEG, PNG veya WebP dosyası seçin.');
-      output=await image.rotate().resize({width:2400,height:2400,fit:'inside',withoutEnlargement:true}).toFormat(extname(name)==='.jpg'?'jpeg':extname(name).slice(1)).toBuffer();
-    } catch(error) {if(error.status)throw error;fail(400,'Görsel geçersiz veya bozuk.');}
+    if(video){
+      const valid=video[1]==='mp4'?raw.length>12&&raw.toString('ascii',4,8)==='ftyp':raw.length>4&&raw[0]===0x1a&&raw[1]===0x45&&raw[2]===0xdf&&raw[3]===0xa3;
+      if(!valid)fail(400,'Video dosyası geçersiz veya bozuk.');
+      output=raw;
+    } else {
+      try {
+        const image=sharp(raw,{limitInputPixels:24_000_000,failOn:'error'});
+        const {format}=await image.metadata();
+        if(!['jpeg','png','webp'].includes(format))fail(400,'JPEG, PNG veya WebP dosyası seçin.');
+        output=await image.rotate().resize({width:2400,height:2400,fit:'inside',withoutEnlargement:true}).toFormat(extname(name)==='.jpg'?'jpeg':extname(name).slice(1)).toBuffer();
+      } catch(error) {if(error.status)throw error;fail(400,'Görsel geçersiz veya bozuk.');}
+    }
     if(!isAuthorized(req))fail(401,'Yönetici girişi gerekli.');
     try{await writeFile(join(mediaDir,name),output,{flag:'wx',mode:0o600});}
     catch(error){if(error.code==='EEXIST')fail(409,'Bu dosya adı kullanılıyor.');throw error;}

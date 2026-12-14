@@ -35,14 +35,16 @@ async function mount() {
   function show(index) {
     active=(index+slides.length)%slides.length;
     const slide=slides[active];
-    const img=new Image();
-    img.alt=slide.alt || '';
-    img.src=files.get(mobile.matches && slide.mobile && files.has(slide.mobile) ? slide.mobile : slide.desktop);
+    const path=mobile.matches && slide.mobile && files.has(slide.mobile) ? slide.mobile : slide.desktop;
+    const source=files.get(path);
+    const media=document.createElement(/\.(mp4|webm)$/i.test(path)?'video':'img');
+    if(media.tagName==='VIDEO'){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;media.preload='metadata';media.setAttribute('aria-label',slide.alt||slide.title||'Ana sayfa videosu');media.src=source;}
+    else {media.alt=slide.alt||'';media.src=source;}
     const cover=document.createElement(safe(slide.url)?'a':'div');
     cover.className='managed-slider-image';
     link(cover,slide.url,slide);
-    if(cover.tagName==='A' && !img.alt)cover.setAttribute('aria-label',slide.title || 'Slider bağlantısı');
-    cover.append(img);
+    if(cover.tagName==='A' && !slide.alt)cover.setAttribute('aria-label',slide.title || 'Slider bağlantısı');
+    cover.append(media);
     const description=document.createElement('div');
     description.className='managed-slider-text wrap';
     if(slide.showText){
@@ -82,8 +84,7 @@ async function mount() {
   hero.classList.add('managed-slider');
   hero.replaceChildren(frame);
   mobile.addEventListener('change',()=>{
-    const slide=slides[active];const image=content.querySelector('img');
-    image.src=files.get(mobile.matches && slide.mobile && files.has(slide.mobile) ? slide.mobile : slide.desktop);
+    show(active);
   });
 }
 void mount().catch(()=>{ /* Keep the existing hero when live content is unavailable. */ });

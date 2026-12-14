@@ -130,6 +130,21 @@ async function mediaFile(file) {
   result(await client.storage.from('upsd-media').upload(name,file,{contentType:'image/'+(extension==='jpg'?'jpeg':extension)}));
   return name;
 }
+async function sliderMediaFile(file) {
+  if (!file) throw Error('Bir görsel veya video seçin.');
+  const head = new Uint8Array(await file.slice(0,16).arrayBuffer());
+  const header = new TextDecoder().decode(head);
+  const extension = head[4]===0x66 && header.slice(5,8)==='typ' ? 'mp4'
+    : head[0]===0x1a && head[1]===0x45 && head[2]===0xdf && head[3]===0xa3 ? 'webm' : '';
+  if (extension) {
+    if (file.size > 100*1024*1024) throw Error('Video boyutu 100 MB’ı aşamaz.');
+    const type=extension==='mp4'?'video/mp4':'video/webm';
+    const name=crypto.randomUUID()+'.'+extension;
+    result(await client.storage.from('upsd-media').upload(name,file,{contentType:type}));
+    return name;
+  }
+  return mediaFile(file);
+}
 
 function organizationPhotoUpload(textarea, read, requestId) {
   const personLabel = element('label', 'Fotoğrafı yüklenecek kişi');
@@ -197,11 +212,13 @@ function sliderEditor(slides) {
         row.append(input);
         card.append(row);
       }
-      for (const [key,label] of [['desktop','Masaüstü görseli'],['mobile','Mobil görseli']]) {
+      for (const [key,label] of [['desktop','Masaüstü görseli veya videosu'],['mobile','Mobil görseli veya videosu']]) {
         const row = element('label',label);
-        const preview = element('img');
+        const currentPath=slide[key] || (key==='mobile'?slide.desktop:'');
+        const preview=element(/\.(mp4|webm)$/i.test(currentPath)?'video':'img');
         preview.className='preview';
-        preview.alt=label+' önizleme';
+        if(preview.tagName==='VIDEO'){preview.controls=true;preview.muted=true;preview.playsInline=true;preview.preload='metadata';}
+        else preview.alt=label+' önizleme';
         preview.hidden=true;
         async function refresh() {
           const path = slide[key] || (key==='mobile' ? slide.desktop : '');
@@ -216,12 +233,12 @@ function sliderEditor(slides) {
         if (writable()) {
           const input=element('input');
           input.type='file';
-          input.accept='image/jpeg,image/png,image/webp';
+          input.accept='image/jpeg,image/png,image/webp,video/mp4,video/webm';
           input.addEventListener('change',async()=>{
             if(!input.files.length)return;
             input.disabled=true;
-            try {slide[key]=await mediaFile(input.files[0]);changed(); render();}
-            catch(error){notice('Görsel yüklenemedi. '+error.message);}
+            try {slide[key]=await sliderMediaFile(input.files[0]);changed(); render();}
+            catch(error){notice('Medya yüklenemedi. '+error.message);}
             finally{input.disabled=false;}
           });
           row.append(input);
@@ -230,7 +247,7 @@ function sliderEditor(slides) {
           tools.append(button('Kütüphaneden Seç',async()=>{
             const files=result(await client.storage.from('upsd-media').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}}));
             const picker=element('select');
-            picker.append(new Option('Bir görsel seçin',''));
+            picker.append(new Option('Bir medya seçin',''));
             for(const file of files)picker.append(new Option(file.name,file.name));
             picker.addEventListener('change',()=>{if(picker.value){slide[key]=picker.value;changed();render();}});
             tools.append(picker);
