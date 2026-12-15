@@ -12,8 +12,18 @@ import { cmsSources } from './cms.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const {UPSD_DATA_DIR,UPSD_ADMIN_EMAIL,UPSD_ADMIN_PASSWORD,UPSD_ORIGIN}=process.env;
-if(!UPSD_DATA_DIR || !UPSD_ADMIN_EMAIL || !UPSD_ADMIN_PASSWORD || UPSD_ADMIN_PASSWORD.length<16 || !UPSD_ORIGIN) {
-  throw Error('UPSD_DATA_DIR, UPSD_ADMIN_EMAIL, en az 16 karakterlik UPSD_ADMIN_PASSWORD ve UPSD_ORIGIN gereklidir.');
+if(!UPSD_DATA_DIR || !UPSD_ORIGIN) throw Error('UPSD_DATA_DIR ve UPSD_ORIGIN gereklidir.');
+const credentialPath=join(resolve(UPSD_DATA_DIR),'admin-credentials.json');
+const storedCredentials=await readFile(credentialPath,'utf8').then(JSON.parse).catch(error=>{
+  if(error.code==='ENOENT')return null;
+  throw error;
+});
+const adminName=storedCredentials?.username || UPSD_ADMIN_EMAIL;
+const salt=storedCredentials ? Buffer.from(storedCredentials.salt,'hex') : randomBytes(32);
+const passwordHash=storedCredentials ? Buffer.from(storedCredentials.hash,'hex') :
+  UPSD_ADMIN_PASSWORD?.length>=16 ? scryptSync(UPSD_ADMIN_PASSWORD,salt,64) : null;
+if(!adminName || !passwordHash || passwordHash.length!==64 || salt.length<16) {
+  throw Error('Yönetici hesabını node scripts/set-admin.mjs ile oluşturun veya hosting ortam değişkenlerini ayarlayın.');
 }
 const origin=new URL(UPSD_ORIGIN);
 const secure=origin.protocol==='https:';
@@ -31,9 +41,15 @@ create table if not exists sessions(token text primary key,expires integer not n
 create table if not exists audit(id integer primary key,module text not null,action text not null,happened_at text not null);
 create table if not exists login_window(id integer primary key check(id=1),until integer not null,attempts integer not null);
 create table if not exists files(name text primary key);
+create table if not exists settings(key text primary key,value text not null);
 `);
-const salt=randomBytes(32);
-const passwordHash=scryptSync(UPSD_ADMIN_PASSWORD,salt,64);
+
+const credentialVersion=createHash('sha256').update(adminName).update(passwordHash).digest('hex');
+const previousVersion=db.prepare("select value from settings where key='admin-credential'").get()?.value;
+if(previousVersion!==credentialVersion){
+  db.exec('delete from sessions; delete from login_window;');
+  db.prepare("insert into settings values('admin-credential',?) on conflict(key) do update set value=excluded.value").run(credentialVersion);
+}
 const modules=new Set(['slider',...Object.values(cmsSources)]);
 delete process.env.UPSD_ADMIN_PASSWORD;
 const hash=value=>createHash('sha256').update(value).digest('hex');
@@ -135,7 +151,7 @@ async function api(req,res,path) {
   const method=req.method;
   if(!['GET','HEAD'].includes(method) && req.headers.origin!==origin.origin)fail(403,'İstek kaynağı doğrulanamadı.');
   const token=isAuthorized(req);
-  if(method==='GET'&&path==='session')return json(res,{session:token?{user:{email:UPSD_ADMIN_EMAIL}}:null});
+  if(method==='GET'&&path==='session')return json(res,{session:token?{user:{email:adminName}}:null});
   if(method==='GET'&&path==='slider')return json(res,activeSlides().map(({name,...item})=>item));
   if((method==='GET'||method==='HEAD')&&path.startsWith('file/')){
     const name=path.slice(5);
@@ -148,10 +164,10 @@ async function api(req,res,path) {
     if(previous?.until>now()&&previous.attempts>=8)fail(429,'Çok fazla giriş denemesi yapıldı. Birkaç dakika sonra tekrar deneyin.');
     const password=typeof value?.password==='string' ? value.password : '';
     const correct=timingSafeEqual(scryptSync(password,salt,64),passwordHash);
-    if(value?.email!==UPSD_ADMIN_EMAIL||!correct){
+    if((value?.username ?? value?.email)!==adminName||!correct){
       db.prepare('insert into login_window values(1,?,?) on conflict(id) do update set until=excluded.until,attempts=excluded.attempts')
         .run(previous?.until>now()?previous.until:now()+10*60*1000,previous?.until>now()?previous.attempts+1:1);
-      fail(401,'E-posta veya şifre hatalı.');
+      fail(401,'Kullanıcı adı veya şifre hatalı.');
     }
     if(token) db.prepare('delete from sessions where token=?').run(token);
     db.prepare('delete from sessions where expires<=?').run(now());

@@ -1,0 +1,26 @@
+import { randomBytes, scryptSync } from 'node:crypto';
+import { mkdir, writeFile, rename, realpath, chmod } from 'node:fs/promises';
+import { resolve, join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createInterface } from 'node:readline';
+import { Writable } from 'node:stream';
+
+const directory=process.env.UPSD_DATA_DIR || process.argv[2];
+if(!directory || !process.stdin.isTTY) throw Error('Kullanım: node scripts/set-admin.mjs /kalici/upsd-veri-dizini (terminal gerekir)');
+const project=await realpath(fileURLToPath(new URL('..',import.meta.url)));
+await mkdir(resolve(directory),{recursive:true,mode:0o700});
+const data=await realpath(resolve(directory));
+if(data===project || data.startsWith(project+sep))throw Error('Veri dizini proje dışında olmalıdır.');
+process.stderr.write('Yönetici parolası (en az 8 karakter, giriş gizli): ');
+const muted=new Writable({write(chunk,encoding,callback){callback();}});
+const rl=createInterface({input:process.stdin,output:muted,terminal:true});
+const password=await new Promise(resolve=>rl.question('',resolve));
+rl.close();
+process.stderr.write('\n');
+if(password.length<8)throw Error('Parola en az 8 karakter olmalıdır.');
+const salt=randomBytes(32);
+const record={username:'admin',salt:salt.toString('hex'),hash:scryptSync(password,salt,64).toString('hex')};
+const temporary=join(data,'admin-credentials.'+randomBytes(8).toString('hex')+'.tmp');
+await writeFile(temporary,JSON.stringify(record),{mode:0o600,flag:'wx'});
+await rename(temporary,join(data,'admin-credentials.json'));
+process.stdout.write('admin hesabı kaydedildi. Node.js uygulamasını yeniden başlatın.\n');

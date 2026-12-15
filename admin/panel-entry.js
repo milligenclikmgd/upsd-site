@@ -334,7 +334,7 @@ else {
     const submit=form.querySelector('button');
     submit.disabled=true;
     try {
-      result(await client.auth.signInWithPassword({email:values.get('email'),password:values.get('password')}));
+      result(await client.auth.signInWithPassword(config.hosting ? {username:values.get('email'),password:values.get('password')} : {email:values.get('email'),password:values.get('password')}));
       form.reset();notice('');await enter();
     } catch(error){notice('Giriş tamamlanamadı. '+error.message);}
     finally{submit.disabled=false;}
