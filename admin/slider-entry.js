@@ -11,7 +11,9 @@ function link(node,url,slide) {
   if(slide.newTab){node.target='_blank';node.rel='noopener noreferrer';}
 }
 async function mount() {
-  if(!config || !hero)return;
+  if(!hero)return;
+  hero.hidden=true;
+  if(!config)return;
   const client=config.hosting ? hostingClient() : createClient(config.url,config.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
   const {data,error}=await client.rpc('upsd_live_slider');
   if(error || !Array.isArray(data) || !data.length)return;
@@ -109,9 +111,10 @@ async function mount() {
   show(0);
   hero.classList.add('managed-slider');
   hero.replaceChildren(frame);
+  hero.hidden=false;
   mobile.addEventListener('change',()=>{
     show(active);
   });
 }
-void mount().catch(()=>{ /* Keep the existing hero when live content is unavailable. */ });
+void mount().catch(()=>{ /* No published slider: keep the hero hidden. */ });
 
