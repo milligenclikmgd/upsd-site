@@ -21,3 +21,30 @@ fieldset{border:1px solid #d6e3ef;border-radius:8px;min-width:0;background:#fff;
 .preview{width:100%;max-width:420px;max-height:220px;object-fit:contain;background:#eef4fb}
 [aria-current=true]{font-weight:700}
 @media(max-width:700px){.workspace{display:block}nav{width:100%;border-right:0;border-bottom:1px solid #d6e3ef}header{padding:10px}}
+
+
+/* Compact workspace */
+body{background:#f3f6fa;font-size:14px}
+body>header{position:sticky;top:0;z-index:5;height:64px;padding:10px 22px}
+.workspace{grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 64px)}
+nav{width:auto;background:#102540;color:#dbe8f7;padding:18px 12px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}
+nav button{background:transparent;color:#dbe8f7;border:0;font-weight:500;padding:9px 12px}
+nav button:hover,nav button[aria-current=true]{background:#25466b;color:white}
+nav .group-label{font-size:10px;font-weight:700;letter-spacing:.12em;color:#a6bcd4;margin:17px 12px 5px}
+main{max-width:1250px;padding:clamp(16px,3vw,38px);margin:0 auto}
+h1{font-size:26px;margin:0 0 12px;line-height:1.25}h2{font-size:19px}
+button{font-weight:600}button.secondary{background:white;color:#153555}
+.tabs,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{border-bottom:1px solid #cbd9e6;padding-bottom:10px;margin:14px 0}
+.tabs .selected{background:#174c85;color:white}
+.toolbar input,.toolbar select{width:auto;flex:1;min-width:120px}
+.record,.editor,.dashboard-grid article{background:#fff;border:1px solid #d6e1eb;border-radius:10px;padding:16px;margin:10px 0;box-shadow:0 2px 6px #15355508}
+.record small{display:block;color:#587089}.record .toolbar{margin:9px 0 0}
+.editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.editor h2,.editor .toolbar,.editor label:has(textarea){grid-column:1/-1}
+.editor label{min-width:0}.editor input[type=file]{font-size:12px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.dashboard-grid article{margin:0;display:grid;gap:7px}.dashboard-grid strong{font-size:25px}
+dialog{border:1px solid #c9d8e6;border-radius:12px;max-width:min(90vw,560px);max-height:75vh;overflow:auto}
+dialog::backdrop{background:#10254066}
+@media(max-width:700px){.workspace{display:block}nav{position:static;height:auto;width:100%}.editor{grid-template-columns:1fr}body>header{height:auto;min-height:54px}main{padding:14px}.record .toolbar button{padding:6px}}

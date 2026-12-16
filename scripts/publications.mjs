@@ -6,7 +6,7 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
 })[char]);
 const byOrder = (a,b) => (a.order ?? Infinity) - (b.order ?? Infinity) || String(b.createdAt ?? '').localeCompare(a.createdAt ?? '');
 const safeId = /^[a-z0-9][a-z0-9-]*$/;
-const validFile = /^[a-f0-9]{64}\.(pdf|webp|png|jpg)$/;
+const validFile = /^(?:[a-f0-9]{64}|[a-f0-9-]{36})\.(pdf|webp|png|jpg)$/;
 
 export function loadLibrary({categories, publications}) {
   const active = categories.filter(category => category.status === 'published').sort(byOrder);
@@ -40,7 +40,7 @@ export async function copyLibraryFiles(root, dist, visible) {
   if (!files.size) return;
   const target = resolve(dist,'assets/publications');
   await mkdir(target,{recursive:true});
-  for (const file of files) await cp(resolve(root,'content/publication-files',file),resolve(target,file));
+  for (const file of files) await cp(file.length===40 && process.env.UPSD_DATA_DIR ? resolve(process.env.UPSD_DATA_DIR,'media',file) : resolve(root,'content/publication-files',file),resolve(target,file));
 }
 
 export function renderPublicationPage(page, {pages,visible}, base) {
@@ -77,3 +77,4 @@ export function renderPublicationPage(page, {pages,visible}, base) {
 <!-- global-footer -->
 </body></html>`;
 }
+

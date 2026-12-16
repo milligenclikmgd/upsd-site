@@ -47,10 +47,15 @@ async function mount() {
     cover.append(media);
     const description=document.createElement('div');
     description.className='managed-slider-text wrap';
+    if(slide.textPosition==='orta')description.style.textAlign='center';
+    if(slide.textPosition==='sağ')description.style.textAlign='right';
     if(slide.showText){
       for(const [key,tag] of [['title','h1'],['subtitle','h2'],['description','p']]){
         if(!slide[key])continue;
-        const text=document.createElement(tag);text.textContent=slide[key];description.append(text);
+        const text=document.createElement(tag);text.textContent=slide[key];
+        const color=key==='title'?slide.titleColor:slide.descriptionColor;
+        if(/^#[0-9a-f]{6}$/i.test(color||''))text.style.color=color;
+        description.append(text);
       }
     }
     if(slide.showButtons){
@@ -88,3 +93,4 @@ async function mount() {
   });
 }
 void mount().catch(()=>{ /* Keep the existing hero when live content is unavailable. */ });
+

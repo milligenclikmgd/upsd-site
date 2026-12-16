@@ -16,6 +16,7 @@ const read = name => overrides.get(cmsSources[name]) ?? readFile(resolve(root, n
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const base = process.env.UPSD_ORIGIN
   ? new URL('/',process.env.UPSD_ORIGIN).href : 'https://upsd-site.vercel.app/';
+const settings=JSON.parse(await read('content/site-settings.json'));
 const media = buildMedia(JSON.parse(await read('content/media.json')),base);
 const projects = loadProjects(JSON.parse(await read('content/projects.json')));
 const activityPages = loadActivityPages(JSON.parse(await read('content/activity-pages.json')));
@@ -78,21 +79,24 @@ const to = (url, text = route.get(url)?.title) => `<a href="${esc(route.get(url)
 const links = paths => paths.map(url => to(url)).join('');
 const footer = `<footer class="upsd-footer"><div class="upsd-footer-inner">
   <div class="upsd-footer-grid">
-    <div class="upsd-footer-brand"><a href="index.html" aria-label="UPSD ana sayfa"><img src="assets/upsd-yatay-header-trim.png?v=1" width="280" height="58" loading="lazy" alt="Uluslararası Performans Sanatları ve Spor Derneği"></a></div>
+    <div class="upsd-footer-brand"><a href="index.html" aria-label="UPSD ana sayfa"><img src="${esc(settings.logo || "assets/upsd-yatay-header-trim.png")}" width="280" height="58" loading="lazy" alt="Uluslararası Performans Sanatları ve Spor Derneği"></a></div>
     <div><h4>KURUMSAL</h4>${links(['kurumsal.html','hikayemiz.html','etik-degerler.html','neler-yapabilirsiniz.html','rakamlarla-upsd.html','yonetim-kurulu.html','faaliyet-raporu.html','kurumsal-kimlik.html','sikca-sorulan-sorular.html'])}</div>
     <div><h4>ORGANİZASYON</h4>${links(['onursal-baskanlar.html','mutevelli-heyet.html','yonetim-kurulu.html','bilim-kurulu.html','genel-merkez-ekibi.html','temsilcilikler.html','is-ortaklari.html','sponsorlar.html'])}</div>
     <div><h4>KEŞFEDİN</h4>${to('neler-yapiyoruz.html','Faaliyetlerimiz')}${links(['sanat-markalari.html','spor-markalari.html','ulusal-yayinlar.html','haberler-ve-duyurular.html','galeri.html','basinda-biz.html'])}${to('iletisim.html','İletişim')}
-      <h4 class="upsd-footer-subhead">İLETİŞİM</h4>${to('mailto:info@upsd.org.tr','info@upsd.org.tr')}${to('tel:+908503038957','0850 303 89 57')}${to('iletisim.html','Çankaya / Ankara')}</div>
+      <h4 class="upsd-footer-subhead">İLETİŞİM</h4><a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a><a href="tel:${esc(settings.phone.replace(/[^+\d]/g,''))}">${esc(settings.phone)}</a>${to('iletisim.html',settings.address)}</div>
     <div><h4>YASAL</h4>${to('iletisim.html#bilgi-talepleri','Kişisel Veri ve Bilgi Talepleri')}
       <h4 class="upsd-footer-subhead">HIZLI ERİŞİM</h4>${to('index.html?gonullu=1','Gönüllü Ol')}${to('iletisim.html','Bize Ulaşın')}</div>
   </div>
-  <div class="upsd-footer-bottom"><span>© 2026 UPSD – Uluslararası Performans Sanatları ve Spor Derneği. Tüm hakları saklıdır.</span>${to('iletisim.html#bilgi-talepleri','Kişisel Veri ve Bilgi Talepleri')}</div>
+  <div class="upsd-footer-bottom"><span>${esc(settings.footer)}</span>${to('iletisim.html#bilgi-talepleri','Kişisel Veri ve Bilgi Talepleri')}</div>
 </div></footer>`;
 
 function applyLayout(html) {
   if (!/<body\b[^>]*>/i.test(html) || !/<\/body>/i.test(html)) throw new Error('HTML sayfasının body alanı eksik');
   if (!html.includes('<!-- global-header -->')) html = html.replace(/<body\b[^>]*>/i, '$&<!-- global-header -->');
   if (!html.includes('<!-- global-footer -->')) html = html.replace('</body>', '<!-- global-footer --></body>');
+  if(settings.favicon)html=html.replace('</head>','<link rel="icon" href="'+esc(settings.favicon)+'"></head>');
+  if(settings.seoTitle)html=html.replace(/<title>[^<]*<\/title>/,'<title>'+esc(settings.seoTitle)+'</title>');
+  if(settings.seoDescription)html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(settings.seoDescription)+'">');
   return html.replace('<!-- global-header -->', '<upsd-site-header></upsd-site-header>')
     .replace('<!-- global-footer -->', footer)
     .replace('</head>', `<link rel="stylesheet" href="assets/upsd-shared-header.css?v=${version}">
@@ -158,13 +162,33 @@ const descriptions = {
 await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 await cp(resolve(root,'assets'),resolve(dist,'assets'),{recursive:true});
+// Only copy uploaded files actually referenced by published site content.
+const uploadedNames=new Set();
+function collectUploads(value){
+  if(!value||typeof value!=='object')return;
+  if(value._trash || value.status==='draft' || value.active===false || value.visible===false)return;
+  for(const v of Object.values(value)){
+    if(typeof v==='string'){
+      const match=/^assets\/(?:cms-media|organization\/uploads)\/([a-f0-9-]{36}\.(?:jpg|png|webp|mp4|webm|pdf))$/.exec(v);
+      if(match)uploadedNames.add(match[1]);
+    }else collectUploads(v);
+  }
+}
+for(const value of overrides.values())collectUploads(JSON.parse(value));
+if(process.env.UPSD_DATA_DIR&&uploadedNames.size){
+  const target=resolve(dist,'assets/cms-media');await mkdir(target,{recursive:true});
+  for(const name of uploadedNames)await cp(resolve(process.env.UPSD_DATA_DIR,'media',name),resolve(target,name));
+}
+const sourceFile=async file=>file.startsWith('assets/cms-media/') ? resolve(dist,file) : resolve(root,file);
+
 await writeFile(resolve(dist,'assets/upsd-shared-header.js'), header);
 for (const name of ['assets/upsd-annual-reports.json','assets/upsd-statistics.json']) {
-  if (overrides.has(cmsSources[name])) await writeFile(resolve(dist,name),await read(name));
+  if (overrides.has(cmsSources[name])) await writeFile(resolve(dist,name),name==='assets/upsd-annual-reports.json' ? JSON.stringify(JSON.parse(await read(name)).filter(r=>r.status==='published')) : await read(name));
 }
 await buildAdmin(root,dist);
 for (const url of existing) {
   let html = (await read(url)).replace('<!-- upsd-province-map -->', representativeMap).replace('<!-- upsd-home-news -->', media.home);
+  if(url==='iletisim.html')html=html.replaceAll('info@upsd.org.tr',esc(settings.email)).replaceAll('0850 303 89 57',esc(settings.phone)).replaceAll('08503038957',settings.phone.replace(/[^\d]/g,'')).replaceAll('Çankaya / Ankara',esc(settings.address));
   if (url === 'index.html') html = html.replace('</head>','<link rel="stylesheet" href="assets/upsd-managed-slider.css"><script type="module" src="assets/upsd-managed-slider.js"></script></head>');
   if (!html.includes('<meta name="description"') && descriptions[url]) {
     html = html.replace('</head>', `<meta name="description" content="${esc(descriptions[url])}"></head>`);
@@ -208,14 +232,14 @@ for (const page of directories) {
 }
 await writeFile(resolve(dist,'assets/upsd-representatives-data.json'), JSON.stringify(publicRepresentatives(directoryData)));
 for (const project of projects) {
-  for (const file of [project.logo, ...project.photos.flatMap(photo => [photo.file, photo.thumbnail])].filter(Boolean)) await stat(resolve(root,file));
+  for (const file of [project.logo, ...project.photos.flatMap(photo => [photo.file, photo.thumbnail])].filter(Boolean)) await stat(await sourceFile(file));
   const children = projects.filter(child => child.menuGroup === project.id && child.id !== project.id);
   await writeFile(resolve(dist,project.url), applyLayout(renderProject({...project,children,groupPublished:projects.some(page => page.url === project.menuGroup + '.html')},base)));
 }
 for (const activity of activityPages) {
   for (const image of [activity.hero, ...activity.photos]) {
-    await stat(resolve(root,image.file));
-    if (image.thumbnail) await stat(resolve(root,image.thumbnail));
+    await stat(await sourceFile(image.file));
+    if (image.thumbnail) await stat(await sourceFile(image.thumbnail));
   }
   await writeFile(resolve(dist,activity.url), applyLayout(renderActivity(activity,base)));
 }
@@ -236,3 +260,4 @@ await writeFile(resolve(dist,'sitemap.xml'), `<?xml version="1.0" encoding="UTF-
 await writeFile(resolve(dist,'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 await writeFile(resolve(dist,'menu-inventory.json'), JSON.stringify(categories,null,2)+'\n');
 console.log(`${categories.length} ana kategori · ${inventory.length} alt menü · ${entries.length} yeni sayfa · ${existing.length} mevcut sayfa`);
+

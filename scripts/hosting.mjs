@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { scryptSync, randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
-import { readFile, readdir, mkdir, mkdtemp, writeFile, rm, stat } from 'node:fs/promises';
+import { readFile, readdir, mkdir, mkdtemp, writeFile, rm, stat, rename } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,8 +19,8 @@ const storedCredentials=await readFile(credentialPath,'utf8').then(JSON.parse).c
   throw error;
 });
 const adminName=storedCredentials?.username || UPSD_ADMIN_EMAIL;
-const salt=storedCredentials ? Buffer.from(storedCredentials.salt,'hex') : randomBytes(32);
-const passwordHash=storedCredentials ? Buffer.from(storedCredentials.hash,'hex') :
+let salt=storedCredentials ? Buffer.from(storedCredentials.salt,'hex') : randomBytes(32);
+let passwordHash=storedCredentials ? Buffer.from(storedCredentials.hash,'hex') :
   UPSD_ADMIN_PASSWORD?.length>=16 ? scryptSync(UPSD_ADMIN_PASSWORD,salt,64) : null;
 if(!adminName || !passwordHash || passwordHash.length!==64 || salt.length<16) {
   throw Error('Yönetici hesabını node scripts/set-admin.mjs ile oluşturun veya hosting ortam değişkenlerini ayarlayın.');
@@ -41,6 +41,7 @@ create table if not exists sessions(token text primary key,expires integer not n
 create table if not exists audit(id integer primary key,module text not null,action text not null,happened_at text not null);
 create table if not exists login_window(id integer primary key check(id=1),until integer not null,attempts integer not null);
 create table if not exists files(name text primary key);
+create table if not exists file_meta(name text primary key,alt text not null default '');
 create table if not exists settings(key text primary key,value text not null);
 `);
 
@@ -56,7 +57,7 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 const now=()=>Date.now();
 const sessionAge=12*3600;
 const cookieName=secure?'__Host-upsd_session':'upsd_local_session';
-const filePattern=/^[a-z0-9-]+\.(jpg|png|webp|mp4|webm)$/;
+const filePattern=/^[a-z0-9-]+\.(jpg|png|webp|mp4|webm|pdf)$/;
 const doc=module=>db.prepare('select * from docs where module=?').get(module);
 const seeds=new Map(await Promise.all(Object.entries(cmsSources).map(async([path,module])=>[module,JSON.parse(await readFile(join(root,path),'utf8'))])));
 const exec=promisify(execFile);
@@ -155,7 +156,8 @@ async function api(req,res,path) {
   if(method==='GET'&&path==='slider')return json(res,activeSlides().map(({name,...item})=>item));
   if((method==='GET'||method==='HEAD')&&path.startsWith('file/')){
     const name=path.slice(5);
-    if(!filePattern.test(name)||(!token&&!activeSlides().some(slide=>slide.desktop===name||slide.mobile===name)))fail(404,'Görsel bulunamadı.');
+    const publicSlide=activeSlides().some(slide=>slide.desktop===name||slide.mobile===name);
+    if(!filePattern.test(name)||(!token&&!publicSlide))fail(404,'Görsel bulunamadı.');
     return serve(req,res,join(mediaDir,name),true);
   }
   if(method==='POST'&&path==='login'){
@@ -181,15 +183,54 @@ async function api(req,res,path) {
   if(method==='POST'&&path==='logout'){
     db.prepare('delete from sessions where token=?').run(token);res.setHeader('Set-Cookie',cookie('',0));return json(res,{ok:true});
   }
-  if(method==='GET'&&path==='audit')return json(res,db.prepare('select module,action,happened_at from audit order by id desc limit 30').all());
-  if(method==='GET'&&path==='files')return json(res,db.prepare('select name from files order by rowid desc').all());
+  if(method==='POST'&&path==='password'){
+    const value=await body(req,8192);
+    if(typeof value?.current!=='string'||typeof value?.next!=='string'||value.next.length<12||value.next.length>256)fail(400,'Yeni parola 12–256 karakter olmalıdır.');
+    if(!timingSafeEqual(scryptSync(value.current,salt,64),passwordHash))fail(403,'Mevcut parola hatalı.');
+    const fresh=randomBytes(32), derived=scryptSync(value.next,fresh,64);
+    const temporary=credentialPath+'.'+randomBytes(8).toString('hex')+'.tmp';
+    await writeFile(temporary,JSON.stringify({username:adminName,salt:fresh.toString('hex'),hash:derived.toString('hex')}),{mode:0o600,flag:'wx'});
+    await rename(temporary,credentialPath);
+    salt=fresh;passwordHash=derived;
+    db.exec('delete from sessions;');
+    const version=createHash('sha256').update(adminName).update(passwordHash).digest('hex');
+    db.prepare("insert into settings values('admin-credential',?) on conflict(key) do update set value=excluded.value").run(version);
+    db.prepare('insert into audit(module,action,happened_at) values(?,?,?)').run('account','password-changed',new Date().toISOString());
+    res.setHeader('Set-Cookie',cookie('',0));return json(res,{ok:true});
+  }
+  if(method==='DELETE'&&path.startsWith('files/')){
+    const name=path.slice(6);
+    if(!filePattern.test(name))fail(400,'Geçersiz dosya adı.');
+    const records=db.prepare('select draft,published from docs').all();
+    if(records.some(row=>[row.draft,row.published].some(v=>v&&v.includes(name)))||activeSlides().some(v=>v.desktop===name||v.mobile===name))fail(409,'Dosya içerikte kullanılıyor.');
+    if(!db.prepare('select 1 from files where name=?').get(name))fail(404,'Dosya bulunamadı.');
+    await rm(join(mediaDir,name));db.prepare('delete from files where name=?').run(name);db.prepare('delete from file_meta where name=?').run(name);
+    db.prepare('insert into audit(module,action,happened_at) values(?,?,?)').run('media-library','deleted',new Date().toISOString());
+    return json(res,{ok:true});
+  }
+  if(method==='GET'&&path==='audit')return json(res,db.prepare('select module,action,happened_at from audit order by id desc limit 500').all());
+  if(method==='GET'&&path==='files'){
+    const rows=db.prepare("select files.name,coalesce(file_meta.alt,'') alt from files left join file_meta using(name) order by files.rowid desc").all();
+    for(const row of rows)row.size=await stat(join(mediaDir,row.name)).then(s=>s.size).catch(()=>0);
+    return json(res,rows);
+  }
+  if(method==='POST'&&path==='file-meta'){
+    const {name,alt}=await body(req,8192);
+    if(!filePattern.test(name)||typeof alt!=='string'||alt.length>500||!db.prepare('select 1 from files where name=?').get(name))fail(400,'Geçersiz medya bilgisi.');
+    db.prepare('insert into file_meta values(?,?) on conflict(name) do update set alt=excluded.alt').run(name,alt);
+    return json(res,{ok:true});
+  }
   if(method==='PUT'&&path.startsWith('files/')){
     const name=path.slice(6);
     if(!filePattern.test(name))fail(400,'Geçersiz dosya adı.');
     const video=/\.(mp4|webm)$/.exec(name);
-    const raw=await bytes(req,video?100*1024*1024:10*1024*1024);
+    const pdf=name.endsWith('.pdf');
+    const raw=await bytes(req,video?100*1024*1024:pdf?30*1024*1024:10*1024*1024);
     let output;
-    if(video){
+    if(pdf){
+      if(raw.toString("ascii",0,5)!=="%PDF-")fail(400,"Geçersiz PDF.");
+      output=raw;
+    } else if(video){
       const valid=video[1]==='mp4'?raw.length>12&&raw.toString('ascii',4,8)==='ftyp':raw.length>4&&raw[0]===0x1a&&raw[1]===0x45&&raw[2]===0xdf&&raw[3]===0xa3;
       if(!valid)fail(400,'Video dosyası geçersiz veya bozuk.');
       output=raw;
@@ -205,6 +246,7 @@ async function api(req,res,path) {
     try{await writeFile(join(mediaDir,name),output,{flag:'wx',mode:0o600});}
     catch(error){if(error.code==='EEXIST')fail(409,'Bu dosya adı kullanılıyor.');throw error;}
     db.prepare('insert into files values(?)').run(name);
+    db.prepare('insert into audit(module,action,happened_at) values(?,?,?)').run('media-library','uploaded',new Date().toISOString());
     return json(res,{path:name},201);
   }
   if(method==='GET'&&path.startsWith('document/')){
@@ -268,3 +310,4 @@ createServer(async(req,res)=>{
     json(res,{message:error.status?error.message:'Sunucu işlemi tamamlanamadı.'},error.status??500);
   }
 }).listen(Number(process.env.PORT??3000),()=>console.log('UPSD hosting uygulaması hazır.'));
+

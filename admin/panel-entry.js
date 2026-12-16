@@ -1,3 +1,5 @@
+import provinces from '../assets/upsd-provinces.json';
+import { contentEditor, uploadFile } from './content-editor.js';
 import { hostingClient } from './hosting-client.js';
 import { createClient } from '@supabase/supabase-js';
 import config from '/admin/config.js';
@@ -7,7 +9,7 @@ const notice = message => { byId('notice').textContent = message; };
 const modules = {
   slider:'Slider Yönetimi', media:'Haberler, Galeri ve Basın', projects:'Projelerimiz',
   activities:'Faaliyetlerimiz', organization:'Organizasyon', directory:'Temsilcilikler ve Kurumlar',
-  reports:'Faaliyet Raporları', statistics:'Rakamlarla UPSD', publications:'Yayın Arşivi'
+  settings:'Site Ayarları', reports:'Faaliyet Raporları', statistics:'Rakamlarla UPSD', publications:'Yayın Arşivi'
 };
 
 function element(tag,text) {
@@ -54,24 +56,7 @@ async function open(key) {
   for (const item of byId('modules').querySelectorAll('button')) item.setAttribute('aria-current',String(item.textContent === modules[key]));
   let read;
   if (key === 'slider') read = sliderEditor(data);
-  else {
-    const label = element('label','Gelişmiş içerik düzenleyici');
-    const textarea = element('textarea');
-    textarea.rows = 24;
-    textarea.spellcheck = false;
-    textarea.readOnly = !writable();
-    textarea.value = JSON.stringify(data,null,2);
-    textarea.addEventListener('input',()=>{ dirty = true; });
-    label.append(textarea);
-    view.append(label);
-    read = () => {
-      try {return JSON.parse(textarea.value);}
-      catch {throw new Error('JSON biçimi geçersiz. Değişiklik kaydedilmedi.');}
-    };
-    if (key === 'organization' && config.hosting && writable()) {
-      organizationPhotoUpload(textarea, read, id);
-    }
-  }
+  else read = contentEditor(view,key,data,{writable,client,result,provinces,changed:()=>{dirty=true},notice});
   const toolbar = element('div');
   toolbar.className = 'toolbar';
   let revision = row?.revision ?? 0;
@@ -101,6 +86,7 @@ async function open(key) {
 
 const fields = [
   ['name','Yönetim adı'],['title','Ana başlık'],['subtitle','İkinci başlık'],['description','Açıklama'],
+  ['titleColor','Başlık rengi','color'],['descriptionColor','Açıklama rengi','color'],['textPosition','Metin konumu (sol / orta / sağ)'],
   ['alt','Görsel alternatif metni'],['url','Görsel bağlantısı'],['buttonText','Buton yazısı'],['buttonUrl','Buton bağlantısı'],
   ['secondText','İkinci buton yazısı'],['secondUrl','İkinci buton bağlantısı'],
   ['start','Başlangıç (Türkiye saati)','datetime-local'],['end','Bitiş (Türkiye saati)','datetime-local'],
@@ -204,7 +190,7 @@ function sliderEditor(slides) {
         input.type=type || 'text';
         if (type === 'number') {input.min=3;input.max=60;}
         if (type === 'checkbox') {row.className='check';input.checked=Boolean(slide[key]);}
-        else input.value=type==='datetime-local' ? localDate(slide[key]) : slide[key] ?? '';
+        else input.value=type==='datetime-local' ? localDate(slide[key]) : slide[key] ?? (type==='color'?'#ffffff':'');
         input.addEventListener('input',()=>{
           slide[key]=type==='checkbox' ? input.checked : type==='datetime-local' ? utcDate(input.value) : input.value;
           changed();
@@ -237,7 +223,7 @@ function sliderEditor(slides) {
           input.addEventListener('change',async()=>{
             if(!input.files.length)return;
             input.disabled=true;
-            try {slide[key]=await sliderMediaFile(input.files[0]);changed(); render();}
+            try {slide[key]=config.hosting ? await uploadFile(client,result,input.files[0]) : await sliderMediaFile(input.files[0]);changed(); render();}
             catch(error){notice('Medya yüklenemedi. '+error.message);}
             finally{input.disabled=false;}
           });
@@ -293,6 +279,53 @@ function sliderEditor(slides) {
   };
 }
 
+async function mediaLibrary(){
+  if(!leave())return;dirty=false;++request;
+  view.replaceChildren(element('h1','Medya Kütüphanesi'));
+  const upload=element('input');upload.type='file';upload.multiple=true;upload.accept='image/jpeg,image/png,image/webp,video/mp4,video/webm,application/pdf';
+  const drop=element('div','Dosyaları buraya sürükleyin veya seçin.');drop.className='record';
+  const list=element('div');const search=element('input');search.type='search';search.placeholder='Dosya ara';
+  const filter=element('select');for(const [v,t] of [['','Tüm dosyalar'],['image','Görseller'],['video','Videolar'],['pdf','PDF']])filter.add(new Option(t,v));
+  let files=[];
+  async function refresh(){files=result(await client.storage.from('upsd-media').list());render()}
+  function render(){list.replaceChildren();for(const f of files){const kind=/\.pdf$/.test(f.name)?'pdf':/\.(mp4|webm)$/.test(f.name)?'video':'image';if(!f.name.includes(search.value)||filter.value&&filter.value!==kind)continue;
+    const row=element('div');row.className='record';row.append(element('strong',f.name),element('small',Math.ceil((f.size||0)/1024)+' KB'));const url='/upsd-api/file/'+encodeURIComponent(f.name);
+    if(kind==='image'){const img=element('img');img.src=url;img.className='preview';img.alt='Dosya önizlemesi';row.append(img)}
+    const link=element('a','Görüntüle');link.href=url;link.target='_blank';link.rel='noopener';const alt=element('input');alt.placeholder='Alternatif metin';alt.value=f.alt||'';
+    row.append(alt,button('Metni kaydet',async()=>{result(await client.fileMeta(f.name,alt.value));notice('Alternatif metin kaydedildi.')}),link,button('Bağlantıyı kopyala',()=>navigator.clipboard.writeText(new URL(url,location.origin).href)),button('Sil',async()=>{if(confirm('Dosya silinsin mi?')){result(await client.deleteFile(f.name));await refresh()}}));list.append(row)
+  }if(!list.children.length)list.append(element('p','Dosya bulunamadı.'))}
+  async function add(files){for(const f of files){await uploadFile(client,result,f);notice(f.name+' yüklendi.')}await refresh()}
+  upload.onchange=()=>void add(upload.files).catch(e=>notice(e.message));
+  drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();void add(e.dataTransfer.files).catch(e=>notice(e.message))};
+  search.oninput=render;filter.onchange=render;drop.append(upload);view.append(drop,search,filter,list);await refresh();
+}
+function accountScreen(){
+  if(!leave())return;dirty=false;++request;
+  view.replaceChildren(element('h1','Hesap ve Güvenlik'));
+  const form=element('form');form.className='editor';
+  for(const [name,label] of [['current','Mevcut parola'],['next','Yeni parola (en az 12 karakter)']]){const row=element('label',label);const input=element('input');input.name=name;input.type='password';input.autocomplete=name==='current'?'current-password':'new-password';input.required=true;row.append(input);form.append(row)}
+  const submit=element('button','Parolayı değiştir');form.append(submit);
+  form.onsubmit=async e=>{e.preventDefault();const data=new FormData(form);try{result(await client.password(data.get('current'),data.get('next')));form.reset();await enter();notice('Parola değiştirildi. Yeniden giriş yapın.')}catch(error){notice(error.message)}};
+  view.append(form);
+}
+
+async function dashboard() {
+  ++request;
+  view.replaceChildren(element('h1','Kontrol Paneli'),element('p','UPSD içerik yönetimine hoş geldiniz.'));
+  for(const item of byId('modules').querySelectorAll('button'))item.setAttribute('aria-current','false');
+  const keys=['media','activities','projects','slider','directory','publications','reports'];
+  const rows=await Promise.all(keys.map(k=>client.document(k).then(result)));
+  const [m,a,p,s,d,pu,r]=rows.map(x=>x?.draft);
+  const counts=[['Toplam haber',m?.contents?.length??0],['Yayındaki haber',m?.contents?.filter(x=>x.status==='published').length??0],['Taslaklar',m?.contents?.filter(x=>x.status==='draft').length??0],['Faaliyet',a?.activities?.length??0],['Proje',p?.projects?.length??0],['Aktif slider',s?.filter?.(x=>x.active).length??0],['Temsilcilik',d?.representatives?.length??0],['Yayın ve rapor',(pu?.publications?.length??0)+(r?.length??0)]];
+  const grid=element('div');grid.className='dashboard-grid';
+  for(const [label,count] of counts){const card=element('article');card.append(element('small',label),element('strong',String(count)));grid.append(card)}
+  view.append(grid,element('h2','Hızlı işlemler'));
+  const actions=element('div');actions.className='toolbar';
+  for(const [label,key] of [['Haber Ekle','media'],['Faaliyet Ekle','activities'],['Proje Ekle','projects'],['Slider Ekle','slider'],['Galeri','media'],['Yayın Ekle','publications']])actions.append(button(label,()=>open(key)));
+  view.append(actions,element('h2','Son işlemler'));
+  const audit=result(await client.audit());for(const x of audit.slice(0,8))view.append(element('p',new Date(x.happened_at).toLocaleString('tr-TR')+' · '+(modules[x.module]||x.module)+' · '+x.action));
+}
+
 async function enter() {
   const {session} = result(await client.auth.getSession());
   if (!session) {
@@ -313,14 +346,20 @@ async function enter() {
   byId('logout').hidden=byId('menu').hidden=byId('modules').hidden=false;
   byId('account').textContent=session.user.email;
   const allowed=Object.keys(modules).filter(key=>staff.role==='super'||staff.modules.includes(key));
-  byId('modules').replaceChildren(...allowed.map(key=>button(modules[key],()=>open(key))),button('İşlem Geçmişi',async()=>{
+  byId('modules').replaceChildren(button('Kontrol Paneli',()=>{if(leave()){dirty=false;return dashboard()}}),...allowed.map(key=>button(modules[key],()=>open(key))),button('İşlem Geçmişi',async()=>{
     if(!leave())return;
     ++request;
     dirty=false;
     const entries=result(await (config.hosting ? client.audit() : client.from('upsd_audit').select('module,action,happened_at').order('happened_at',{ascending:false}).limit(30)));
     view.replaceChildren(element('h1','İşlem Geçmişi'),...entries.map(entry=>element('p',new Date(entry.happened_at).toLocaleString('tr-TR')+' · '+(modules[entry.module]??entry.module)+' · '+(entry.action==='published'?'Yayımlandı':'Kaydedildi'))));
   }));
-  view.replaceChildren(element('h1','Kontrol Paneli'),element('p','Düzenlemek istediğiniz bölümü menüden seçin.'));
+  const nav=byId('modules');
+  const groups=[['GENEL',['Kontrol Paneli']],['İÇERİK YÖNETİMİ',['Slider Yönetimi','Haberler, Galeri ve Basın','Projelerimiz','Faaliyetlerimiz']],['KURUMSAL YÖNETİM',['Organizasyon','Temsilcilikler ve Kurumlar','Rakamlarla UPSD']],['DOKÜMAN YÖNETİMİ',['Faaliyet Raporları','Yayın Arşivi','Medya Kütüphanesi']],['SİSTEM',['Site Ayarları','İşlem Geçmişi','Hesap ve Güvenlik']]];
+  const existing=[...nav.querySelectorAll('button')];
+  existing.push(button('Medya Kütüphanesi',mediaLibrary),button('Site Ayarları',()=>open('settings')),button('Hesap ve Güvenlik',accountScreen));
+  nav.replaceChildren();
+  for(const [label,names] of groups){const title=element('p',label);title.className='group-label';nav.append(title);for(const name of names){const node=existing.find(x=>x.textContent===name);if(node)nav.append(node)}}
+  await dashboard();
 }
 
 if(!config)notice('Yönetim panelinin veritabanı bağlantısı henüz yapılandırılmadı.');
@@ -348,3 +387,4 @@ else {
     const nav=byId('modules');nav.hidden=!nav.hidden;byId('menu').setAttribute('aria-expanded',String(!nav.hidden));
   });
 }
+

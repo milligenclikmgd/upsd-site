@@ -16,7 +16,7 @@ export function loadActivityPages({ activities, features, photos }) {
   if (![activities,features,photos].every(distinct) ||
       new Set(activities.map(row => row.url)).size !== activities.length ||
       [...features,...photos].some(row => !ids.has(row.activityId))) throw new Error('Geçersiz faaliyet ilişkisi veya tekrarlı kayıt.');
-  for (const row of activities) {
+  for (const row of activities.filter(row=>row.status==='published')) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(row.url) || !row.name || !row.pageTitle ||
         !row.intro || !row.hero?.file || !row.paragraphs?.length) throw new Error('Eksik faaliyet kaydı: ' + row.id);
   }
@@ -77,3 +77,4 @@ export function renderActivity(activity, base) {
 <!-- global-footer -->
 </body></html>`;
 }
+

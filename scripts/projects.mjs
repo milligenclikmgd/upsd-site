@@ -8,7 +8,7 @@ export function loadProjects({ projects, photos }) {
   if (ids.size !== projects.length || new Set(projects.map(p => p.url)).size !== projects.length ||
       new Set(photos.map(photo => photo.id)).size !== photos.length ||
       photos.some(photo => !ids.has(photo.projectId))) throw new Error('Geçersiz proje veya galeri kimliği.');
-  for (const project of projects) {
+  for (const project of projects.filter(project=>project.status==='published')) {
     if (!groups.has(project.menuGroup) || !/^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(project.url) ||
         !project.name || !project.pageTitle || !project.paragraphs.length) throw new Error('Geçersiz proje kaydı: ' + project.id);
   }
@@ -65,3 +65,4 @@ export function renderProject(project, base) {
 <!-- global-footer -->
 </body></html>`;
 }
+

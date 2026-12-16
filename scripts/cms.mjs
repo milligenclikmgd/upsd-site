@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
 export const cmsSources = {
-  'content/media.json':'media', 'content/projects.json':'projects',
+  'content/site-settings.json':'settings', 'content/media.json':'media', 'content/projects.json':'projects',
   'content/activity-pages.json':'activities', 'content/organization.json':'organization',
   'content/organization-directory.json':'directory', 'assets/upsd-annual-reports.json':'reports',
   'assets/upsd-statistics.json':'statistics', 'content/publications.json':'publications'
@@ -42,3 +42,4 @@ export async function buildAdmin(root,dist) {
     await build({entryPoints:[resolve(root,entry)],outfile:resolve(dist,output),bundle:true,external:['/admin/config.js'],format:'esm',minify:true});
   }
 }
+

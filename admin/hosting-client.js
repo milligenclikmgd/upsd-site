@@ -22,6 +22,9 @@ export function hostingClient() {
     document:module=>request('document/'+encodeURIComponent(module)),
     staff:async()=>({data:{role:'super',modules:[],can_publish:true,active:true}}),
     audit:()=>request('audit'),
+    password:(current,next)=>request('password','POST',{current,next}),
+    fileMeta:(name,alt)=>request('file-meta','POST',{name,alt}),
+    deleteFile:name=>request('files/'+encodeURIComponent(name),'DELETE',{}),
     rpc:(name,data)=>name==='upsd_save' ? request('save','POST',data) : request('slider'),
     storage:{from:()=>({
       list:()=>request('files'),
@@ -31,3 +34,4 @@ export function hostingClient() {
     })}
   };
 }
+
