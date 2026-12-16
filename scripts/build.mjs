@@ -94,7 +94,7 @@ function applyLayout(html) {
   if (!/<body\b[^>]*>/i.test(html) || !/<\/body>/i.test(html)) throw new Error('HTML sayfasının body alanı eksik');
   if (!html.includes('<!-- global-header -->')) html = html.replace(/<body\b[^>]*>/i, '$&<!-- global-header -->');
   if (!html.includes('<!-- global-footer -->')) html = html.replace('</body>', '<!-- global-footer --></body>');
-  if(settings.favicon)html=html.replace('</head>','<link rel="icon" href="'+esc(settings.favicon)+'"></head>');
+  html=html.replace('</head>','<link rel="icon" type="image/png" sizes="128x128" href="'+esc(settings.favicon || 'assets/upsd-favicon.png')+'"><link rel="apple-touch-icon" href="assets/upsd-favicon.png"></head>');
   if(settings.seoTitle)html=html.replace(/<title>[^<]*<\/title>/,'<title>'+esc(settings.seoTitle)+'</title>');
   if(settings.seoDescription)html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(settings.seoDescription)+'">');
   return html.replace('<!-- global-header -->', '<upsd-site-header></upsd-site-header>')
@@ -162,6 +162,7 @@ const descriptions = {
 await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 await cp(resolve(root,'assets'),resolve(dist,'assets'),{recursive:true});
+await cp(resolve(root,'assets/upsd-favicon.ico'),resolve(dist,'favicon.ico'));
 // Only copy uploaded files actually referenced by published site content.
 const uploadedNames=new Set();
 function collectUploads(value){
