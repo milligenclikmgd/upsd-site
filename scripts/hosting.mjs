@@ -129,10 +129,10 @@ function validateSlides(items) {
   }
 }
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.pdf':'application/pdf','.wasm':'application/wasm','.mp4':'video/mp4','.webm':'video/webm','.xml':'application/xml','.ico':'image/x-icon','.txt':'text/plain; charset=utf-8'};
-async function serve(req,res,path,isPrivate=false) {
+async function serve(req,res,path,isPrivate=false,publicMedia=false) {
   const metadata=await stat(path).catch(()=>null);
   if(!metadata?.isFile())fail(404,'Dosya bulunamadı.');
-  const headers={'Content-Type':types[extname(path)]??'application/octet-stream','Content-Length':metadata.size,'Cache-Control':isPrivate?'private, no-store':'no-cache'};
+  const headers={'Content-Type':types[extname(path)]??'application/octet-stream','Content-Length':metadata.size,'Cache-Control':publicMedia?'public, max-age=300':isPrivate?'private, no-store':'no-cache'};
   const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range??'');
   let options;
   if(range){
@@ -158,7 +158,7 @@ async function api(req,res,path) {
     const name=path.slice(5);
     const publicSlide=activeSlides().some(slide=>slide.desktop===name||slide.mobile===name);
     if(!filePattern.test(name)||(!token&&!publicSlide))fail(404,'Görsel bulunamadı.');
-    return serve(req,res,join(mediaDir,name),true);
+    return serve(req,res,join(mediaDir,name),true,publicSlide);
   }
   if(method==='POST'&&path==='login'){
     const value=await body(req,8192);

@@ -32,14 +32,29 @@ async function mount() {
   let paused=reduced.matches;
   let focused=false;
   let hovered=false;
+  const prepared=new Map();
+  function prepare(path) {
+    if(prepared.has(path))return prepared.get(path);
+    const video=/\.(mp4|webm)$/i.test(path);
+    const media=document.createElement(video?'video':'img');
+    if(video){media.muted=true;media.defaultMuted=true;media.playsInline=true;media.preload='auto';}
+    media.src=files.get(path);
+    if(video)media.load();
+    prepared.set(path,media);
+    return media;
+  }
+  const pathFor=slide=>mobile.matches && slide.mobile && files.has(slide.mobile) ? slide.mobile : slide.desktop;
+  // Start fetching the first asset immediately and keep the next slide ready.
+  prepare(pathFor(slides[0]));
   function show(index) {
     active=(index+slides.length)%slides.length;
     const slide=slides[active];
-    const path=mobile.matches && slide.mobile && files.has(slide.mobile) ? slide.mobile : slide.desktop;
-    const source=files.get(path);
-    const media=document.createElement(/\.(mp4|webm)$/i.test(path)?'video':'img');
-    if(media.tagName==='VIDEO'){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;media.preload='metadata';media.setAttribute('aria-label',slide.alt||slide.title||'Ana sayfa videosu');media.src=source;}
-    else {media.alt=slide.alt||'';media.src=source;}
+    const path=pathFor(slide);
+    const media=prepare(path);
+    if(media.tagName==='VIDEO'){
+      media.autoplay=true;media.loop=true;
+      media.setAttribute('aria-label',slide.alt||slide.title||'Ana sayfa videosu');
+    } else media.alt=slide.alt||'';
     const cover=document.createElement(safe(slide.url)?'a':'div');
     cover.className='managed-slider-image';
     link(cover,slide.url,slide);
@@ -65,6 +80,12 @@ async function mount() {
       }
     }
     content.replaceChildren(cover,description);
+    if(media.tagName==='VIDEO') {
+      const play=()=>{if(media.isConnected)void media.play().catch(()=>{});};
+      play();
+      media.addEventListener('canplay',play,{once:true});
+    }
+    if(slides.length>1)prepare(pathFor(slides[(active+1)%slides.length]));
     schedule();
   }
   function schedule(){
